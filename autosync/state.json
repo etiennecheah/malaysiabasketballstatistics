@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1795868569.1980338,
-  "fp": "bf72ea66c43312c21620"
+  "at": 1795910490.450064,
+  "fp": "878f59e36e3f0c127c18"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -18,8 +18,8 @@
   "26279": "2026-10-10",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-11-28",
-  "49965": "2026-11-28",
+  "48654": "2026-11-29",
+  "49965": "2026-11-29",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
@@ -31,7 +31,7 @@
   "35136": 1791565381.5329828,
   "38575": 1792080511.4872327,
   "48654": 1795386419.762578,
-  "49965": 1795295147.7866554,
+  "49965": 1795910328.8976924,
   "50247": 1792360197.0091074,
   "50248": 1792360741.928966,
   "50457": 1794257082.5598876,
@@ -39,7 +39,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-18 10:25  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-11-21 18:01  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated",
   "2026-11-21 18:36  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 105-69 Brayden x MG Living Sport; shot charts of 1 game  [2896903: final 105-69 read from the live feed (the schedule page does not show it as final yet); 2896903: box score taken from the live feed (the source's box score is not complete: Brayden x MG Living Sport players' points add to 63, scoreboard says 69)]",
   "2026-11-21 18:46  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,7 +77,8 @@
   "2026-11-28 08:34  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 105-69 Brayden x MG Living Sport  [2896903: the source's box score replaces the one from the live feed]",
   "2026-11-28 16:51  sync: Dream Ball Championship 2026 \u2014 Brayden x MG Living Sport 81-85 Trapo; shot charts of 1 game  [2896906: final 81-85 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-11-28 20:12  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 72-83 Ai Play  [2896904: final 72-83 read from the live feed (the schedule page does not show it as final yet); 2896904: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 72 (Vigor x TARUMT))]",
-  "2026-11-28 20:22  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 72-83 Ai Play; shot charts of 1 game  [2896904: the source's box score replaces the one from the live feed]"
+  "2026-11-28 20:22  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 72-83 Ai Play; shot charts of 1 game  [2896904: the source's box score replaces the one from the live feed]",
+  "2026-11-29 08:01  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
