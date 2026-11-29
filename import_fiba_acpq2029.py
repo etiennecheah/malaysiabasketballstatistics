@@ -7,8 +7,14 @@ full box scores, read from FIBA's public game pages (data/fiba_acpq2029_raw.json
 The three Second Round games (Group F, MBank Arena, Ulaanbaatar, 26-29 Nov 2026) are fixtures; while
 they are on, the live layer follows them through the relay's FIBA route (app4n_live.js, LIVE_FIBA).
 Fixture ids are 'fiba-<FIBA game id>'. Re-running replaces this competition's rows; nothing else is touched.
+
+Fixtures, results and the group tables load themselves from FIBA's own games and standings pages (fiba_event.py,
+cached to data/fiba_acpq2029_event.json), so a finished game updates the tables on the next run with nothing to
+type in. Box scores still come from the hand-made raw file above. Set FIBA_EVENT_OFFLINE=1 to use only the cache.
 """
-import collections, json, os
+import collections, datetime, json, os
+
+import fiba_event
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 CID = 'fiba-acpq-2029'
@@ -28,9 +34,8 @@ GAMES = {  # FIBA game id: (date and tip-off, Malaysia time, which is also local
     # read from the game page (the box score and play-by-play it loads); FIBA's minutes add up to 200:00 a side
     '132592': ('Nov 27, 2026, 1:00 PM', 'Second Round · Group F · ', 'MBank Arena, Ulaanbaatar'),
 }
-FIXTURES = [  # Second Round, Group F: (FIBA game id, tip-off, home, away)
-    ('132588', 'Nov 29, 2026, 7:00 PM', 'Mongolia', 'Malaysia'),
-]
+# The two First Round groups that feed Group F: their games go into the Second Round table (records carried over).
+FEEDER_GROUPS = ('C', 'D')
 TEAM_ID = {'MAS': 'fx-mas', 'HKG': 'fx-hkg', 'SGP': 'fx-sgp', 'INA': 'fx-ina', 'THA': 'fx-tha', 'FIJ': 'fx-fij',
            'MGL': 'fx-mgl', 'VIE': 'fx-vie'}
 TEAM_NAME = {'fx-hkg': 'Hong Kong, China', 'fx-fij': 'Fiji', 'fx-mgl': 'Mongolia'}
@@ -63,16 +68,6 @@ MAS = {
 # so the live pages link them by shirt number; once a game with them is imported, add their FIBA person ids to MAS.
 CALLUPS = [('620479', '0', 'PG'), ('1845447', '7', 'SG'), ('1957810', '8', 'SF'), ('797690', '20', 'PF'),
            ('1885900', '21', 'SF'), ('2371570', '22', 'F')]
-# Every First Round result of the two groups that feed Group F (FIBA's schedule page), for the tables
-FIRST_ROUND = {
-    'C': [('INA', 80, 'SGP', 54), ('MAS', 54, 'HKG', 77), ('HKG', 71, 'INA', 60), ('SGP', 56, 'MAS', 100),
-          ('INA', 63, 'MAS', 77), ('HKG', 100, 'SGP', 59)],
-    'D': [('THA', 94, 'FIJ', 59), ('MGL', 98, 'VIE', 64), ('VIE', 68, 'THA', 109), ('FIJ', 40, 'MGL', 102),
-          ('THA', 69, 'MGL', 66), ('VIE', 57, 'FIJ', 69)],
-}
-GROUP_F = ['THA', 'HKG', 'MGL', 'MAS', 'INA', 'FIJ']   # FIBA's own order before the Second Round
-# Second Round results in Group F as they come in (FIBA's schedule page), Malaysia's included
-SECOND_ROUND = [('THA', 94, 'MAS', 82), ('FIJ', 65, 'HKG', 106), ('MGL', 72, 'INA', 64), ('MAS', 91, 'FIJ', 80)]
 NAMES = {v: k for k, v in CODE.items()}
 NUM = ['pts', 'fgm', 'fga', 'twopm', 'twopa', 'tpm', 'tpa', 'ftm', 'fta', 'oreb', 'dreb', 'ast', 'pf', 'tov', 'stl',
        'blk', 'pm']
@@ -92,6 +87,15 @@ def secs(m):
 
 def n(x):
     return 0 if x in ('-', '') else int(x)
+
+
+def my_time(tipoff_utc):
+    """FIBA's UTC tip-off -> 'Nov 29, 2026, 7:00 PM' in Malaysian time (UTC+8, also local in both venues)."""
+    if not tipoff_utc:
+        return ''
+    dt = datetime.datetime.strptime(tipoff_utc[:19], '%Y-%m-%dT%H:%M:%S') + datetime.timedelta(hours=8)
+    h12 = (dt.hour + 11) % 12 + 1
+    return '%s %d, %d, %d:%02d %s' % (dt.strftime('%b'), dt.day, dt.year, h12, dt.minute, 'AM' if dt.hour < 12 else 'PM')
 
 
 def line(row, roster):
@@ -129,9 +133,59 @@ def table(title, teams, results, ranked=False):
     return [title, ['Position', '', 'Team', 'GP', 'W', 'L', 'For', 'Agst', 'GD', '%won', 'Pts'], rows]
 
 
+def event_data():
+    """FIBA's games + standings for this event (cached to data/..._event.json; offline uses the cache)."""
+    cache = os.path.join(D, 'fiba_acpq2029_event.json')
+    if os.environ.get('FIBA_EVENT_OFFLINE') and os.path.exists(cache):
+        return json.load(open(cache, encoding='utf-8'))
+    try:
+        return fiba_event.load(EVENT, cache)
+    except Exception as e:                       # network trouble: fall back to the last cache
+        if os.path.exists(cache):
+            print('  FIBA fetch failed (%s); using cached event data' % str(e)[:60])
+            return json.load(open(cache, encoding='utf-8'))
+        raise
+
+
+def results_in(ev, round_code, group):
+    """Final results (home code, hs, away code, as) of one round+group, oldest first."""
+    return [(g['home'], g['hs'], g['away'], g['as_']) for g in ev['games']
+            if g['round_code'] == round_code and g['group'] == group and g['hs'] is not None]
+
+
 def main():
     R = json.load(open(os.path.join(D, 'fiba_acpq2029_raw.json'), encoding='utf-8'))
     M = json.load(open(os.path.join(D, 'manual_comps.json'), encoding='utf-8'))
+    ev = event_data()
+    # the group Malaysia is in for the Second Round (where its Group F games sit)
+    sr_group = next((g['group'] for g in ev['games']
+                     if g['round_code'] == 'SR' and 'MAS' in (g['home'], g['away'])), 'F')
+    # display names: FIBA's, over the built-in fallback, for any team that turns up
+    for code, nm in ev['name_by_code'].items():
+        NAMES.setdefault(code, nm)
+    for code, tid in TEAM_ID.items():
+        if code in NAMES:
+            TEAM_NAME.setdefault(tid, NAMES[code])
+    # results and the group order, read from FIBA
+    first_round = {grp: results_in(ev, 'FR', grp) for grp in FEEDER_GROUPS}
+    second_round = results_in(ev, 'SR', sr_group)
+    group_sr, seen = [], set()
+    for g in ev['games']:                        # Second Round group teams, in tip-off order (table re-ranks)
+        if g['round_code'] == 'SR' and g['group'] == sr_group:
+            for c in (g['home'], g['away']):
+                if c and c not in seen:
+                    group_sr.append(c); seen.add(c)
+    feeder_final = sorted(FEEDER_GROUPS,
+                          key=lambda grp: max((g['tipoff'] for g in ev['games']
+                                               if g['round_code'] == 'FR' and g['group'] == grp), default=''))
+    # Malaysia's Second Round games that have no hand-made box score yet (the comp is Malaysia-centric): shown as
+    # a fixture before tip-off, and as a result (FIBA's score, no box) once FIBA marks it final, until a box score
+    # is added to GAMES and the raw file. Group games other than Malaysia's still feed the table above.
+    mas_other = sorted((g for g in ev['games']
+                        if g['round_code'] == 'SR' and g['group'] == sr_group
+                        and 'MAS' in (g['home'], g['away']) and g['gid'] not in GAMES),
+                       key=lambda g: g['tipoff'] or 'z')
+
     M['comps'] = [c for c in M['comps'] if c['id'] != CID]
     M['persons'] = {k: v for k, v in M['persons'].items() if not k.startswith(CID + ':')}
     for mid in list(M['boxes']):
@@ -190,11 +244,18 @@ def main():
         rows.append([mid, 'COMPLETE', date, note + venue, h['team'], str(sc[h['code']]), a['team'],
                      str(sc[a['code']]), 1])
         M['boxes'][mid] = {'p': lines, 'periods': [[x, y] for x, y in zip(h['q'], a['q'])]}
-    for gid, date, home, away in FIXTURES:
-        for t in (home, away):
-            if TEAM_ID[CODE[t]] not in teams:
-                teams.append(TEAM_ID[CODE[t]])
-        rows.append(['fiba-' + gid, 'SCHEDULED', date, 'Second Round · Group F · ' + VENUE2, home, '', away, '', 0])
+    for g in mas_other:
+        hc, ac = g['home'], g['away']
+        for c in (hc, ac):
+            if c in TEAM_ID and TEAM_ID[c] not in teams:
+                teams.append(TEAM_ID[c])
+        stage = 'Second Round · Group %s · ' % sr_group + VENUE2
+        if g['status'] == 'final':      # finished, no box score entered yet: show FIBA's result
+            rows.append(['fiba-' + g['gid'], 'COMPLETE', my_time(g['tipoff']), stage,
+                         NAMES.get(hc, g['home_name']), str(g['hs']), NAMES.get(ac, g['away_name']), str(g['as_']), 0])
+        else:
+            rows.append(['fiba-' + g['gid'], 'SCHEDULED', my_time(g['tipoff']), stage,
+                         NAMES.get(hc, g['home_name']), '', NAMES.get(ac, g['away_name']), '', 0])
 
     players = [p for p in players if tot[p]['g']]
     fmt = lambda x: ('%g' % x) if isinstance(x, (int, float)) else (x or '')
@@ -218,20 +279,22 @@ def main():
         top = sorted(val, key=lambda p: (-val[p], p))[:10]
         lead.append([cat, [[p, '%.1f' % val[p] if avg else '%d' % val[p]] for p in top]])
 
-    stand = [table('Second Round · Group F (First Round records carried over)', GROUP_F,
-                   FIRST_ROUND['C'] + FIRST_ROUND['D'] + SECOND_ROUND, ranked=True),
-             table('First Round · Group C (final)', ['HKG', 'MAS', 'INA', 'SGP'], FIRST_ROUND['C'])]
+    feeder_results = sum((first_round[grp] for grp in feeder_final), [])
+    stand = [table('Second Round · Group %s (First Round records carried over)' % sr_group, group_sr,
+                   feeder_results + second_round, ranked=True),
+             table('First Round · Group C (final)', ['HKG', 'MAS', 'INA', 'SGP'], first_round['C'])]
     M['comps'].append({
         'id': CID, 'name': NAME, 'teams': teams, 'stand': stand, 'games': rows, 'lead': lead, 'players': players,
         'roster': [['fx-mas', [[p, num[p], '', '', '', '', pos[p], 'MAS'] for p in players]
                     + [[p, n, '', '', '', '', ps, 'MAS'] for p, n, ps in CALLUPS if p not in players]]],
         'src': 'FIBA (fiba.basketball)',
         'standNote': 'Worked out here from FIBA\'s results (2 points a win, 1 a loss), ordered by points then point '
-                     'difference (FIBA breaks real ties head to head). Group F keeps every team\'s First Round games; '
-                     'the top two of Groups E and F go through.',
+                     'difference (FIBA breaks real ties head to head). Group %s keeps every team\'s First Round games; '
+                     'the top two of Groups E and F go through.' % sr_group,
     })
     json.dump(M, open(os.path.join(D, 'manual_comps.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(CID, len(rows), 'games,', len(players), 'Malaysia players')
+    print(CID, len(rows), 'games,', len(players), 'Malaysia players,',
+          len(second_round), 'Group', sr_group, 'results from FIBA')
     for p in players:
         c = tot[p]
         print(' ', p, num[p], pos[p], c['g'], 'gp', c['pts'], 'pts', c['reb'], 'reb', clock(c['sec']))
