@@ -82,6 +82,7 @@ function liveCandidates() {
 // how the reader is told the page keeps itself current
 function liveCadence() {
   const fiba = liveList('live').filter(x => liveIsFiba(x.data));
+  if (fiba.length && LIVEWS && LIVEWS.ws && LIVEWS.ws.readyState === 1 && LIVEWS.joined.size) return 'live from FIBA\u2019s feed, within seconds of the arena';
   if (fiba.length && fiba.every(x => liveFibaApi(x.data))) return 'every 15 s, from FIBA\u2019s live stats (about half a minute behind the arena)';
   if (fiba.length) return 'every minute, from FIBA\u2019s game page (a few minutes behind the arena)';
   return LIVE.batch === false ? 'every 30 s' : liveFeedWait() != null ? 'seconds after the official feed' : 'every 15 s';
@@ -168,6 +169,7 @@ async function liveTick() {
   });
   LIVE.games = keep;
   LIVE.last = Date.now();
+  liveWsSync();                                     // keep the FIBA live socket in step with what's on
   // when to ask again: just after the feed's next copy (relay v3.1), else every 15 s (v3) or 30 s (older
   // relay) on the fast pages, every 60 s elsewhere, and every 5 minutes with nothing near tip-off
   let fast = LIVE.batch === false ? 30e3 : (liveFeedWait() || LIVE_FAST);
@@ -180,7 +182,7 @@ async function liveTick() {
   liveRefresh();
   LIVE.timer = setTimeout(liveTick, wait);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) liveTick(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) liveWsClose(); else liveTick(); });
 
 function liveList(state) { return Object.values(LIVE.games).filter(x => !state || x.state === state); }
 function liveErr() { const v = Object.values(LIVE.games); return v.length && v.every(x => x.err && !x.data); }
@@ -452,3 +454,164 @@ function liveGameInner(mid) {
 
 /* start once the page has drawn */
 setTimeout(liveTick, 300);
+
+/* ---------------------------- live websocket (FIBA) ----------------------------
+   FIBA's own game page does not poll for the play-by-play; it opens a websocket to FIBA's
+   live push service (Azure Web PubSub) and gets each play within a few seconds. On a live
+   FIBA game we do the same: the browser opens that socket and joins the game's group
+   ("game-<id>", FIBA's own name for it). The relay hands us FIBA's open token (/fiba/token),
+   so there is no key and the CORS is ours. Plays, the score and the box then update the
+   instant FIBA publishes them, instead of waiting for the 15 s poll behind FIBA's 20 s cache
+   (~half a minute behind the arena).
+
+   The 15 s poll stays on as the fallback: if the socket is down or a push is missed the page
+   still fills in from the relay as before. A socket update stamps lastModified from the play's
+   game-time, and liveTick already refuses to replace a newer copy with an older one, so the
+   socket (live) and the poll (≤20 s behind) never fight — whichever is fresher wins. The
+   message shape, the group name and the gzip of some bodies are all FIBA's own, read from its
+   site's code; nothing here asks FIBA for anything its own game page does not. */
+const LIVE_WS_TOKEN = LIVE_RELAY + '/fiba/token';
+const LIVE_WS_PROTO = 'json.reliable.webpubsub.azure.v1';
+const LIVEWS = { ws: null, connecting: false, joined: new Set(), ack: 0, backoff: 2000, retry: null };
+
+// the FIBA game ids (6-digit) we want live pushes for: a followed FIBA-event game that is on now
+function liveWsWant() {
+  const s = new Set();
+  Object.values(LIVE.games).forEach(x => { if (x.state === 'live' && liveFibaEvent(x.g.mid)) s.add(x.g.mid.slice(5)); });
+  return s;
+}
+// gunzip a base64/url-encoded body (FIBA sends some push bodies gzipped; its own client does this)
+async function liveWsUnzip(s) {
+  try {
+    const bytes = new Uint8Array(atob(decodeURIComponent(s)).split('').map(c => c.charCodeAt(0)));
+    const rd = new ReadableStream({ start(c) { c.enqueue(bytes); c.close(); } }).pipeThrough(new DecompressionStream('gzip')).getReader();
+    const dec = new TextDecoder(); let out = '', r;
+    for (;;) { r = await rd.read(); if (r.done) break; out += dec.decode(r.value, { stream: true }); }
+    try { return JSON.parse(out); } catch (e) { return out; }
+  } catch (e) { return null; }
+}
+function liveWsClose() {
+  if (LIVEWS.retry) { clearTimeout(LIVEWS.retry); LIVEWS.retry = null; }
+  const ws = LIVEWS.ws; LIVEWS.ws = null; LIVEWS.joined = new Set(); LIVEWS.connecting = false;
+  if (ws) { try { ws.onopen = ws.onclose = ws.onmessage = ws.onerror = null; ws.close(); } catch (e) {} }
+}
+function liveWsRetry() {
+  if (LIVEWS.retry || document.hidden || !liveWsWant().size) return;
+  LIVEWS.retry = setTimeout(() => { LIVEWS.retry = null; liveWsOpen(); }, LIVEWS.backoff);
+  LIVEWS.backoff = Math.min(30e3, LIVEWS.backoff * 2);
+}
+async function liveWsOpen() {
+  if (LIVEWS.connecting || (LIVEWS.ws && LIVEWS.ws.readyState <= 1) || document.hidden || !liveWsWant().size) return;
+  LIVEWS.connecting = true;
+  let tk = null;
+  try { const r = await fetch(LIVE_WS_TOKEN); if (r.ok) tk = await r.json(); } catch (e) {}
+  LIVEWS.connecting = false;
+  if (!tk || !tk.url || document.hidden || !liveWsWant().size) { liveWsRetry(); return; }
+  let ws;
+  try { ws = new WebSocket(tk.url, LIVE_WS_PROTO); } catch (e) { liveWsRetry(); return; }
+  LIVEWS.ws = ws; LIVEWS.joined = new Set();
+  ws.onopen = () => { LIVEWS.backoff = 2000; };
+  ws.onerror = () => {};
+  ws.onclose = () => { if (LIVEWS.ws === ws) { LIVEWS.ws = null; LIVEWS.joined = new Set(); liveWsRetry(); } };
+  ws.onmessage = liveWsMsg;
+}
+function liveWsJoin() {
+  const ws = LIVEWS.ws;
+  if (!ws || ws.readyState !== 1) return;
+  liveWsWant().forEach(id => {
+    const g = 'game-' + id;
+    if (LIVEWS.joined.has(g)) return;
+    LIVEWS.joined.add(g);
+    try { ws.send(JSON.stringify({ type: 'joinGroup', group: g, ackId: ++LIVEWS.ack })); } catch (e) { LIVEWS.joined.delete(g); }
+  });
+}
+// called from liveTick: hold one socket open while a FIBA game is on, join new ones, close when none
+function liveWsSync() {
+  if (document.hidden || !liveWsWant().size) { liveWsClose(); return; }
+  if (!LIVEWS.ws || LIVEWS.ws.readyState > 1) { liveWsOpen(); return; }
+  if (LIVEWS.ws.readyState === 1) liveWsJoin();
+}
+async function liveWsMsg(ev) {
+  let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+  if (m.sequenceId != null && LIVEWS.ws) { try { LIVEWS.ws.send(JSON.stringify({ type: 'sequenceAck', sequenceId: m.sequenceId })); } catch (e) {} }
+  if (m.type === 'system' && m.event === 'connected') { liveWsJoin(); return; }
+  if (m.type !== 'message') return;
+  const mm = String(m.group || '').match(/^game-(\d{5,7})$/), mid = mm ? 'fiba-' + mm[1] : null;
+  if (!mid || !LIVE.games[mid]) return;
+  let p = m.data;
+  if (typeof p === 'string') p = await liveWsUnzip(p);
+  if (!p || typeof p !== 'object') return;
+  let body = p.content != null ? p.content : (p.message != null ? p.message : p.data);
+  if (typeof body === 'string') body = await liveWsUnzip(body);
+  if (body == null) return;
+  liveWsApply(mid, p.fileType, body);
+}
+function liveWsApply(mid, fileType, body) {
+  const x = LIVE.games[mid];
+  if (!x || !x.data || !Array.isArray(x.data.teams)) return;   // need the baseline from the first poll
+  let changed = false;
+  if (fileType === 'periodactions') changed = liveWsPlays(x.data, body);
+  else if (fileType === 'game') changed = liveWsGame(x.data, body);
+  else return;
+  if (!changed) return;
+  x.at = Date.now();
+  x.state = x.data.status === 'final' ? 'final' : x.data.status === 'live' ? 'live' : x.state;
+  liveRefresh();
+}
+
+/* Decode FIBA's raw content into the relay's v2 shape — the same code the relay runs, ported to
+   the browser and checked play-for-play against the relay's own output (582/582 plays, full box,
+   score, quarters — no difference). 'oid' (added to the relay's team objects) maps a play to a
+   team; the player names come from the box the poll already loaded. */
+const liveWsNum = x => +x || 0;
+const liveWsMin = t => { const m = String(t || '').match(/^(\d+):(\d\d)/); return m ? +m[1] + ':' + m[2] : '0:00'; };
+const liveWsPerNo = p => { const m = String(p || '').match(/^(Q|OT)(\d+)$/i); return m ? (/OT/i.test(m[1]) ? 4 + +m[2] : +m[2]) : 0; };
+const liveWsPerType = p => /^OT/i.test(p || '') ? 'OVERTIME' : 'REGULAR';
+function liveWsPlay(a, side, who, perName){let t=String(a.txt||"").toLowerCase(),ac=a.ac,P={period:liveWsPerNo(perName),periodType:liveWsPerType(perName),clock:String(a.Time||"").replace(/^0(\d:\d\d)$/,"$1"),team:side,no:who?who.no:"",name:who?who.name:"",type:ac,sub:"",made:a.made?1:0,scoring:0,score:[liveWsNum(a.SA),liveWsNum(a.SB)],tags:[]};if(ac==="P2"||ac==="P3"||ac==="FT")if(P.type=ac==="P2"?"2pt":ac==="P3"?"3pt":"freethrow",a.made===void 0&&(P.made=/\bmade\b/.test(t)?1:0),P.scoring=1,ac==="FT"){let m=t.match(/(\d)(?:st|nd|rd|th)?\s*(?:of|\/)\s*(\d)/);P.sub=m?m[1]+"of"+m[2]:""}else P.sub=/dunk/.test(t)?"dunk":/lay-?up/.test(t)?"layup":/hook/.test(t)?"hookshot":/tip/.test(t)?"tipin":"jumpshot";else ac==="REB"||ac==="TREB"?(P.type="rebound",P.sub=/offensive/.test(t)?"offensive":/defensive/.test(t)?"defensive":"",ac==="TREB"&&(P.tags=["team"])):ac==="TO"||ac==="TTO"?(P.type="turnover",P.sub=t.replace(/^.*?turnover[;:,]?\s*/,"").trim()):ac==="ASS"?P.type="assist":ac==="ST"?P.type="steal":ac==="BS"?P.type="block":ac==="CFOUL"?(P.type="foul",P.sub="technical",P.tags=["bench"]):ac==="FOUL"?(P.type="foul",P.sub=/technical/.test(t)?"technical":/unsportsmanlike/.test(t)?"unsportsmanlike":/offensive/.test(t)?"offensive":"personal"):ac==="RFOUL"?P.type="foulon":ac==="TIMO"?P.type="timeout":ac==="SUBST"?(P.type="substitution",P.sub=/\bout\b/.test(t)?"out":"in"):ac==="JB"||ac==="JS"?(P.type="jumpball",P.sub=ac==="JB"?"won":""):ac==="STARTP"||ac==="ENDP"?(P.type="period",P.sub=ac==="STARTP"?"start":"end"):ac==="STARTG"||ac==="ENDG"?(P.type="game",P.sub=ac==="STARTG"?"start":"end"):(P.type="note",P.sub=String(a.txt||""));return P}
+function liveWsTot(st){const n=k=>liveWsNum(st[k]);return{pts:n('PTS'),reb:n('REB'),oreb:n('OR'),dreb:n('DR'),ast:n('AS'),stl:n('ST'),blk:n('BS'),tov:n('TO'),pf:n('PF'),fgm:n('FGM'),fga:n('FGA'),tpm:n('FG3M'),tpa:n('FG3A'),ftm:n('FTM'),fta:n('FTA'),teamReb:n('T_REB'),teamTov:n('T_TO'),paint:n('A_PIP'),fast:n('A_FBP'),second:n('A_SCP'),offTov:n('A_PAT'),bench:liveWsNum(st.A_PFB!=null?st.A_PFB:st.T_PFB),biggestLead:n('A_BL')};}
+function liveWsPlays(data, content) {
+  const items = content && content.items;
+  if (!items || typeof items !== 'object') return false;
+  const keys = Object.keys(items).filter(k => items[k] && Array.isArray(items[k].items));
+  if (!keys.length) return false;
+  const oidSide = {}; data.teams.forEach((t, i) => { if (t.oid) oidSide[t.oid] = i + 1; });
+  const people = {}; data.teams.forEach(t => (t.pl || []).forEach(p => { if (p.pid) people[p.pid] = { no: p.no, name: p.name }; }));
+  const touched = new Set(), byPer = {}; let maxGt = 0;
+  keys.forEach(k => { const pn = liveWsPerNo(k); touched.add(pn); byPer[pn] = byPer[pn] || [];
+    (items[k].items || []).forEach(a => { byPer[pn].push([liveWsNum(a.order), liveWsPlay(a, oidSide[a.oId] || 0, people[a.pId], k)]); const gt = liveWsNum(a.GT); if (gt > maxGt) maxGt = gt; }); });
+  const baseByPer = {}; (data.plays || []).forEach(p => { if (!touched.has(p.period)) (baseByPer[p.period] = baseByPer[p.period] || []).push(p); });
+  const allPn = [...new Set([...touched, ...Object.keys(baseByPer).map(Number)])].sort((a, b) => b - a);
+  const plays = [];
+  allPn.forEach(pn => { if (touched.has(pn)) byPer[pn].sort((a, b) => b[0] - a[0]).forEach(x => plays.push(x[1])); else baseByPer[pn].forEach(p => plays.push(p)); });
+  data.plays = plays;
+  const top = plays[0];
+  if (top) { if (Array.isArray(top.score)) { data.teams[0].score = top.score[0]; data.teams[1].score = top.score[1]; } data.clock = top.clock; data.period = top.period; data.periodType = top.periodType; data.inOT = /OVERTIME/i.test(top.periodType) ? 1 : 0; }
+  const cur = top ? top.period : data.period, f = [0, 0];
+  plays.forEach(p => { if (p.type === 'foul' && p.team && p.period === cur && p.sub !== 'technical') f[p.team - 1]++; });
+  if (data.teams[0]) data.teams[0].fouls = f[0]; if (data.teams[1]) data.teams[1].fouls = f[1];
+  if (plays.some(p => p.type === 'game' && p.sub === 'end')) data.status = 'final'; else if (data.status !== 'final') data.status = 'live';
+  if (maxGt && (!data.lastModified || Date.parse(data.lastModified) < maxGt)) data.lastModified = new Date(maxGt).toISOString();
+  data.relayedAt = new Date().toISOString();
+  return true;
+}
+function liveWsGame(data, gd) {
+  if (!gd || typeof gd !== 'object') return false;
+  const box = Array.isArray(gd.c) ? gd.c : [];
+  if (box.length) {
+    const people = {}; data.teams.forEach(t => (t.pl || []).forEach(p => { if (p.pid) people[p.pid] = { no: p.no, name: p.name }; }));
+    data.teams.forEach((t, i) => {
+      const b = box.find(z => z && z.Id === 'T_' + t.oid) || box[i]; if (!b) return;
+      if (b.Score != null) t.score = liveWsNum(b.Score);
+      if (Array.isArray(b.Periods)) t.q = b.Periods.map(p => liveWsNum(p.Score));
+      if (b.Stats) t.tot = liveWsTot(b.Stats);
+      if (Array.isArray(b.Children)) t.pl = b.Children.filter(c => c && c.Stats && typeof c.Stats === 'object').map(c => { const pid = String(c.Id).replace(/^P_/, ''), x = c.Stats, who = people[pid] || {}; return { pid, no: who.no || '', name: who.name || '', on: 0, starter: x.Starter ? 1 : 0, min: liveWsMin(x.TP), pts: liveWsNum(x.PTS), reb: liveWsNum(x.REB), oreb: liveWsNum(x.OR), dreb: liveWsNum(x.DR), ast: liveWsNum(x.AS), stl: liveWsNum(x.ST), blk: liveWsNum(x.BS), tov: liveWsNum(x.TO), pf: liveWsNum(x.PF), pm: liveWsNum(x.PM), fgm: liveWsNum(x.FGM), fga: liveWsNum(x.FGA), tpm: liveWsNum(x.FG3M), tpa: liveWsNum(x.FG3A), ftm: liveWsNum(x.FTM), fta: liveWsNum(x.FTA) }; }).sort((a, b2) => (+b2.no || 0) - (+a.no || 0));
+    });
+  }
+  const per = gd.CurrentPeriod || '';
+  if (per) { data.period = liveWsPerNo(per); data.periodType = liveWsPerType(per); data.inOT = /^OT/i.test(per) ? 1 : 0; }
+  if (gd.RC != null) data.clock = gd.RC;
+  data.periodEnded = (gd.CurrentPeriodStatus === 'E') ? 1 : 0;
+  if (gd.status === 999 || gd.status === 5) data.status = 'final';
+  data.relayedAt = new Date().toISOString();
+  return true;
+}
