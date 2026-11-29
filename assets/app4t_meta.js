@@ -84,6 +84,13 @@ function hsMeta(hash) {
       return page(g.h + sc + g.a + ' — Post Game Report', 'Post game report of ' + g.h + sc + g.a + ', ' + label + (g.date ? ', ' + hsMetaDate(g) : '') +
         ': key insights, game flow and runs, four factors, shot zones, box scores, advanced numbers and lineups. Download it as a PDF.', { index: false });
     }
+    if (sub === 'wp' && parts[3]) {
+      const g = GAME_BY_MID[parts[3]];
+      if (!g || g.cid !== c.id) return page('Win probability', label, { index: false });
+      const sc = (g.hs !== undefined && g.hs !== null && g.hs !== '') ? ' ' + g.hs + '–' + g.as + ' ' : ' v ';
+      return page(g.h + sc + g.a + ' — Win Probability', 'Win probability of ' + g.h + sc + g.a + ', ' + label + (g.date ? ', ' + hsMetaDate(g) : '') +
+        ': each team\'s chance to win after every play, the biggest swings and who moved the needle.', { index: false });
+    }
     if (sub === 'box' && parts[3]) {
       const g = GAME_BY_MID[parts[3]];
       if (!g || g.cid !== c.id) return page('Box score', label, { index: false });

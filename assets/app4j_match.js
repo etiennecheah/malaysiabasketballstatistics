@@ -24,7 +24,7 @@ function ensurePbp(cid) {
   const s = document.createElement('script');
   s.src = HS.BASE + 'pbp/' + cid + '.js';
   // the Watch page repaints only its panels, so its video keeps playing
-  const done = () => { if (HS.hash().indexOf('/pbp/') >= 0) softRoute(); else if (HS.hash().indexOf('#/watch/') === 0 && typeof watchRefresh === 'function') watchRefresh(); };
+  const done = () => { if (/\/(pbp|wp)\//.test(HS.hash())) softRoute(); else if (HS.hash().indexOf('#/watch/') === 0 && typeof watchRefresh === 'function') watchRefresh(); };
   s.onload = () => { PBP_ST[cid] = PBP_DATA[cid] ? 'done' : 'error'; done(); };
   s.onerror = () => { PBP_ST[cid] = 'error'; done(); };
   document.head.appendChild(s);
@@ -51,6 +51,8 @@ function matchHead(cid, mid, tab) {
   if (typeof hasGameShots === 'function' && hasGameShots(cid, mid)) tabs.push(['shots', 'Shot Chart', true]);
   // the Post Game Report wherever the game is final with a play-by-play (app4zc_postgame.js)
   if (typeof hasPostgame === 'function' && hasPostgame(cid, mid)) tabs.push(['postgame', 'Post Game Report', true]);
+  // win probability wherever the game is final with a play-by-play (app4zr_wp.js)
+  if (typeof hasWP === 'function' && hasWP(cid, mid)) tabs.push(['wp', 'Win Probability', true]);
   const status = g.st === 'COMPLETE' ? (g.ff ? 'Forfeit · awarded 20–0' : g.hs == null ? 'Final · score not published' : g.sb ? 'Final · score from the box score' : 'Final') : g.st === 'NOT_PLAYED' ? 'Not played' : g.st;
   // the header, line score, game flow and section tabs are drawn by app4zj_gamebox.js
   return GBX.head({ cid, mid, g, tab, tabs, periods, status, round: phaseLabel(c, mid) });

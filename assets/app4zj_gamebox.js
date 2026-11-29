@@ -238,6 +238,7 @@ const GBX = (() => {
         <div class="gb-mid"><div class="gb-score"><span class="gb-n${lead === 0 ? ' lead' : ''}">${odo(g.mid + ':h', h.score, at)}</span><span class="gb-clk">${clock}</span><span class="gb-n${lead === 1 ? ' lead' : ''}">${odo(g.mid + ':a', a.score, at)}</span></div>${line}</div>
         <div class="gb-tm r"><div><b>${esc(a.name)}</b><b class="gb-code">${esc(watchCode(a.name))}</b>${foul(a)}</div>${crest(a.name, 64)}</div>
       </div>
+      ${typeof wpLiveBar === 'function' ? wpLiveBar(x) : ''}
       <div class="gb-cmp">${bars}</div>
       <div class="gb-upd"><span class="gb-ring${fin ? ' done' : ''}" style="animation-duration:${((LIVE.wait || 15e3) / 1000).toFixed(1)}s;animation-delay:-${Math.min((LIVE.wait || 15e3) / 1000, Math.max(0, (Date.now() - (LIVE.last || at)) / 1000)).toFixed(1)}s;animation-iteration-count:1;animation-fill-mode:forwards" aria-hidden="true"></span>Score, clock, players and plays · updated <b data-gbago="${at}">${liveAgo(at)}</b><span class="gb-sp"></span>${fin ? 'Joins the season stats at the next database update' : `Updates by itself, ${liveCadence()}`}</div>
     </section>`;
