@@ -81,7 +81,9 @@ function liveCandidates() {
 
 // how the reader is told the page keeps itself current
 function liveCadence() {
-  if (liveList('live').some(x => liveIsFiba(x.data))) return 'every minute, from FIBA\u2019s game page (a few minutes behind the arena)';
+  const fiba = liveList('live').filter(x => liveIsFiba(x.data));
+  if (fiba.length && fiba.every(x => liveFibaApi(x.data))) return 'every 15 s, from FIBA\u2019s live stats (about half a minute behind the arena)';
+  if (fiba.length) return 'every minute, from FIBA\u2019s game page (a few minutes behind the arena)';
   return LIVE.batch === false ? 'every 30 s' : liveFeedWait() != null ? 'seconds after the official feed' : 'every 15 s';
 }
 function liveFast() { return /^#\/(home|live\/|watch\/)/.test(HS.hash()) || HS.hash() === '' || HS.hash() === '#/'; }
@@ -89,11 +91,14 @@ function liveFast() { return /^#\/(home|live\/|watch\/)/.test(HS.hash()) || HS.h
 /* One request for every game being followed (relay v3: /games?ids=…), so the count of
    requests does not grow with the number of games on at once. A relay that does not
    know /games (v2) gets the old one-request-per-game instead, from then on. */
-/* FIBA events (relay v3.2): their fixtures are 'fiba-<FIBA game id>', and the relay reads each game
-   from FIBA's public game page, which FIBA's CDN keeps for up to 4 minutes — so these games are a
-   few minutes behind the arena. Competition id -> FIBA's event slug. */
+/* FIBA events (relay v3.2): their fixtures are 'fiba-<FIBA game id>'. Competition id -> FIBA's event slug.
+   Relay v3.3 reads each game from FIBA's live stats (game-live-info, the feed FIBA's own game page polls,
+   cached 20 s by FIBA's CDN) and says so with via: 'api'; those games are asked for every 15 s. The game
+   page itself, which FIBA's CDN keeps for 4 minutes and more, is only the relay's fallback (via: 'page'):
+   then once a minute is plenty. */
 const LIVE_FIBA = { 'fiba-acpq-2029': 'fiba-asia-cup-2029-pre-qualifiers' };
-const LIVE_FIBA_WAIT = 60e3;
+const LIVE_FIBA_WAIT = 60e3, LIVE_FIBA_FAST = 15e3;
+const liveFibaApi = d => !!(d && d.src === 'fiba' && d.via === 'api');
 const liveFibaEvent = m => { const g = GAME_BY_MID[m]; return /^fiba-\d{5,7}$/.test(m) && g ? LIVE_FIBA[g.cid] || null : null; };
 const liveIsFiba = d => !!(d && d.src === 'fiba');
 async function liveFetchFiba(mids, out) {
@@ -166,8 +171,10 @@ async function liveTick() {
   // when to ask again: just after the feed's next copy (relay v3.1), else every 15 s (v3) or 30 s (older
   // relay) on the fast pages, every 60 s elsewhere, and every 5 minutes with nothing near tip-off
   let fast = LIVE.batch === false ? 30e3 : (liveFeedWait() || LIVE_FAST);
-  // FIBA's page changes at most every few minutes: once a minute is plenty when only FIBA games are on
-  if (cands.length && cands.every(g => liveFibaEvent(g.mid))) fast = LIVE_FIBA_WAIT;
+  // only FIBA games on: every 15 s while the relay reads FIBA's live stats, else once a minute (FIBA's
+  // game page changes at most every few minutes)
+  if (cands.length && cands.every(g => liveFibaEvent(g.mid)))
+    fast = cands.some(g => LIVE.games[g.mid] && liveFibaApi(LIVE.games[g.mid].data)) ? LIVE_FIBA_FAST : LIVE_FIBA_WAIT;
   const wait = cands.length ? (liveFast() || document.getElementById('cn') ? fast : 60e3) : 5 * 60e3;
   LIVE.wait = wait;
   liveRefresh();
