@@ -95,6 +95,16 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      - name: publish to Cloudflare (hoopstats.my)
+        if: steps.run.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "no CLOUDFLARE_API_TOKEN secret yet: skipped"; exit 0; fi
+          [ -f wrangler.jsonc ] || { echo "wrangler.jsonc missing: skipped"; exit 0; }
+          for i in 1 2 3; do npx --yes wrangler@4 deploy && exit 0; echo "retry $i"; sleep 30; done
+          exit 1
       - name: start a fresh run to keep watching
         if: always() && steps.run.outputs.again == 'true'
         env:
