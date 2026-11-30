@@ -6,6 +6,12 @@
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
   "preview_urls": false,
+  // Routes only take effect while the hoopstats.my / www DNS records are proxied (orange cloud).
+  // www is sent to hoopstats.my by a Cloudflare Redirect Rule before it reaches the Worker.
+  "routes": [
+    { "pattern": "hoopstats.my/*", "zone_name": "hoopstats.my" },
+    { "pattern": "www.hoopstats.my/*", "zone_name": "hoopstats.my" }
+  ],
   "assets": {
     "directory": "./_site",
     // like GitHub Pages: /p/123 -> /p/123/, unknown addresses get 404.html
