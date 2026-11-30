@@ -32,8 +32,8 @@ const COMPLOGOS = DB.complogos || {};
 const PALIAS = DB.palias || {};
 // Box scores ship as {t:[team names], p:[schema-ordered arrays]}; hydrate lazily,
 // because most sessions only ever open a handful of the ~2,000 games. They come in their own
-// file after the first page (HS.boxes -> boxesArrived); the prerender has them first, as DB_BOX.
-const BOX_RAW = DB.boxes || (typeof DB_BOX === 'object' && DB_BOX) || {};
+// file after the first page (HS.boxes -> boxesArrived); the prerender has them first, as DB_BOXA + DB_BOX.
+const BOX_RAW = DB.boxes || (typeof DB_BOX === 'object' && Object.assign({}, typeof DB_BOXA === 'object' ? DB_BOXA : {}, DB_BOX)) || {};
 const BKEYS = DB.bkeys || [];
 const BOX_CACHE = {};
 const BOXES = {

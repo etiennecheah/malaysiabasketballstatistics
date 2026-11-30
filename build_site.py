@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the published site into public/: the app, its data and a page per player, competition, team and box score (prerender.js)."""
-import re, json, os, io, sys, shutil, base64, hashlib, subprocess, urllib.parse
+import re, json, os, io, sys, shutil, base64, hashlib, subprocess, urllib.parse, datetime
 
 R = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(R, 'assets')
@@ -303,6 +303,37 @@ def put(out, rel, content):
     return len(content)
 
 
+def minify(kind, text):
+    """The app and the stylesheet without comments and spaces (esbuild, run through npx): about a fifth
+    less to download and parse on a first visit. Names are kept as they are (no renaming), so the app's
+    parts still find each other. If esbuild cannot be run, the file is published as written."""
+    if os.environ.get('HS_NO_MINIFY'):
+        return text
+    args = ['--minify'] if kind == 'css' else ['--minify-whitespace', '--minify-syntax']
+    try:
+        r = subprocess.run(['npx', '--yes', 'esbuild@0.24.0', '--loader=' + kind, '--log-level=error', '--charset=utf8'] + args,
+                           input=text, capture_output=True, text=True, timeout=300)
+    except Exception as e:
+        print('minify %s skipped: %s' % (kind, e))
+        return text
+    if r.returncode or len(r.stdout) < len(text) * 0.3:
+        print('minify %s skipped: %s' % (kind, (r.stderr or 'output too small')[-500:]))
+        return text
+    return r.stdout
+
+
+# Cloudflare (Workers static assets) reads this file and sends these headers. The app, data and
+# stylesheet under assets/ and the pictures under img/ are named by their content, so a browser may
+# keep them for a year without asking again: a returning visitor downloads only what changed.
+HEADERS = """/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  Cache-Control: public, max-age=604800
+"""
+
+
 def hashed(out, base, stem, ext, content):
     h = hashlib.sha1(content.encode('utf-8')).hexdigest()[:10]
     rel = 'assets/%s.%s.%s' % (stem, h, ext)
@@ -336,20 +367,42 @@ def write_site(payload, css):
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     n_img, img_bytes = externalize_images(payload, out, base)
+    # Finished competitions (the archive) and the rest go in separate files. The archive is about
+    # nine tenths of the data and changes only when an old competition is corrected, so a returning
+    # visitor keeps it (named by content, cached for a year) and after a sync downloads only the
+    # current competitions' part. Each file comes in two parts the same way: data, box scores, ratings.
+    arc_i, arc_cids, arc_mids = archive_split(payload['comps'])
+    arc_c = [payload['comps'][i] for i in arc_i]
+    for i in arc_i:
+        payload['comps'][i] = 0
     more = {k: payload.pop(k) for k in MORE_KEYS if k in payload}
-    more_url = hashed(out, base, 'db-more', 'js', 'HS.more(' + js_json(more) + ');')
-    # the box scores (half the data) come in a file of their own right after the first page is drawn
+    more_a = {k: {x: y for x, y in v.items() if (x in arc_mids if k == 'pbpPer' else x in arc_cids)}
+              for k, v in more.items() if isinstance(v, dict) and k != 'onoffMeta'}
+    more_c = {k: ({x: y for x, y in v.items() if x not in more_a.get(k, {})} if k in more_a else v) for k, v in more.items()}
+    more_urls = [hashed(out, base, 'db-morea', 'js', 'HS.more(' + js_json(more_a) + ',"a");'),
+                 hashed(out, base, 'db-more', 'js', 'HS.more(' + js_json(more_c) + ',"c");')]
+    # the box scores (half the data) come in files of their own right after the first page is drawn
     # (HS.boxes): Home and the directories never read them, and a page the server drew stays on screen
-    # until they are in. The prerender reads them first, as DB_BOX
+    # until they are in. The prerender reads them first, as DB_BOXA + DB_BOX
     boxes = payload.pop('boxes', {})
-    box_url = hashed(out, base, 'db-box', 'js', 'var DB_BOX=' + js_json(boxes) + ';if(typeof HS!=="undefined")HS.boxes(DB_BOX);')
-    payload['more'] = more_url
-    payload['box'] = box_url
-    db = 'var DB=' + js_json(payload) + ';'
+    box_a = {m: b for m, b in boxes.items() if m in arc_mids}
+    box_c = {m: b for m, b in boxes.items() if m not in box_a}
+    box_urls = [hashed(out, base, 'db-boxa', 'js', 'var DB_BOXA=' + js_json(box_a) + ';if(typeof HS!=="undefined")HS.boxes(DB_BOXA,"a");'),
+                hashed(out, base, 'db-box', 'js', 'var DB_BOX=' + js_json(box_c) + ';if(typeof HS!=="undefined")HS.boxes(DB_BOX,"c");')]
+    payload['more'] = more_urls
+    payload['box'] = box_urls
+    arc_url = hashed(out, base, 'db-arc', 'js', 'var DB_ARC=' + js_json({'i': arc_i, 'c': arc_c}) + ';')
+    # db.js puts the archived competitions back in their places (db-arc.js runs first: both are deferred)
+    db = ('var DB=' + js_json(payload) + ';(function(){var a=typeof DB_ARC==="object"?DB_ARC:null;'
+          'if(a)a.i.forEach(function(k,n){DB.comps[k]=a.c[n]});else DB.comps=DB.comps.filter(Boolean)})();')
     db_url = hashed(out, base, 'db', 'js', db)
-    js = '\n\n'.join(open(os.path.join(A, p)).read() for p in PARTS)
+    print('archive: %d of %d competitions, %d box scores (data %.2f MB, current part %.2f MB)'
+          % (len(arc_i), len(payload['comps']), len(box_a), os.path.getsize(os.path.join(out, arc_url[len(base):])) / 1048576, len(db) / 1048576))
+    js = minify('js', '\n\n'.join(open(os.path.join(A, p)).read() for p in PARTS))
     js_url = hashed(out, base, 'app', 'js', js)
+    css = minify('css', css)
     css_url = hashed(out, base, 'style', 'css', css)
+    put(out, '_headers', HEADERS)
     # scout.html: the film-tagging tool, run in a frame by #/scout and #/scouting (app4zg_scout.js)
     for f in ('og.png', 'favicon.png', 'scout.html'):
         if os.path.exists(os.path.join(A, f)):
@@ -364,12 +417,13 @@ def write_site(payload, css):
     # It hides the pages from casual visitors only: GitHub Pages still serves every file to anyone.
     g = (cfg.get('gate_sha256') or '').strip().lower()
     gate = (GATE_HEAD.replace('@HASH@', g), GATE_BODY) if g else ('', '')
-    shell = SHELL.format(base=base, site=url, css=css_url, db=db_url, js=js_url, verify=verify, gatehead=gate[0], gatebody=gate[1])
+    shell = SHELL.format(base=base, site=url, css=css_url, arc=arc_url, db=db_url, js=js_url, verify=verify, gatehead=gate[0], gatebody=gate[1])
     tmp = os.path.join(D, 'shell.tmp')
     open(tmp, 'w').write(shell)
+    loc = lambda u: os.path.join(out, u[len(base):])
     sh = subprocess.run(['node', os.path.join(R, 'prerender.js'), out, tmp, url,
-                         os.path.join(out, db_url[len(base):]), os.path.join(out, js_url[len(base):]),
-                         os.path.join(out, box_url[len(base):]), box_url],
+                         loc(arc_url) + ',' + loc(db_url), loc(js_url),
+                         ','.join(loc(u) for u in box_urls), ','.join(box_urls)],
                         capture_output=True, text=True)
     os.remove(tmp)
     sys.stdout.write(sh.stdout)
@@ -378,9 +432,30 @@ def write_site(payload, css):
     if sh.stderr.strip():
         print(sh.stderr.strip()[-2000:])
     first = len(db) + len(js) + len(css)
-    after = sum(os.path.getsize(os.path.join(out, u[len(base):])) for u in (more_url, box_url))
+    after = sum(os.path.getsize(loc(u)) for u in more_urls + box_urls)
     print('site: %s  data %.2f MB (+%.2f MB after the first page), app %d kB, css %d kB, %d images (%.2f MB)'
           % (url, len(db) / 1048576, after / 1048576, len(js) / 1024, len(css) / 1024, n_img, img_bytes / 1048576))
+
+
+def archive_split(comps):
+    """Which competitions are finished for good: every game played (or called off), no note that more is
+    to come, and the last game two weeks or more before the newest game played anywhere. Decided from the data,
+    not the clock, so a build is the same whenever it runs. -> (their places in comps, their ids, their games)"""
+    dates = [g.get('date') or '' for c in comps for g in c.get('games', []) if g.get('st') == 'COMPLETE']
+    newest = max(dates) if dates else ''
+    try:
+        cut = (datetime.date.fromisoformat(newest) - datetime.timedelta(days=14)).isoformat()
+    except ValueError:
+        return [], set(), set()
+    idx, cids, mids = [], set(), set()
+    for i, c in enumerate(comps):
+        gs = c.get('games', [])
+        last = max([g.get('date') or '' for g in gs] or [''])
+        if gs and not c.get('open') and last and last < cut and all(g.get('st') in ('COMPLETE', 'NOT_PLAYED') for g in gs):
+            idx.append(i)
+            cids.add(str(c['id']))
+            mids.update(str(g['mid']) for g in gs)
+    return idx, cids, mids
 
 
 def js_json(obj):
@@ -422,7 +497,8 @@ SHELL = """<!doctype html>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{css}">
 <script>try{{var t=localStorage.getItem("hsmy-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}</script>
-{gatehead}<script defer src="{db}"></script>
+{gatehead}<script defer src="{arc}"></script>
+<script defer src="{db}"></script>
 <script defer src="{js}"></script>
 {{{{PRELOAD}}}}
 {{{{LD}}}}

@@ -76,31 +76,49 @@ const HS = (() => {
     if (onerror) s.onerror = onerror;
     document.head.appendChild(s);
   };
-  // The box scores come in a file of their own right after the first page (DB.box -> boxes()). Home and
-  // the directories never read them; any other page waits for them (route(): a page the server drew
-  // stays on screen meanwhile) and is drawn when they arrive. A failed load is tried once more.
-  let boxIn = false, boxTry = 0;
-  const boxesIn = () => boxIn || !DB.box || typeof DB_BOX === 'object';
+  // The box scores come in files of their own right after the first page (DB.box -> boxes()): the finished
+  // competitions' (kept by the browser for good) and the current ones'. Home and the directories never
+  // read them; any other page waits for them (route(): a page the server drew stays on screen meanwhile)
+  // and is drawn when both are in. A failed load is tried once more. DB.box may also be one file (older builds).
+  const srcs = x => [].concat(x || []);
+  const boxGot = {}, boxTries = {};
+  let boxIn = false;
+  const boxesIn = () => boxIn || !DB.box || typeof DB_BOX === 'object' && (srcs(DB.box).length < 2 || typeof DB_BOXA === 'object');
   function loadBoxes() {
-    load(DB.box, () => { if (++boxTry < 2) setTimeout(loadBoxes, 1500); else loadMore(); });
+    srcs(DB.box).forEach((src, i) => {
+      if (boxGot[i ? 'c' : 'a'] || src in boxTries) return;
+      const go = () => load(src, () => { if (++boxTries[src] < 2) setTimeout(go, 1500); else loadMore(); });
+      boxTries[src] = 0;
+      go();
+    });
   }
-  function boxes(part) {
+  function boxes(part, which) {
     if (boxIn) return;
-    boxIn = true;
     if (typeof boxesArrived === 'function') boxesArrived(part);
+    boxGot[which || 'c'] = 1;
+    if (which && srcs(DB.box).length > 1 && !(boxGot.a && boxGot.c)) return;
+    boxIn = true;
     if (typeof softRoute === 'function' && document.getElementById('app')) softRoute();
     loadMore();
   }
-  // The ratings (BPM, PER, Win Shares, on/off) and the play-by-play periods come in a second file after
-  // the box scores; the pages that show them are drawn again when it arrives.
+  // The ratings (BPM, PER, Win Shares, on/off) and the play-by-play periods come in a second pair of files
+  // after the box scores; the pages that show them are drawn again when both are in.
   let moreIn = false, moreAsked = false;
+  const moreGot = {};
   function loadMore() {
     if (!DB.more || moreIn || moreAsked) return;
     moreAsked = true;
-    load(DB.more);
+    srcs(DB.more).forEach(src => load(src));
   }
-  function more(part) {
-    Object.assign(DB, part);
+  function more(part, which) {
+    // the two parts hold the same keys (bpm, adv, …) for different competitions: merged key by key
+    Object.keys(part).forEach(k => {
+      const v = part[k];
+      if (DB[k] && typeof DB[k] === 'object' && !Array.isArray(DB[k]) && v && typeof v === 'object' && !Array.isArray(v)) Object.assign(DB[k], v);
+      else DB[k] = v;
+    });
+    moreGot[which || 'c'] = 1;
+    if (which && srcs(DB.more).length > 1 && !(moreGot.a && moreGot.c)) return;
     moreIn = true;
     if (typeof PV !== 'undefined') PV.data = null;
     if (/^#\/(p|c|compare|watch|stats)\//.test(hash()) && typeof softRoute === 'function') softRoute();

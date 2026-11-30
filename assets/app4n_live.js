@@ -19,7 +19,9 @@
    claude/live-game-feed.md and claude/live-relay-v3.md).
    ========================================================================= */
 
-const LIVE_RELAY = 'https://hoopstatsmy-live.etiennecheah26.workers.dev';
+// relay v3.5 answers on hoopstats.my's own subdomain, where Cloudflare's cache is shared between viewers;
+// copies elsewhere (github.io, a local server) keep using the workers.dev address
+const LIVE_RELAY = /(^|\.)hoopstats\.my$/.test(location.hostname) ? 'https://live.hoopstats.my' : 'https://hoopstatsmy-live.etiennecheah26.workers.dev';
 const LIVE_FAST = 15e3;   // Home, a live game page and the Watch page, when the relay gives no timing
 /* Relay v3.1 says, for each game, how many seconds until Genius Sports' CDN can have a
    newer copy (nextIn; the feed refreshes about every 30 s). On the fast pages the next

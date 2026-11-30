@@ -2278,7 +2278,8 @@
   .vs-row span{ color:rgba(255,255,255,.72); font-weight:600; } .vs-row span:last-child{ text-align:right; }
   .vs-row span:first-child.on{ color:oklch(78% 0.13 255); } .vs-row span:last-child.on{ color:oklch(86% 0.14 86); }
   .vs-row em{ font:600 10px var(--display); font-style:normal; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.45); text-align:center; }
-  @media (max-width:760px){
+  /* stacked up to 900px: between 760 and 900 (a portrait tablet) the three columns squeezed the names to a word a line */
+  @media (max-width:900px){
     .vs-in{ grid-template-columns:1fr 1fr; padding:20px 16px 0; gap:10px; align-items:end; }
     .vs-mid{ grid-column:1 / -1; grid-row:1; padding-bottom:6px; }
     .vs .cmp-hero, .vs .cmp-hero.b{ flex-direction:column; align-items:center; text-align:center; gap:8px; }
@@ -8710,3 +8711,13 @@ rect.wp-h{ fill:var(--wph); } rect.wp-a{ fill:var(--wpa); }
 .wp-live small{ grid-column:1/-1; text-align:center; font-size:11.5px; opacity:.7; margin-top:-4px; }
 @media (prefers-reduced-motion: reduce){ .wp-bar i{ transition:none; } }
 /* <<< WIN PROBABILITY <<< */
+
+
+/* ==========================================================================
+   update-138: tablet fixes from the pre-launch audit
+   ========================================================================== */
+/* a player's Splits: the tier switcher (one button per tier, up to ten or more) scrolls in its own row
+   instead of making the whole page wider than a portrait tablet */
+.pv-sec-h .r{ max-width:100%; min-width:0; }
+.pv-sec-h .r > .seg{ max-width:100%; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
+.pv-sec-h .r > .seg .seg-btn{ flex:none; white-space:nowrap; }

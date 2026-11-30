@@ -4,13 +4,14 @@
 // itself is run here, in Node, with a stand-in for the browser), plus that page's
 // title, description and structured data. The app replaces it with the live page
 // once its scripts arrive.
-//   node prerender.js <out dir> <shell template> <site url> <db.js> <app.js>
+//   node prerender.js <out dir> <shell template> <site url> <db-arc.js,db.js> <app.js> <box files> <box urls>
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const [OUT, SHELL, SITE, DBJS, APPJS, BOXJS, BOXURL] = process.argv.slice(2);
 // a page that reads the box scores starts fetching them with the rest (Home and the directories
 // fetch them after they are drawn, so on a slow line they don't share it): the same list as ROUTE_NO_BOX
 const NO_BOX = /^(|home|players|competitions|teams|live|me|admin|privacy|help)$/;
-const preload = r => (BOXURL && !NO_BOX.test(String(r || '').split('/')[0]) ? '<link rel="preload" as="script" href="' + BOXURL + '">' : '');
+// the box scores come in two files (finished competitions, then the rest): both are preloaded
+const preload = r => (BOXURL && !NO_BOX.test(String(r || '').split('/')[0]) ? BOXURL.split(',').map(u => '<link rel="preload" as="script" href="' + u + '">').join('') : '');
 const BASE = new URL(SITE).pathname.replace(/\/?$/, '/');
 const shell = fs.readFileSync(SHELL, 'utf8');
 
@@ -52,9 +53,10 @@ const ctx = {
 };
 ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(DBJS, 'utf8'), ctx, { filename: 'db.js' });
-// the box scores, which the browser loads after the first page: here they are in before the app starts (DB_BOX)
-if (BOXJS) vm.runInContext(fs.readFileSync(BOXJS, 'utf8'), ctx, { filename: 'db-box.js' });
+// the data: db-arc.js (finished competitions) then db.js, which puts them back in place
+DBJS.split(',').forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: path.basename(f) }));
+// the box scores, which the browser loads after the first page: here they are in before the app starts (DB_BOXA, DB_BOX)
+if (BOXJS) BOXJS.split(',').forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: path.basename(f) }));
 vm.runInContext(fs.readFileSync(APPJS, 'utf8') + '\n;this.__route = route; this.__meta = hsMeta;', ctx, { filename: 'app.js' });
 
 // ---- every page that gets a file of its own
