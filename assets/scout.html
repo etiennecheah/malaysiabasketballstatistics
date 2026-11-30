@@ -1420,12 +1420,26 @@ const FF_BASE = (() => { try { return new URL('vendor/ffmpeg-0.12/', location.hr
 const ffPossible = () => !!CUR_FILE && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && typeof WebAssembly === 'object';
 let FF = null, FF_LOAD = null;
 function loadScript(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+// On Cloudflare the wasm is served in parts (ffmpeg-core.wasm.part0, .part1, ...), because Workers
+// takes files up to 25 MiB; join them here. Elsewhere (GitHub Pages, a local copy) the whole file is used.
+async function ffWasmURL(){
+  try {
+    const parts = [];
+    for (let i = 0; i < 9; i++){
+      const r = await fetch(FF_BASE + 'ffmpeg-core.wasm.part' + i);
+      if (!r.ok) break;
+      parts.push(await r.blob());
+    }
+    if (parts.length) return URL.createObjectURL(new Blob(parts, {type:'application/wasm'}));
+  } catch(e) {}
+  return FF_BASE + 'ffmpeg-core.wasm';
+}
 function getFF(){
   if (FF) return Promise.resolve(FF);
   return FF_LOAD || (FF_LOAD = (async () => {
     if (!window.FFmpegWASM) await loadScript(FF_BASE + 'ffmpeg.js');
     const ff = new window.FFmpegWASM.FFmpeg();
-    await ff.load({coreURL:FF_BASE + 'ffmpeg-core.js', wasmURL:FF_BASE + 'ffmpeg-core.wasm'});
+    await ff.load({coreURL:FF_BASE + 'ffmpeg-core.js', wasmURL:await ffWasmURL()});
     return (FF = ff);
   })().catch(e => { FF_LOAD = null; throw e; }));
 }
