@@ -1,0 +1,152 @@
+name: loadtest
+# Manual only. Real visitors are simulated from several GitHub runners at once (k6).
+# Only hoopstats.my pages and static files are requested: never the live relay, clips or sign-in.
+on:
+  workflow_dispatch:
+    inputs:
+      vus:
+        description: Peak visitors per runner (8 runners)
+        type: number
+        default: 500
+permissions:
+  contents: read
+concurrency:
+  group: loadtest
+  cancel-in-progress: false
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: grafana/setup-k6-action@v1
+      - name: write the visitor script
+        run: |
+          cat > visit.js <<'EOF'
+          import http from 'k6/http';
+          import { sleep, check } from 'k6';
+          import exec from 'k6/execution';
+
+          const BASE = __ENV.BASE || 'https://hoopstats.my';
+          const H = { 'User-Agent': 'HoopStatsMY-loadtest/1.0 (owner load test)', 'Accept-Encoding': 'gzip, br' };
+          const MAXVU = parseInt(__ENV.MAXVU || '500', 10);
+          const LEVELS = [0.05, 0.12, 0.25, 0.5, 1];   // share of the peak at each step
+          const STEP = +(__ENV.STEP || 120), RAMP = +(__ENV.RAMP || 30);                // each step: 30 s ramp, then 90 s held
+
+          const stages = [];
+          const thresholds = { http_req_failed: [{ threshold: 'rate<0.10', abortOnFail: true, delayAbortEval: '1m' }] };
+          LEVELS.forEach((f, i) => {
+            const n = Math.max(1, Math.round(MAXVU * f)), s = 'L' + (i + 1);
+            stages.push({ duration: RAMP + 's', target: n }, { duration: (STEP - RAMP) + 's', target: n });
+            thresholds[`http_req_duration{stage:${s}}`] = ['max>=0'];
+            thresholds[`http_req_duration{stage:${s},kind:page}`] = ['max>=0'];
+            thresholds[`http_reqs{stage:${s}}`] = ['count>=0'];
+            thresholds[`http_req_failed{stage:${s}}`] = ['rate>=0'];
+            thresholds[`data_received{stage:${s}}`] = ['count>=0'];
+            thresholds[`iterations{stage:${s}}`] = ['count>=0'];
+          });
+          ['200', '304', '403', '404', '429', '500', '502', '503', '520', '0'].forEach(c => { thresholds[`http_reqs{status:${c}}`] = ['count>=0']; });
+          stages.push({ duration: '30s', target: 0 });
+
+          export const options = {
+            discardResponseBodies: true,
+            scenarios: { visitors: { executor: 'ramping-vus', startVUs: 0, stages, gracefulRampDown: '15s' } },
+            thresholds,
+            summaryTrendStats: ['avg', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+          };
+
+          export function setup() {
+            const sm = http.get(BASE + '/sitemap.xml', { headers: H, responseType: 'text' }).body;
+            const urls = []; const re = /<loc>https:\/\/hoopstats\.my([^<]*)<\/loc>/g; let m;
+            while ((m = re.exec(sm))) urls.push(m[1]);
+            const html = http.get(BASE + '/', { headers: H, responseType: 'text' }).body;
+            const assets = []; const ra = /(?:href|src)="(\/assets\/[^"]+\.(?:css|js))"/g;
+            while ((m = ra.exec(html))) assets.push(m[1]);
+            const db = assets.find(a => /\/db\.[0-9a-f]+\.js$/.test(a));
+            const dbt = db ? http.get(BASE + db, { headers: H, responseType: 'text' }).body : '';
+            const lazy = []; const rl = /"(?:more|box)":"(\/assets\/db-(?:more|box)\.[0-9a-f]+\.js)"/g;
+            while ((m = rl.exec(dbt))) lazy.push(m[1]);
+            const imgs = [...new Set(dbt.match(/\/img\/[0-9a-f]{12}\.webp/g) || [])];
+            console.log(`pages ${urls.length}, assets ${assets.length}, lazy ${lazy.length}, images ${imgs.length}`);
+            return { urls, assets, lazy, imgs };
+          }
+
+          const pick = a => a[Math.floor(Math.random() * a.length)];
+          function stageNow() {
+            const t = exec.instance.currentTestRunDuration / 1000, i = Math.floor(t / STEP);
+            return i < LEVELS.length && t % STEP >= RAMP ? 'L' + (i + 1) : 'ramp';
+          }
+
+          export default function (d) {
+            exec.vu.metrics.tags.stage = stageNow();
+            const page = { headers: H, tags: { kind: 'page' } }, file = { headers: H, tags: { kind: 'file' } };
+            const res = http.get(BASE + pick(d.urls), page);
+            check(res, { 'page 200': r => r.status === 200 });
+            const imgs = []; for (let i = 0; i < 4; i++) if (d.imgs.length) imgs.push(['GET', BASE + pick(d.imgs), null, file]);
+            if (Math.random() < 0.2) {
+              // first visit: the browser has nothing cached yet
+              http.batch(d.assets.map(a => ['GET', BASE + a, null, file]));
+              http.batch(d.lazy.map(a => ['GET', BASE + a, null, file]).concat(imgs));
+            } else if (imgs.length) {
+              http.batch(imgs);
+            }
+            sleep(3 + Math.random() * 5);   // reading the page
+          }
+
+          export function handleSummary(data) {
+            return { ['summary-' + (__ENV.RUNNER || '0') + '.json']: JSON.stringify(data) };
+          }
+          EOF
+      - name: run
+        env:
+          K6_NO_USAGE_REPORT: 'true'
+        run: |
+          k6 run -q -e MAXVU=${{ inputs.vus }} -e RUNNER=${{ matrix.runner }} visit.js || echo "k6 exit $?"
+          ls -la summary-*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: summary-${{ matrix.runner }}
+          path: summary-*.json
+  report:
+    needs: load
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: summary-*
+          merge-multiple: true
+      - name: combine
+        env:
+          VUS: ${{ inputs.vus }}
+        run: |
+          python3 - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import glob, json, os
+          S = [json.load(open(f)) for f in sorted(glob.glob('summary-*.json'))]
+          vus = int(os.environ['VUS']); lv = [0.05, 0.12, 0.25, 0.5, 1]
+          def m(s, k): return s['metrics'].get(k, {}).get('values', {})
+          print(f"## Load test: {len(S)} runners, peak {vus} visitors each\n")
+          print("| Step | Visitors at once | Requests/s | Data served (Mbit/s) | Failed | Page p50 (ms) | Page p95 (ms) | All p95 (ms) | All p99 (ms) |")
+          print("|---|---|---|---|---|---|---|---|---|")
+          for i, f in enumerate(lv):
+              s = 'L%d' % (i + 1)
+              n = sum(max(1, round(vus * f)) for _ in S)
+              req = sum(m(x, 'http_reqs{stage:%s}' % s).get('count', 0) for x in S)
+              if not req: print(f"| {s} | {n} | (not reached) |||||||"); continue
+              fail = sum(m(x, 'http_req_failed{stage:%s}' % s).get('rate', 0) * m(x, 'http_reqs{stage:%s}' % s).get('count', 0) for x in S) / req
+              byt = sum(m(x, 'data_received{stage:%s}' % s).get('count', 0) for x in S)
+              pg = [m(x, 'http_req_duration{stage:%s,kind:page}' % s) for x in S]
+              al = [m(x, 'http_req_duration{stage:%s}' % s) for x in S]
+              med = lambda v: sorted(v)[len(v)//2] if v else 0
+              print(f"| {s} | {n} | {req/90:.0f} | {byt*8/90/1e6:.0f} | {fail*100:.2f}% | {med([p.get('med',0) for p in pg]):.0f} | {med([p.get('p(95)',0) for p in pg]):.0f} (worst {max(p.get('p(95)',0) for p in pg):.0f}) | {med([a.get('p(95)',0) for a in al]):.0f} | {med([a.get('p(99)',0) for a in al]):.0f} |")
+          tot = sum(m(x, 'http_reqs').get('count', 0) for x in S)
+          fails = sum(m(x, 'http_req_failed').get('rate', 0) * m(x, 'http_reqs').get('count', 0) for x in S)
+          data = sum(m(x, 'data_received').get('count', 0) for x in S)
+          print(f"\nTotal: {tot:,} requests, {fails:,.0f} failed, {data/1e9:.1f} GB received.")
+          codes = {c: sum(m(x, 'http_reqs{status:%s}' % c).get('count', 0) for x in S) for c in ['200', '304', '403', '404', '429', '500', '502', '503', '520', '0']}
+          print("Answers by status: " + ", ".join(f"{c}: {v:,}" for c, v in codes.items() if v))
+          EOF
