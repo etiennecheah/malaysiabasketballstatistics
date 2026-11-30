@@ -591,6 +591,52 @@ def apply_playoffs(out):
     return 'playoffs: ' + ' | '.join(done)
 
 
+def fix_win_loss(out):
+    """A published season line whose wins and losses do not add up to its games (the source left a game
+    out of W/L but counted it in G: U17 Girls 2019, Selangor v Sarawak) gets its W and L from the box
+    scores and final scores instead. Only where every final game of the competition has a box score, and
+    only when the box scores give exactly the line's number of games, so a consistent line is never touched."""
+    pk = out['pkeys']
+    bk = out['bkeys']
+    ig, iw, il = pk.index('g'), pk.index('w'), pk.index('l')
+    fixed = []
+    for c in out['comps']:
+        done = [g for g in c['games'] if g['st'] == 'COMPLETE']
+        if not done or any(g['mid'] not in out['boxes'] or g.get('hs') is None for g in done):
+            continue
+        lines = [r for r in c['players'] if len(r) > max(ig, iw, il) and r[ig] is not None]
+        if not any((r[iw] or 0) + (r[il] or 0) != r[ig] for r in lines):
+            continue
+        rec = collections.defaultdict(collections.Counter)
+        for g in done:
+            b = out['boxes'][g['mid']]
+            for row in b['p']:
+                r = {bk[i]: row[i] for i in range(min(len(row), len(bk)))}
+                pid, ti = r.get('pid'), r.get('ti')
+                if not pid or ti is None or ti < 0:
+                    continue
+                team = b['t'][ti]
+                played = _mins(r.get('min')) > 0 or any(float(r.get(k) or 0) for k in (
+                    'pts', 'fga', 'fta', 'oreb', 'dreb', 'ast', 'stl', 'blk', 'tov', 'pf', 'pm'))
+                if not played:
+                    continue
+                mine, theirs = (g['hs'], g['as']) if team == g['h'] else (g['as'], g['hs'])
+                a = rec[(str(pid), team)]
+                a['g'] += 1
+                a['w' if mine > theirs else 'l'] += 1
+        n = 0
+        for r in lines:
+            if (r[iw] or 0) + (r[il] or 0) == r[ig]:
+                continue
+            a = rec.get((str(r[0]), r[1]))
+            if a and a['g'] == r[ig] and a['w'] + a['l'] == r[ig]:
+                r[iw], r[il] = a['w'], a['l']
+                n += 1
+        if n:
+            fixed.append('%s %d' % (c['id'], n))
+    return 'win/loss taken from box scores: ' + (', '.join(fixed) or 'none needed')
+
+
 def _mins(s):
     if not s or s == '-':
         return 0.0
@@ -979,6 +1025,7 @@ def main():
     renamed = rename_teams(out)
     print('team names canonicalised: %d strings rewritten' % renamed)
     print(apply_playoffs(out))
+    print(fix_win_loss(out))
     os.makedirs(D, exist_ok=True)
     with open(os.path.join(D, 'site_data.json'), 'w') as f:
         json.dump(out, f, separators=(',', ':'))
