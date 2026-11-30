@@ -1,0 +1,76 @@
+name: relaytest
+# Manual only. Many viewers following a busy tournament day through the live relay (live.hoopstats.my):
+# each asks for 8 games at once every 13-17 s, as the site does, and 1 in 5 also follows 2 games that
+# have no live data yet. The games are finished MBL games, which the relay keeps for 5 minutes, so
+# Genius Sports is asked about once per game per Cloudflare data centre whatever the load.
+on:
+  workflow_dispatch:
+    inputs:
+      vus:
+        description: Peak viewers per runner (4 runners)
+        type: number
+        default: 1000
+permissions:
+  contents: read
+concurrency:
+  group: relaytest
+  cancel-in-progress: false
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4]
+    steps:
+      - uses: grafana/setup-k6-action@v1
+      - name: write the viewer script
+        run: |
+          cat > viewer.js <<'EOF'
+          import http from 'k6/http';
+          import { sleep, check } from 'k6';
+          import { Counter } from 'k6/metrics';
+          const RELAY = 'https://live.hoopstats.my';
+          const H = { 'User-Agent': 'HoopStatsMY-relaytest/1.0 (owner load test)', Origin: 'https://hoopstats.my', 'Accept-Encoding': 'gzip, br' };
+          const IDS = '2951454,2951456,2951458,2951460,2951462,2951464,2951465,2951449';
+          const MAXVU = parseInt(__ENV.MAXVU || '1000', 10);
+          const games = new Counter('games_ok'), nodata = new Counter('nodata_ok');
+          export const options = {
+            discardResponseBodies: false,
+            scenarios: { viewers: { executor: 'ramping-vus', startVUs: 0, gracefulRampDown: '10s', stages: [
+              { duration: '1m', target: Math.round(MAXVU * 0.25) }, { duration: '1m30s', target: Math.round(MAXVU * 0.25) },
+              { duration: '1m', target: MAXVU }, { duration: '3m', target: MAXVU }, { duration: '30s', target: 0 } ] } },
+            thresholds: { http_req_failed: [{ threshold: 'rate<0.10', abortOnFail: true, delayAbortEval: '1m' }], 'http_req_duration{kind:games}': ['max>=0'] },
+            summaryTrendStats: ['avg', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+          };
+          export default function () {
+            sleep(Math.random() * 3);
+            const r = http.get(RELAY + '/games?ids=' + IDS, { headers: H, tags: { kind: 'games' } });
+            let ok = false;
+            // no JSON parsing here (each answer carries every play of 8 games): the ids and statuses are looked for in the text
+            const t = r.body || '';
+            ok = r.status === 200 && IDS.split(',').every(id => t.indexOf('"' + id + '":{"v":2') >= 0) && t.split('"status":"final"').length === 9;
+            check(r, { '8 games back': () => ok });
+            if (ok) games.add(1);
+            if (Math.random() < 0.2) {
+              const n = http.get(RELAY + '/games?ids=99999991,99999992', { headers: H, tags: { kind: 'nodata' } });
+              let ok2 = false;
+              ok2 = n.status === 200 && (n.body || '').indexOf('"99999991":{"error":"no live data for this game","status":404}') >= 0;
+              check(n, { 'no-data answer': () => ok2 });
+              if (ok2) nodata.add(1);
+            }
+            sleep(13 + Math.random() * 4);
+          }
+          export function handleSummary(data) {
+            const m = k => (data.metrics[k] || {}).values || {};
+            const d = m('http_req_duration'), g = m('http_req_duration{kind:games}');
+            return { stdout: 'runner ' + __ENV.RUNNER + ': ' + m('http_reqs').count + ' requests, failed ' + (100 * (m('http_req_failed').rate || 0)).toFixed(2) + '%, ' +
+              'checks ' + (100 * (m('checks').rate || 0)).toFixed(2) + '%, all p50 ' + Math.round(d.med) + ' ms p95 ' + Math.round(d['p(95)']) + ' ms p99 ' + Math.round(d['p(99)']) + ' ms, ' +
+              '8-game answers p95 ' + Math.round(g['p(95)'] || 0) + ' ms, data ' + (m('data_received').count / 1e6).toFixed(0) + ' MB\n' };
+          }
+          EOF
+      - name: run
+        env:
+          K6_NO_USAGE_REPORT: 'true'
+        run: k6 run -q -e MAXVU=${{ inputs.vus }} -e RUNNER=${{ matrix.runner }} viewer.js | tee -a "$GITHUB_STEP_SUMMARY"
