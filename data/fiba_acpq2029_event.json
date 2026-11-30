@@ -663,7 +663,7 @@
   },
   {
    "gid": "132586",
-   "status": "live",
+   "status": "final",
    "tipoff": "2026-11-29T05:00:00Z",
    "round_code": "SR",
    "round_name": "Second Round",
@@ -673,12 +673,12 @@
    "away": "INA",
    "home_name": "Fiji",
    "away_name": "Indonesia",
-   "hs": null,
-   "as_": null
+   "hs": 72,
+   "as_": 73
   },
   {
    "gid": "132587",
-   "status": "scheduled",
+   "status": "final",
    "tipoff": "2026-11-29T08:00:00Z",
    "round_code": "SR",
    "round_name": "Second Round",
@@ -688,12 +688,12 @@
    "away": "HKG",
    "home_name": "Thailand",
    "away_name": "Hong Kong, China",
-   "hs": null,
-   "as_": null
+   "hs": 67,
+   "as_": 62
   },
   {
    "gid": "132588",
-   "status": "scheduled",
+   "status": "final",
    "tipoff": "2026-11-29T11:00:00Z",
    "round_code": "SR",
    "round_name": "Second Round",
@@ -703,8 +703,8 @@
    "away": "MAS",
    "home_name": "Mongolia",
    "away_name": "Malaysia",
-   "hs": null,
-   "as_": null
+   "hs": 99,
+   "as_": 66
   },
   {
    "gid": "132580",

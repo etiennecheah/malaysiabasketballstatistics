@@ -33,6 +33,8 @@ GAMES = {  # FIBA game id: (date and tip-off, Malaysia time, which is also local
     '132590': ('Nov 26, 2026, 4:00 PM', 'Second Round · Group F · ', 'MBank Arena, Ulaanbaatar'),
     # read from the game page (the box score and play-by-play it loads); FIBA's minutes add up to 200:00 a side
     '132592': ('Nov 27, 2026, 1:00 PM', 'Second Round · Group F · ', 'MBank Arena, Ulaanbaatar'),
+    # read from the game page (the box score and play-by-play it loads), 30 Nov
+    '132588': ('Nov 29, 2026, 7:00 PM', 'Second Round · Group F · ', 'MBank Arena, Ulaanbaatar'),
 }
 # The two First Round groups that feed Group F: their games go into the Second Round table (records carried over).
 FEEDER_GROUPS = ('C', 'D')
