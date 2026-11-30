@@ -1,0 +1,15 @@
+{
+  // hoopstats.my on Cloudflare Workers (static assets only, no server code).
+  // The sync workflow builds _site and runs `wrangler deploy` with this file.
+  "name": "hoopstatsmy-site",
+  "account_id": "3dc6462533d9b3f65a06d2dc012acec4",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./_site",
+    // like GitHub Pages: /p/123 -> /p/123/, unknown addresses get 404.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
