@@ -103,6 +103,9 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "no CLOUDFLARE_API_TOKEN secret yet: skipped"; exit 0; fi
           [ -f wrangler.jsonc ] || { echo "wrangler.jsonc missing: skipped"; exit 0; }
+          # Workers serves files up to 25 MiB: ffmpeg-core.wasm (30.6 MiB) goes up in two parts, which scout.html joins
+          w=_site/vendor/ffmpeg-0.12/ffmpeg-core.wasm
+          if [ -f "$w" ]; then split -b 16m -d -a 1 "$w" "$w.part" && rm "$w"; fi
           for i in 1 2 3; do npx --yes wrangler@4 deploy && exit 0; echo "retry $i"; sleep 30; done
           exit 1
       - name: start a fresh run to keep watching
