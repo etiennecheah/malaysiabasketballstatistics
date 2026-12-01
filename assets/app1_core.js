@@ -530,6 +530,8 @@ function natTeamFlag(name) {
 }
 function crest(name, size) {
   const sz = size || 26;
+  // a fixture whose teams the results have not decided yet: an empty dashed ring, not a made-up badge
+  if (/^(to be (determined|decided|confirmed)|tbd|tba|tbc)$/i.test(String(name || '').trim())) return `<span class="td-tbd" style="width:${sz}px;height:${sz}px"></span>`;
   const nf = natTeamFlag(name);
   if (nf) return `<span class="crest-flag" style="width:${sz}px;height:${sz}px;"><img src="${nf}" alt="" loading="lazy" decoding="async"></span>`;
   const logo = teamLogo(name);

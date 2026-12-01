@@ -94,7 +94,42 @@
   "fx-lao": "Laos",
   "fx-hkg": "Hong Kong, China",
   "fx-fij": "Fiji",
-  "fx-mgl": "Mongolia"
+  "fx-mgl": "Mongolia",
+  "lmc26b-johor-1": "Johor 1",
+  "lmc26b-penang": "Penang",
+  "lmc26b-sarawak": "Sarawak",
+  "lmc26b-kuala-lumpur-2": "Kuala Lumpur 2",
+  "lmc26b-atm": "ATM",
+  "lmc26b-selangor-1": "Selangor 1",
+  "lmc26b-pahang": "Pahang",
+  "lmc26b-melaka-1": "Melaka 1",
+  "lmc26b-labuan": "Labuan",
+  "lmc26b-kedah-2": "Kedah 2",
+  "lmc26b-negeri-sembilan": "Negeri Sembilan",
+  "lmc26b-perak": "Perak",
+  "lmc26b-selangor-2": "Selangor 2",
+  "lmc26b-kedah-1": "Kedah 1",
+  "lmc26b-melaka-2": "Melaka 2",
+  "lmc26b-kuala-lumpur-1": "Kuala Lumpur 1",
+  "lmc26b-sabah": "Sabah",
+  "lmc26b-putrajaya": "Putrajaya",
+  "lmc26b-kelantan": "Kelantan",
+  "lmc26b-johor-2": "Johor 2",
+  "lmc26g-selangor-1": "Selangor 1",
+  "lmc26g-perak": "Perak",
+  "lmc26g-pahang": "Pahang",
+  "lmc26g-johor-2": "Johor 2",
+  "lmc26g-kuala-lumpur": "Kuala Lumpur",
+  "lmc26g-kedah": "Kedah",
+  "lmc26g-melaka": "Melaka",
+  "lmc26g-negeri-sembilan": "Negeri Sembilan",
+  "lmc26g-sarawak": "Sarawak",
+  "lmc26g-labuan": "Labuan",
+  "lmc26g-kelantan": "Kelantan",
+  "lmc26g-penang": "Penang",
+  "lmc26g-johor-1": "Johor 1",
+  "lmc26g-selangor-2": "Selangor 2",
+  "lmc26g-sabah": "Sabah"
  },
  "personReg": {
   "2252632": "Yen Joon Chua",
@@ -22906,6 +22941,1997 @@
    ],
    "src": "FIBA (fiba.basketball)",
    "standNote": "Worked out here from FIBA's results (2 points a win, 1 a loss), ordered by points then point difference (FIBA breaks real ties head to head). Group F keeps every team's First Round games; the top two of Groups E and F go through."
+  },
+  {
+   "id": "lmc-u15-2026-boys",
+   "name": "33rd MABA-MILO Lum Mun Chak Cup 15 & Below National Basketball Championship 2026 (Boys)",
+   "teams": [
+    "lmc26b-johor-1",
+    "lmc26b-penang",
+    "lmc26b-sarawak",
+    "lmc26b-kuala-lumpur-2",
+    "lmc26b-atm",
+    "lmc26b-selangor-1",
+    "lmc26b-pahang",
+    "lmc26b-melaka-1",
+    "lmc26b-labuan",
+    "lmc26b-kedah-2",
+    "lmc26b-negeri-sembilan",
+    "lmc26b-perak",
+    "lmc26b-selangor-2",
+    "lmc26b-kedah-1",
+    "lmc26b-melaka-2",
+    "lmc26b-kuala-lumpur-1",
+    "lmc26b-sabah",
+    "lmc26b-putrajaya",
+    "lmc26b-kelantan",
+    "lmc26b-johor-2"
+   ],
+   "stand": [
+    [
+     "Group stage — Group A",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Johor 1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Penang",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Sarawak",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "",
+       "Kuala Lumpur 2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "5",
+       "",
+       "ATM",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ],
+    [
+     "Group stage — Group B",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Selangor 1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Pahang",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Melaka 1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "",
+       "Labuan",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "5",
+       "",
+       "Kedah 2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ],
+    [
+     "Group stage — Group C",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Negeri Sembilan",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Perak",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Selangor 2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "",
+       "Kedah 1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "5",
+       "",
+       "Melaka 2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ],
+    [
+     "Group stage — Group D",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Kuala Lumpur 1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Sabah",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Putrajaya",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "",
+       "Kelantan",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "5",
+       "",
+       "Johor 2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ]
+   ],
+   "games": [
+    [
+     "lmc26-001",
+     "SCHEDULED",
+     "Dec 12, 2026, 8:00 AM",
+     "Group B · Game 1 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Selangor 1",
+     "",
+     "Labuan",
+     "",
+     0
+    ],
+    [
+     "lmc26-002",
+     "SCHEDULED",
+     "Dec 12, 2026, 9:45 AM",
+     "Group C · Game 2 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Selangor 2",
+     "",
+     "Kedah 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-004",
+     "SCHEDULED",
+     "Dec 12, 2026, 11:30 AM",
+     "Group A · Game 4 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Johor 1",
+     "",
+     "ATM",
+     "",
+     0
+    ],
+    [
+     "lmc26-006",
+     "SCHEDULED",
+     "Dec 12, 2026, 1:15 PM",
+     "Group D · Game 6 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Johor 2",
+     "",
+     "Kelantan",
+     "",
+     0
+    ],
+    [
+     "lmc26-008",
+     "SCHEDULED",
+     "Dec 12, 2026, 3:00 PM",
+     "Group B · Game 8 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Melaka 1",
+     "",
+     "Kedah 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-010",
+     "SCHEDULED",
+     "Dec 12, 2026, 4:45 PM",
+     "Group D · Game 10 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Putrajaya",
+     "",
+     "Kuala Lumpur 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-012",
+     "SCHEDULED",
+     "Dec 12, 2026, 6:30 PM",
+     "Group C · Game 12 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Negeri Sembilan",
+     "",
+     "Melaka 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-013",
+     "SCHEDULED",
+     "Dec 12, 2026, 8:15 PM",
+     "Group A · Game 13 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Sarawak",
+     "",
+     "Kuala Lumpur 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-014",
+     "SCHEDULED",
+     "Dec 13, 2026, 8:00 AM",
+     "Group B · Game 14 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Pahang",
+     "",
+     "Melaka 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-015",
+     "SCHEDULED",
+     "Dec 13, 2026, 9:45 AM",
+     "Group B · Game 15 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kedah 2",
+     "",
+     "Selangor 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-017",
+     "SCHEDULED",
+     "Dec 13, 2026, 11:30 AM",
+     "Group D · Game 17 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kelantan",
+     "",
+     "Putrajaya",
+     "",
+     0
+    ],
+    [
+     "lmc26-019",
+     "SCHEDULED",
+     "Dec 13, 2026, 1:15 PM",
+     "Group D · Game 19 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kuala Lumpur 1",
+     "",
+     "Sabah",
+     "",
+     0
+    ],
+    [
+     "lmc26-021",
+     "SCHEDULED",
+     "Dec 13, 2026, 3:00 PM",
+     "Group C · Game 21 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Melaka 2",
+     "",
+     "Perak",
+     "",
+     0
+    ],
+    [
+     "lmc26-023",
+     "SCHEDULED",
+     "Dec 13, 2026, 4:45 PM",
+     "Group A · Game 23 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kuala Lumpur 2",
+     "",
+     "Johor 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-025",
+     "SCHEDULED",
+     "Dec 13, 2026, 6:30 PM",
+     "Group C · Game 25 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kedah 1",
+     "",
+     "Negeri Sembilan",
+     "",
+     0
+    ],
+    [
+     "lmc26-027",
+     "SCHEDULED",
+     "Dec 13, 2026, 8:15 PM",
+     "Group A · Game 27 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "ATM",
+     "",
+     "Penang",
+     "",
+     0
+    ],
+    [
+     "lmc26-028",
+     "SCHEDULED",
+     "Dec 14, 2026, 8:00 AM",
+     "Group D · Game 28 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Sabah",
+     "",
+     "Putrajaya",
+     "",
+     0
+    ],
+    [
+     "lmc26-029",
+     "SCHEDULED",
+     "Dec 14, 2026, 8:00 AM",
+     "Group D · Game 29 · SM Chung Hua, Port Dickson",
+     "Johor 2",
+     "",
+     "Kuala Lumpur 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-030",
+     "SCHEDULED",
+     "Dec 14, 2026, 9:45 AM",
+     "Group C · Game 30 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Perak",
+     "",
+     "Selangor 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-031",
+     "SCHEDULED",
+     "Dec 14, 2026, 9:45 AM",
+     "Group C · Game 31 · SM Chung Hua, Port Dickson",
+     "Melaka 2",
+     "",
+     "Kedah 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-032",
+     "SCHEDULED",
+     "Dec 14, 2026, 11:30 AM",
+     "Group B · Game 32 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Labuan",
+     "",
+     "Melaka 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-033",
+     "SCHEDULED",
+     "Dec 14, 2026, 11:30 AM",
+     "Group B · Game 33 · SM Chung Hua, Port Dickson",
+     "Pahang",
+     "",
+     "Kedah 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-034",
+     "SCHEDULED",
+     "Dec 14, 2026, 1:15 PM",
+     "Group A · Game 34 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Penang",
+     "",
+     "Sarawak",
+     "",
+     0
+    ],
+    [
+     "lmc26-035",
+     "SCHEDULED",
+     "Dec 14, 2026, 1:15 PM",
+     "Group A · Game 35 · SM Chung Hua, Port Dickson",
+     "Kuala Lumpur 2",
+     "",
+     "ATM",
+     "",
+     0
+    ],
+    [
+     "lmc26-036",
+     "SCHEDULED",
+     "Dec 15, 2026, 8:00 AM",
+     "Group C · Game 36 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kedah 1",
+     "",
+     "Perak",
+     "",
+     0
+    ],
+    [
+     "lmc26-037",
+     "SCHEDULED",
+     "Dec 15, 2026, 9:45 AM",
+     "Group D · Game 37 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kuala Lumpur 1",
+     "",
+     "Kelantan",
+     "",
+     0
+    ],
+    [
+     "lmc26-039",
+     "SCHEDULED",
+     "Dec 15, 2026, 11:30 AM",
+     "Group A · Game 39 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Penang",
+     "",
+     "Kuala Lumpur 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-041",
+     "SCHEDULED",
+     "Dec 15, 2026, 1:15 PM",
+     "Group D · Game 41 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Sabah",
+     "",
+     "Johor 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-043",
+     "SCHEDULED",
+     "Dec 15, 2026, 3:00 PM",
+     "Group A · Game 43 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Sarawak",
+     "",
+     "Johor 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-045",
+     "SCHEDULED",
+     "Dec 15, 2026, 4:45 PM",
+     "Group B · Game 45 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Labuan",
+     "",
+     "Pahang",
+     "",
+     0
+    ],
+    [
+     "lmc26-047",
+     "SCHEDULED",
+     "Dec 15, 2026, 6:30 PM",
+     "Group C · Game 47 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Negeri Sembilan",
+     "",
+     "Selangor 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-048",
+     "SCHEDULED",
+     "Dec 15, 2026, 8:15 PM",
+     "Group B · Game 48 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Melaka 1",
+     "",
+     "Selangor 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-049",
+     "SCHEDULED",
+     "Dec 16, 2026, 8:00 AM",
+     "Group A · Game 49 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "ATM",
+     "",
+     "Sarawak",
+     "",
+     0
+    ],
+    [
+     "lmc26-050",
+     "SCHEDULED",
+     "Dec 16, 2026, 9:45 AM",
+     "Group D · Game 50 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Putrajaya",
+     "",
+     "Johor 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-052",
+     "SCHEDULED",
+     "Dec 16, 2026, 11:30 AM",
+     "Group C · Game 52 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Selangor 2",
+     "",
+     "Melaka 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-054",
+     "SCHEDULED",
+     "Dec 16, 2026, 1:15 PM",
+     "Group B · Game 54 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kedah 2",
+     "",
+     "Labuan",
+     "",
+     0
+    ],
+    [
+     "lmc26-056",
+     "SCHEDULED",
+     "Dec 16, 2026, 3:00 PM",
+     "Group D · Game 56 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Kelantan",
+     "",
+     "Sabah",
+     "",
+     0
+    ],
+    [
+     "lmc26-058",
+     "SCHEDULED",
+     "Dec 16, 2026, 4:45 PM",
+     "Group B · Game 58 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Selangor 1",
+     "",
+     "Pahang",
+     "",
+     0
+    ],
+    [
+     "lmc26-060",
+     "SCHEDULED",
+     "Dec 16, 2026, 6:30 PM",
+     "Group C · Game 60 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Perak",
+     "",
+     "Negeri Sembilan",
+     "",
+     0
+    ],
+    [
+     "lmc26-061",
+     "SCHEDULED",
+     "Dec 16, 2026, 8:15 PM",
+     "Group A · Game 61 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "Johor 1",
+     "",
+     "Penang",
+     "",
+     0
+    ],
+    [
+     "lmc26-063",
+     "SCHEDULED",
+     "Dec 17, 2026, 8:00 AM",
+     "Classification 17th–20th · Game 63 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-065",
+     "SCHEDULED",
+     "Dec 17, 2026, 9:45 AM",
+     "Classification 17th–20th · Game 65 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-066",
+     "SCHEDULED",
+     "Dec 17, 2026, 11:30 AM",
+     "Quarter-final groups (X / Y) · Game 66 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-068",
+     "SCHEDULED",
+     "Dec 17, 2026, 1:15 PM",
+     "Quarter-final groups (X / Y) · Game 68 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-069",
+     "SCHEDULED",
+     "Dec 17, 2026, 1:15 PM",
+     "Classification 13th–16th · Game 69 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-071",
+     "SCHEDULED",
+     "Dec 17, 2026, 3:00 PM",
+     "Classification 13th–16th · Game 71 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-074",
+     "SCHEDULED",
+     "Dec 17, 2026, 6:30 PM",
+     "Quarter-final groups (X / Y) · Game 74 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-076",
+     "SCHEDULED",
+     "Dec 17, 2026, 8:15 PM",
+     "Quarter-final groups (X / Y) · Game 76 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-078",
+     "SCHEDULED",
+     "Dec 18, 2026, 8:00 AM",
+     "19th–20th place · Game 78 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-080",
+     "SCHEDULED",
+     "Dec 18, 2026, 9:45 AM",
+     "17th–18th place · Game 80 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-081",
+     "SCHEDULED",
+     "Dec 18, 2026, 11:30 AM",
+     "Quarter-final groups (X / Y) · Game 81 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-082",
+     "SCHEDULED",
+     "Dec 18, 2026, 11:30 AM",
+     "15th–16th place · Game 82 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-083",
+     "SCHEDULED",
+     "Dec 18, 2026, 1:15 PM",
+     "Quarter-final groups (X / Y) · Game 83 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-086",
+     "SCHEDULED",
+     "Dec 18, 2026, 3:00 PM",
+     "13th–14th place · Game 86 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-088",
+     "SCHEDULED",
+     "Dec 18, 2026, 4:45 PM",
+     "Classification 9th–12th · Game 88 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-089",
+     "SCHEDULED",
+     "Dec 18, 2026, 6:30 PM",
+     "Quarter-final groups (X / Y) · Game 89 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-090",
+     "SCHEDULED",
+     "Dec 18, 2026, 6:30 PM",
+     "Classification 9th–12th · Game 90 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-091",
+     "SCHEDULED",
+     "Dec 18, 2026, 8:15 PM",
+     "Quarter-final groups (X / Y) · Game 91 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-095",
+     "SCHEDULED",
+     "Dec 19, 2026, 12:15 PM",
+     "5th–6th place · Game 95 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-096",
+     "SCHEDULED",
+     "Dec 19, 2026, 1:15 PM",
+     "11th–12th place · Game 96 · Karisma Arena (Training Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-098",
+     "SCHEDULED",
+     "Dec 19, 2026, 3:00 PM",
+     "9th–10th place · Game 98 · Karisma Arena (Training Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-101",
+     "SCHEDULED",
+     "Dec 19, 2026, 6:00 PM",
+     "Semi-final 1 · Game 101 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-102",
+     "SCHEDULED",
+     "Dec 19, 2026, 6:30 PM",
+     "7th–8th place · Game 102 · Karisma Arena (Training Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-103",
+     "SCHEDULED",
+     "Dec 19, 2026, 8:00 PM",
+     "Semi-final 2 · Game 103 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-105",
+     "SCHEDULED",
+     "Dec 20, 2026, 10:00 AM",
+     "3rd place · Game 105 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-107",
+     "SCHEDULED",
+     "Dec 20, 2026, 2:00 PM",
+     "Final · Game 107 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ]
+   ],
+   "lead": [],
+   "players": [],
+   "roster": [
+    [
+     "lmc26b-johor-1",
+     []
+    ],
+    [
+     "lmc26b-penang",
+     []
+    ],
+    [
+     "lmc26b-sarawak",
+     []
+    ],
+    [
+     "lmc26b-kuala-lumpur-2",
+     []
+    ],
+    [
+     "lmc26b-atm",
+     []
+    ],
+    [
+     "lmc26b-selangor-1",
+     []
+    ],
+    [
+     "lmc26b-pahang",
+     []
+    ],
+    [
+     "lmc26b-melaka-1",
+     []
+    ],
+    [
+     "lmc26b-labuan",
+     []
+    ],
+    [
+     "lmc26b-kedah-2",
+     []
+    ],
+    [
+     "lmc26b-negeri-sembilan",
+     []
+    ],
+    [
+     "lmc26b-perak",
+     []
+    ],
+    [
+     "lmc26b-selangor-2",
+     []
+    ],
+    [
+     "lmc26b-kedah-1",
+     []
+    ],
+    [
+     "lmc26b-melaka-2",
+     []
+    ],
+    [
+     "lmc26b-kuala-lumpur-1",
+     []
+    ],
+    [
+     "lmc26b-sabah",
+     []
+    ],
+    [
+     "lmc26b-putrajaya",
+     []
+    ],
+    [
+     "lmc26b-kelantan",
+     []
+    ],
+    [
+     "lmc26b-johor-2",
+     []
+    ]
+   ],
+   "standNote": "Groups and fixtures from the organiser’s official schedule (12–20 December 2026, Port Dickson and Seremban, Negeri Sembilan). Group tables are listed in the order the schedule gives and fill in as results come in. Quarter-final group, semi-final, final and placing games show “To be determined” until the group results decide the teams.",
+   "replacedBy": {
+    "name": "lum mun chak.*2026",
+    "not": "qualif",
+    "gender": "Men"
+   }
+  },
+  {
+   "id": "lmc-u15-2026-girls",
+   "name": "33rd MABA-MILO Lum Mun Chak Cup 15 & Below National Basketball Championship 2026 (Girls)",
+   "teams": [
+    "lmc26g-selangor-1",
+    "lmc26g-perak",
+    "lmc26g-pahang",
+    "lmc26g-johor-2",
+    "lmc26g-kuala-lumpur",
+    "lmc26g-kedah",
+    "lmc26g-melaka",
+    "lmc26g-negeri-sembilan",
+    "lmc26g-sarawak",
+    "lmc26g-labuan",
+    "lmc26g-kelantan",
+    "lmc26g-penang",
+    "lmc26g-johor-1",
+    "lmc26g-selangor-2",
+    "lmc26g-sabah"
+   ],
+   "stand": [
+    [
+     "Group stage — Group A",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Selangor 1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Perak",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Pahang",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "",
+       "Johor 2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ],
+    [
+     "Group stage — Group B",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Kuala Lumpur",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Kedah",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Melaka",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ],
+    [
+     "Group stage — Group C",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Negeri Sembilan",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Sarawak",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Labuan",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "",
+       "Kelantan",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ],
+    [
+     "Group stage — Group D",
+     [
+      "Position",
+      "",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "For",
+      "Agst",
+      "GD",
+      "%won",
+      "Pts"
+     ],
+     [
+      [
+       "1",
+       "",
+       "Penang",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "",
+       "Johor 1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "",
+       "Selangor 2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "",
+       "Sabah",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    ]
+   ],
+   "games": [
+    [
+     "lmc26-003",
+     "SCHEDULED",
+     "Dec 12, 2026, 9:45 AM",
+     "Group A · Game 3 · SM Chung Hua, Port Dickson",
+     "Pahang",
+     "",
+     "Johor 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-005",
+     "SCHEDULED",
+     "Dec 12, 2026, 11:30 AM",
+     "Group C · Game 5 · SM Chung Hua, Port Dickson",
+     "Sarawak",
+     "",
+     "Labuan",
+     "",
+     0
+    ],
+    [
+     "lmc26-007",
+     "SCHEDULED",
+     "Dec 12, 2026, 1:15 PM",
+     "Group D · Game 7 · SM Chung Hua, Port Dickson",
+     "Johor 1",
+     "",
+     "Sabah",
+     "",
+     0
+    ],
+    [
+     "lmc26-009",
+     "SCHEDULED",
+     "Dec 12, 2026, 3:00 PM",
+     "Group B · Game 9 · SM Chung Hua, Port Dickson",
+     "Kuala Lumpur",
+     "",
+     "Melaka",
+     "",
+     0
+    ],
+    [
+     "lmc26-011",
+     "SCHEDULED",
+     "Dec 12, 2026, 4:45 PM",
+     "Group C · Game 11 · SM Chung Hua, Port Dickson",
+     "Negeri Sembilan",
+     "",
+     "Kelantan",
+     "",
+     0
+    ],
+    [
+     "lmc26-016",
+     "SCHEDULED",
+     "Dec 13, 2026, 9:45 AM",
+     "Group A · Game 16 · SM Chung Hua, Port Dickson",
+     "Johor 2",
+     "",
+     "Selangor 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-018",
+     "SCHEDULED",
+     "Dec 13, 2026, 11:30 AM",
+     "Group A · Game 18 · SM Chung Hua, Port Dickson",
+     "Perak",
+     "",
+     "Pahang",
+     "",
+     0
+    ],
+    [
+     "lmc26-020",
+     "SCHEDULED",
+     "Dec 13, 2026, 1:15 PM",
+     "Group C · Game 20 · SM Chung Hua, Port Dickson",
+     "Kelantan",
+     "",
+     "Sarawak",
+     "",
+     0
+    ],
+    [
+     "lmc26-022",
+     "SCHEDULED",
+     "Dec 13, 2026, 3:00 PM",
+     "Group D · Game 22 · SM Chung Hua, Port Dickson",
+     "Sabah",
+     "",
+     "Penang",
+     "",
+     0
+    ],
+    [
+     "lmc26-024",
+     "SCHEDULED",
+     "Dec 13, 2026, 4:45 PM",
+     "Group D · Game 24 · SM Chung Hua, Port Dickson",
+     "Selangor 2",
+     "",
+     "Johor 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-026",
+     "SCHEDULED",
+     "Dec 13, 2026, 6:30 PM",
+     "Group C · Game 26 · SM Chung Hua, Port Dickson",
+     "Labuan",
+     "",
+     "Negeri Sembilan",
+     "",
+     0
+    ],
+    [
+     "lmc26-038",
+     "SCHEDULED",
+     "Dec 15, 2026, 9:45 AM",
+     "Group A · Game 38 · SM Chung Hua, Port Dickson",
+     "Perak",
+     "",
+     "Johor 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-040",
+     "SCHEDULED",
+     "Dec 15, 2026, 11:30 AM",
+     "Group D · Game 40 · SM Chung Hua, Port Dickson",
+     "Penang",
+     "",
+     "Selangor 2",
+     "",
+     0
+    ],
+    [
+     "lmc26-042",
+     "SCHEDULED",
+     "Dec 15, 2026, 1:15 PM",
+     "Group B · Game 42 · SM Chung Hua, Port Dickson",
+     "Melaka",
+     "",
+     "Kedah",
+     "",
+     0
+    ],
+    [
+     "lmc26-044",
+     "SCHEDULED",
+     "Dec 15, 2026, 3:00 PM",
+     "Group A · Game 44 · SM Chung Hua, Port Dickson",
+     "Pahang",
+     "",
+     "Selangor 1",
+     "",
+     0
+    ],
+    [
+     "lmc26-046",
+     "SCHEDULED",
+     "Dec 15, 2026, 4:45 PM",
+     "Group C · Game 46 · SM Chung Hua, Port Dickson",
+     "Negeri Sembilan",
+     "",
+     "Sarawak",
+     "",
+     0
+    ],
+    [
+     "lmc26-051",
+     "SCHEDULED",
+     "Dec 16, 2026, 9:45 AM",
+     "Group B · Game 51 · SM Chung Hua, Port Dickson",
+     "Kedah",
+     "",
+     "Kuala Lumpur",
+     "",
+     0
+    ],
+    [
+     "lmc26-053",
+     "SCHEDULED",
+     "Dec 16, 2026, 11:30 AM",
+     "Group C · Game 53 · SM Chung Hua, Port Dickson",
+     "Kelantan",
+     "",
+     "Labuan",
+     "",
+     0
+    ],
+    [
+     "lmc26-055",
+     "SCHEDULED",
+     "Dec 16, 2026, 1:15 PM",
+     "Group D · Game 55 · SM Chung Hua, Port Dickson",
+     "Selangor 2",
+     "",
+     "Sabah",
+     "",
+     0
+    ],
+    [
+     "lmc26-057",
+     "SCHEDULED",
+     "Dec 16, 2026, 3:00 PM",
+     "Group A · Game 57 · SM Chung Hua, Port Dickson",
+     "Selangor 1",
+     "",
+     "Perak",
+     "",
+     0
+    ],
+    [
+     "lmc26-059",
+     "SCHEDULED",
+     "Dec 16, 2026, 4:45 PM",
+     "Group D · Game 59 · SM Chung Hua, Port Dickson",
+     "Johor 1",
+     "",
+     "Penang",
+     "",
+     0
+    ],
+    [
+     "lmc26-062",
+     "SCHEDULED",
+     "Dec 17, 2026, 8:00 AM",
+     "Quarter-final groups (X / Y) · Game 62 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-064",
+     "SCHEDULED",
+     "Dec 17, 2026, 9:45 AM",
+     "Quarter-final groups (X / Y) · Game 64 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-067",
+     "SCHEDULED",
+     "Dec 17, 2026, 11:30 AM",
+     "Classification 13th–15th · Game 67 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-070",
+     "SCHEDULED",
+     "Dec 17, 2026, 3:00 PM",
+     "Quarter-final groups (X / Y) · Game 70 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-072",
+     "SCHEDULED",
+     "Dec 17, 2026, 4:45 PM",
+     "Quarter-final groups (X / Y) · Game 72 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-073",
+     "SCHEDULED",
+     "Dec 17, 2026, 4:45 PM",
+     "Classification 9th–12th · Game 73 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-075",
+     "SCHEDULED",
+     "Dec 17, 2026, 6:30 PM",
+     "Classification 9th–12th · Game 75 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-077",
+     "SCHEDULED",
+     "Dec 18, 2026, 8:00 AM",
+     "Quarter-final groups (X / Y) · Game 77 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-079",
+     "SCHEDULED",
+     "Dec 18, 2026, 9:45 AM",
+     "Quarter-final groups (X / Y) · Game 79 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-084",
+     "SCHEDULED",
+     "Dec 18, 2026, 1:15 PM",
+     "13th–14th place · Game 84 · SM Chung Hua, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-085",
+     "SCHEDULED",
+     "Dec 18, 2026, 3:00 PM",
+     "Quarter-final groups (X / Y) · Game 85 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-087",
+     "SCHEDULED",
+     "Dec 18, 2026, 4:45 PM",
+     "Quarter-final groups (X / Y) · Game 87 · Dato' Lim Lee Seng Basketball Court, Port Dickson",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-092",
+     "SCHEDULED",
+     "Dec 19, 2026, 9:45 AM",
+     "11th–12th place · Game 92 · Karisma Arena (Training Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-093",
+     "SCHEDULED",
+     "Dec 19, 2026, 10:30 AM",
+     "5th–6th place · Game 93 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-094",
+     "SCHEDULED",
+     "Dec 19, 2026, 11:30 AM",
+     "9th–10th place · Game 94 · Karisma Arena (Training Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-097",
+     "SCHEDULED",
+     "Dec 19, 2026, 2:00 PM",
+     "Semi-final 1 · Game 97 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-099",
+     "SCHEDULED",
+     "Dec 19, 2026, 4:00 PM",
+     "Semi-final 2 · Game 99 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-100",
+     "SCHEDULED",
+     "Dec 19, 2026, 4:45 PM",
+     "7th–8th place · Game 100 · Karisma Arena (Training Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-104",
+     "SCHEDULED",
+     "Dec 20, 2026, 8:00 AM",
+     "3rd place · Game 104 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ],
+    [
+     "lmc26-106",
+     "SCHEDULED",
+     "Dec 20, 2026, 12:00 PM",
+     "Final · Game 106 · Karisma Arena (Main Court), Seremban",
+     "To be determined",
+     "",
+     "To be determined",
+     "",
+     0
+    ]
+   ],
+   "lead": [],
+   "players": [],
+   "roster": [
+    [
+     "lmc26g-selangor-1",
+     []
+    ],
+    [
+     "lmc26g-perak",
+     []
+    ],
+    [
+     "lmc26g-pahang",
+     []
+    ],
+    [
+     "lmc26g-johor-2",
+     []
+    ],
+    [
+     "lmc26g-kuala-lumpur",
+     []
+    ],
+    [
+     "lmc26g-kedah",
+     []
+    ],
+    [
+     "lmc26g-melaka",
+     []
+    ],
+    [
+     "lmc26g-negeri-sembilan",
+     []
+    ],
+    [
+     "lmc26g-sarawak",
+     []
+    ],
+    [
+     "lmc26g-labuan",
+     []
+    ],
+    [
+     "lmc26g-kelantan",
+     []
+    ],
+    [
+     "lmc26g-penang",
+     []
+    ],
+    [
+     "lmc26g-johor-1",
+     []
+    ],
+    [
+     "lmc26g-selangor-2",
+     []
+    ],
+    [
+     "lmc26g-sabah",
+     []
+    ]
+   ],
+   "standNote": "Groups and fixtures from the organiser’s official schedule (12–20 December 2026, Port Dickson and Seremban, Negeri Sembilan). Group tables are listed in the order the schedule gives and fill in as results come in. Quarter-final group, semi-final, final and placing games show “To be determined” until the group results decide the teams.",
+   "replacedBy": {
+    "name": "lum mun chak.*2026",
+    "not": "qualif",
+    "gender": "Women"
+   }
   }
  ],
  "persons": {

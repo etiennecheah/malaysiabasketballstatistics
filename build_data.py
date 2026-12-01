@@ -686,7 +686,23 @@ def main():
         for k, v in M.get('personReg', {}).items():
             bb['personReg'].setdefault(k, v)
         have = {c['id'] for c in bb['comps']}
-        bb['comps'].extend(c for c in M.get('comps', []) if c['id'] not in have)
+
+        # a hand-built schedule (import_lmc_u15_2026_schedule.py) steps aside once the portal's own
+        # competition is read: same name pattern and gender, so the real fixtures take over
+        def replaced(c):
+            rb = c.get('replacedBy')
+            if not rb:
+                return None
+            for p in bb['comps']:
+                if re.search(rb['name'], p['name'], re.I) and not re.search(rb.get('not', '$^'), p['name'], re.I) \
+                        and comp_meta(p['name'], [], p['id'])[1] in (rb.get('gender'), 'Mixed / Unspecified'):
+                    return p['id']
+            return None
+        for c in M.get('comps', []):
+            by = replaced(c)
+            if by:
+                print('manual competition %s replaced by portal competition %s' % (c['id'], by))
+        bb['comps'].extend(c for c in M.get('comps', []) if c['id'] not in have and not replaced(c))
         persons.update(M.get('persons', {}))
         raw_boxes.update(M.get('boxes', {}))
         print('manual competitions: %d' % len(M.get('comps', [])))
