@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796106523.0025227,
-  "fp": "34326ed1200665c06c8a"
+  "at": 1796363674.4327588,
+  "fp": "52e079b955330cd4cec5"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -18,12 +18,12 @@
   "26279": "2026-10-10",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-12-03",
+  "48654": "2026-12-04",
   "49965": "2026-12-01",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-03"
+  "50458": "2026-12-04"
  },
  "fail": {},
  "full": {
@@ -39,7 +39,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-21 18:01  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated",
   "2026-11-21 18:36  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 105-69 Brayden x MG Living Sport; shot charts of 1 game  [2896903: final 105-69 read from the live feed (the schedule page does not show it as final yet); 2896903: box score taken from the live feed (the source's box score is not complete: Brayden x MG Living Sport players' points add to 63, scoreboard says 69)]",
   "2026-11-21 18:46  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 18:57  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,7 +77,8 @@
   "2026-11-28 16:51  sync: Dream Ball Championship 2026 \u2014 Brayden x MG Living Sport 81-85 Trapo; shot charts of 1 game  [2896906: final 81-85 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-11-28 20:12  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 72-83 Ai Play  [2896904: final 72-83 read from the live feed (the schedule page does not show it as final yet); 2896904: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 72 (Vigor x TARUMT))]",
   "2026-11-28 20:22  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 72-83 Ai Play; shot charts of 1 game  [2896904: the source's box score replaces the one from the live feed]",
-  "2026-11-29 08:01  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated"
+  "2026-11-29 08:01  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated",
+  "2026-12-04 13:54  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
