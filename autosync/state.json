@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796405802.0435193,
-  "fp": "36023f4a0429a30c94ba"
+  "at": 1796423383.5281773,
+  "fp": "db98971f48d456a8408a"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -18,12 +18,12 @@
   "26279": "2026-10-10",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-12-04",
+  "48654": "2026-12-05",
   "49965": "2026-12-01",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-04"
+  "50458": "2026-12-05"
  },
  "fail": {},
  "full": {
@@ -35,11 +35,10 @@
   "50247": 1792360197.0091074,
   "50248": 1792360741.928966,
   "50457": 1794257082.5598876,
-  "50458": 1795992735.8661811
+  "50458": 1796423233.4184022
  },
  "lines_retry": {},
  "log": [
-  "2026-11-21 19:07  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:17  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:27  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:38  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,7 +77,8 @@
   "2026-12-04 13:54  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-04 21:51  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: final 86-62 read from the live feed (the schedule page does not show it as final yet); 2951452: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 86 (NS Matrix Deers))]",
   "2026-12-04 22:02  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: the source's box score replaces the one from the live feed; season lines not read for 2 player(s): tried again next time]",
-  "2026-12-04 22:44  sync: Major Basketball League \u2014 shot charts of 1 game"
+  "2026-12-04 22:44  sync: Major Basketball League \u2014 shot charts of 1 game",
+  "2026-12-05 06:29  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
