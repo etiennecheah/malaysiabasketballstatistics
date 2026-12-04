@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796392941.1239727,
-  "fp": "4d24978abc213f8dfa93"
+  "at": 1796395476.7567058,
+  "fp": "eb32566c89bf527e14e9"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -37,18 +37,8 @@
   "50457": 1794257082.5598876,
   "50458": 1795992735.8661811
  },
- "lines_retry": {
-  "50458": {
-   "n": 1,
-   "next": 1796393379.361952,
-   "pids": [
-    "2092914",
-    "2371567"
-   ]
-  }
- },
+ "lines_retry": {},
  "log": [
-  "2026-11-21 18:57  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:07  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:17  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:27  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -87,7 +77,8 @@
   "2026-11-29 08:01  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated",
   "2026-12-04 13:54  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-04 21:51  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: final 86-62 read from the live feed (the schedule page does not show it as final yet); 2951452: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 86 (NS Matrix Deers))]",
-  "2026-12-04 22:02  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: the source's box score replaces the one from the live feed; season lines not read for 2 player(s): tried again next time]"
+  "2026-12-04 22:02  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: the source's box score replaces the one from the live feed; season lines not read for 2 player(s): tried again next time]",
+  "2026-12-04 22:44  sync: Major Basketball League \u2014 shot charts of 1 game"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
