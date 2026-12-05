@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796423383.5281773,
-  "fp": "db98971f48d456a8408a"
+  "at": 1796472816.389677,
+  "fp": "c71f29baecd94d97307c"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -39,7 +39,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-21 19:17  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:27  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:38  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:48  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,7 +77,8 @@
   "2026-12-04 21:51  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: final 86-62 read from the live feed (the schedule page does not show it as final yet); 2951452: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 86 (NS Matrix Deers))]",
   "2026-12-04 22:02  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: the source's box score replaces the one from the live feed; season lines not read for 2 player(s): tried again next time]",
   "2026-12-04 22:44  sync: Major Basketball League \u2014 shot charts of 1 game",
-  "2026-12-05 06:29  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
+  "2026-12-05 06:29  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
+  "2026-12-05 20:13  sync: Major Basketball League \u2014 KL Titans 90-88 Johor Southern Tigers; shot charts of 1 game  [2951453: final 90-88 read from the live feed (the schedule page does not show it as final yet)]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -98,7 +98,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1796459708.338378,
+  "21375": 1796466952.2443676,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
