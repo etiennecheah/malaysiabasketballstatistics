@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796481369.7245157,
-  "fp": "6fa2311f43727268107c"
+  "at": 1796481982.007302,
+  "fp": "02acadf91a6dd6e17a3f"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -39,7 +39,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-21 19:38  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:48  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 19:58  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 20:10  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,21 +77,15 @@
   "2026-12-04 22:44  sync: Major Basketball League \u2014 shot charts of 1 game",
   "2026-12-05 06:29  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-05 20:13  sync: Major Basketball League \u2014 KL Titans 90-88 Johor Southern Tigers; shot charts of 1 game  [2951453: final 90-88 read from the live feed (the schedule page does not show it as final yet)]",
-  "2026-12-05 22:36  sync: Major Basketball League \u2014 Selangor Hornbills 84-70 Penang Sunrise Youngsters  [2951455: final 84-70 read from the live feed (the schedule page does not show it as final yet); 2951455: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 84 (Selangor Hornbills))]"
+  "2026-12-05 22:36  sync: Major Basketball League \u2014 Selangor Hornbills 84-70 Penang Sunrise Youngsters  [2951455: final 84-70 read from the live feed (the schedule page does not show it as final yet); 2951455: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 84 (Selangor Hornbills))]",
+  "2026-12-05 22:46  sync: Major Basketball League \u2014 Selangor Hornbills 84-70 Penang Sunrise Youngsters  [2951455: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
   "49965": 1794061173.6645193,
   "50247": 1791743461.92955
  },
- "pending": {
-  "2951455": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1796481825.3475723,
-   "since": 1796481225.3475723
-  }
- },
+ "pending": {},
  "rechecked": {
   "1312929": "25340",
   "1312947": "25341",
@@ -105,7 +98,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1796472903.8498673,
+  "21375": 1796481465.234747,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -192,6 +185,6 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1796392349.4633915
+  "50458": 1796481465.234747
  }
 }
