@@ -247,8 +247,29 @@ function liveCompName(cid) { const c = COMP_BY_ID[cid]; return c ? (c.label || c
 
 /* a player in the feed → their profile, through the competition roster (team + shirt number) */
 const LIVE_ROSTER = {};
-function livePid(cid, team, no) {
-  if (!no) return null;
+/* Who wore shirt `no` for `team`. A number can change hands during a season (Kenneth Perkins Jr's 0 went to
+   Jaycson Bereal at NS Matrix Deers), so the competition's roster, which is today's, is asked last:
+     1. the game's own box score (`mid`), when it is saved: who wore it in that game;
+     2. today's roster, but only when the feed's own name for the player (`name`) agrees with it;
+   otherwise nobody (the feed's name is shown without a profile link or face). */
+const LIVE_NAME_SKIP = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'a', 'l', 'al', 'ap', 'bin', 'binti', 'bt', 'bte', 'de', 'van', 'da']);
+function liveNameWords(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, ' ').trim().split(' ').filter(w => w && !LIVE_NAME_SKIP.has(w));
+}
+function liveSameName(a, b) {
+  const A = liveNameWords(a), B = new Set(liveNameWords(b));
+  if (!A.length || !B.size) return true;              // nothing to compare: take the number's word for it
+  return A.some(w => B.has(w) || (w.length >= 5 && [...B].some(x => x.length >= 5 && (x.startsWith(w.slice(0, 4)) && x.endsWith(w.slice(-3))))));
+}
+function livePid(cid, team, no, mid, name) {
+  if (no == null || no === '') return null;
+  const T = String(team || '').toUpperCase();
+  const b = mid && typeof getBox === 'function' ? getBox(mid) : null;
+  if (b && b.p) {
+    const at = b.p.filter(l => l.pid && String(l.num) === String(no));
+    const l = at.find(l => String(l.team || '').toUpperCase() === T) || (at.length && name ? at.find(l => liveSameName(name, personName(l.pid))) : null);
+    if (l) return PALIAS && PALIAS[l.pid] ? PALIAS[l.pid] : l.pid;
+  }
   if (!LIVE_ROSTER[cid]) {
     const m = {}, c = COMP_BY_ID[cid];
     Object.entries((c && c.roster) || {}).forEach(([tid, rows]) => {
@@ -257,10 +278,11 @@ function livePid(cid, team, no) {
     });
     LIVE_ROSTER[cid] = m;
   }
-  return LIVE_ROSTER[cid][String(team || '').toUpperCase() + '#' + no] || null;
+  const pid = LIVE_ROSTER[cid][T + '#' + no] || null;
+  return pid && name && !liveSameName(name, personName(pid)) ? null : pid;
 }
-function livePlayer(cid, team, p) {
-  const pid = livePid(cid, team, p.no);
+function livePlayer(cid, team, p, mid) {
+  const pid = livePid(cid, team, p.no, mid, p.name);
   const n = esc(p.name || '');
   return pid && PERSONS[pid] ? `<a href="#/p/${pid}">${n}</a>` : n;
 }
@@ -415,10 +437,10 @@ function liveCard(x) {
     </div>
     <div class="lv-card-side">
       ${last ? `<div class="lv-last"><div class="lv-k">${fin ? 'Last play' : 'Last play · ' + esc(livePeriod(last) + ' ' + String(last.clock || '').replace(/^0(\d:)/, '$1'))}</div>
-        <p><b>${livePlayer(g.cid, d.teams[(last.team || 1) - 1].name, last)}</b> — ${esc(livePlayText(last))}</p></div>` : ''}
+        <p><b>${livePlayer(g.cid, d.teams[(last.team || 1) - 1].name, last, g.mid)}</b> — ${esc(livePlayText(last))}</p></div>` : ''}
       <div class="lv-k lv-lead-k"><span>${fin ? 'Top scorers' : 'Leading so far'}</span><span>players ${liveAgo(x.at)}</span></div>
       <table class="lv-lead"><thead><tr><th></th><th>PTS</th><th>REB</th><th>AST</th></tr></thead><tbody>
-        ${lead.map(y => `<tr><td>${livePlayer(g.cid, y.t.name, y.p)} <span class="lv-code">${esc(y.t.code || '')}</span></td>
+        ${lead.map(y => `<tr><td>${livePlayer(g.cid, y.t.name, y.p, g.mid)} <span class="lv-code">${esc(y.t.code || '')}</span></td>
           <td class="lv-pts">${y.p.pts}</td><td>${y.p.reb}</td><td>${y.p.ast}</td></tr>`).join('')}
       </tbody></table>
       <a class="lv-follow" href="#/live/${g.mid}">${fin ? 'Box score and plays' : 'Follow the game'}</a>

@@ -87,7 +87,7 @@ function watchFromLive(g, x) {
   const teams = d.teams.map((t, i) => {
     const name = nameOf(t, i);
     const pl = (t.pl || []).map(p => ({
-      no: p.no, name: p.name, pid: livePid(g.cid, t.name, p.no),
+      no: p.no, name: p.name, pid: livePid(g.cid, t.name, p.no, g.mid, p.name),
       pts: p.pts, reb: p.reb, ast: p.ast, stl: p.stl, blk: p.blk, on: !!p.on && d.status !== 'final',
       played: p.min !== '0:00' || p.pts > 0, min: p.min,
     }));
@@ -100,7 +100,7 @@ function watchFromLive(g, x) {
       const t = p.team === 1 ? teams[0] : p.team === 2 ? teams[1] : null;
       const txt = livePlayText(p);
       return { per: livePeriod(p), clock: String(p.clock || '').replace(/^0(\d:)/, '$1'), side: p.team || 0, team: t ? t.name : '',
-        name: p.name || '', pid: t ? livePid(g.cid, d.teams[p.team - 1].name, p.no) : null,
+        name: p.name || '', pid: t ? livePid(g.cid, d.teams[p.team - 1].name, p.no, g.mid, p.name) : null,
         text: p.name ? txt : livePlayCap(txt), score: p.score ? p.score[0] + '–' + p.score[1] : '',
         scoring: !!(p.scoring && p.made && shot(p)) };
     });

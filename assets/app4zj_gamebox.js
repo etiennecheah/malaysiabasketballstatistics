@@ -256,7 +256,7 @@ const GBX = (() => {
     let pp = null;
     const plays = shown.map(([p, ord]) => {
       const per = livePeriod(p), side = p.team === 1 ? 0 : p.team === 2 ? 1 : -1, tm = side >= 0 ? d.teams[side] : null;
-      const pid = tm && p.no != null && p.no !== '' ? livePid(g.cid, tm.name, String(p.no)) : null, sc = isScore(p);
+      const pid = tm && p.no != null && p.no !== '' ? livePid(g.cid, tm.name, String(p.no), g.mid, p.name) : null, sc = isScore(p);
       const head = per !== pp ? `<li class="gb-per">${esc(per)}</li>` : '';
       pp = per;
       const who = p.name ? `${link(pid, esc(p.name))} ` : tm ? `<b>${esc(tm.name)}</b> ` : '';
@@ -274,7 +274,7 @@ const GBX = (() => {
     const bt = LIVE.bt === 1 ? 1 : 0, t = d.teams[bt];
     const rows = [], dnp = [];
     t.pl.forEach((p, k) => {
-      const s = fromLive(p), pid = p.pid || (p.no != null && p.no !== '' ? livePid(g.cid, t.name, String(p.no)) : null);
+      const s = fromLive(p), pid = p.pid || (p.no != null && p.no !== '' ? livePid(g.cid, t.name, String(p.no), g.mid, p.name) : null);
       if (playedNothing(s) && !p.starter && !(p.on && !fin)) { dnp.push(p.name); return; }
       // a row's key across polls: the person, else shirt and name (a feed can leave both blank, so the order too)
       rows.push({ id: pid ? String(pid) : `n${bt}:${p.no || ''}:${p.name || ''}:${p.no || p.name ? '' : k}`, pid, name: p.name, num: p.no, starter: !!p.starter, on: !!p.on && !fin, s });

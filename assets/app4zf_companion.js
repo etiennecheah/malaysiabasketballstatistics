@@ -201,7 +201,7 @@ function cpnModel(g, d, k) {
   const T = d.teams.map((t, i) => ({ i, raw: t.name, name: nameOf(t, i), code: t.code || watchCode(nameOf(t, i)) }));
   const all = (d.plays || []).slice().reverse();                   // oldest first
   const n = Math.min(k == null ? all.length : k, all.length), vis = all.slice(0, n), done = n === all.length;
-  const pidOf = (side, no) => livePid(g.cid, d.teams[side - 1] ? d.teams[side - 1].name : '', no) || null;
+  const pidOf = (side, no, nm) => livePid(g.cid, d.teams[side - 1] ? d.teams[side - 1].name : '', no, g.mid, nm) || null;
 
   // the score after every play, the lead over time, and every scoring play
   let sh = 0, sa = 0;
@@ -286,7 +286,7 @@ function cpnModel(g, d, k) {
     name: T[i].name, code: T[i].code, score: score[i], q: done ? t.q || [] : qPlayed[i], color: cpnColor(T[i].name), side: i + 1,
     fouls: fouls[i], to: timeouts[i],
     pl: (t.pl || []).map(p => ({
-      no: p.no, name: p.name, pid: p.pid || pidOf(i + 1, p.no), on: !!p.on && !fin, starter: !!p.starter,
+      no: p.no, name: p.name, pid: p.pid || pidOf(i + 1, p.no, p.name), on: !!p.on && !fin, starter: !!p.starter,
       played: p.min !== '0:00' && p.min !== '00:00' || p.pts > 0, min: p.min,
       pts: +p.pts || 0, reb: +p.reb || 0, oreb: +p.oreb || 0, ast: +p.ast || 0, stl: +p.stl || 0, blk: +p.blk || 0,
       tov: +p.tov || 0, pf: +p.pf || 0, pm: +p.pm || 0, fgm: +p.fgm || 0, fga: +p.fga || 0, tpm: +p.tpm || 0, tpa: +p.tpa || 0,
@@ -301,9 +301,9 @@ function cpnModel(g, d, k) {
   const feed = vis.map((p, i) => ({ p, i })).filter(x => x.p.type !== 'substitution' && x.p.type !== 'foulon' && x.p.type !== 'period')
     .reverse().map(({ p, i }) => {
       const side = p.team === 1 || p.team === 2 ? p.team : 0, txt = livePlayText(p);
-      const fpid = side ? pidOf(side, p.no) : null;
+      const fpid = side ? pidOf(side, p.no, p.name) : null;
       return { i, side, per: cpnPer(p), clock: cpnClock(p), name: p.name || '', short: p.name ? cpnFullName(fpid, p.name) : '',
-        pid: side ? pidOf(side, p.no) : null, text: p.name ? txt : livePlayCap(txt),
+        pid: fpid, text: p.name ? txt : livePlayCap(txt),
         score: p.score ? p.score[0] + '–' + p.score[1] : '', scoring: !!(p.scoring && p.made && shot(p)), team: side ? T[side - 1] : null };
     });
 
@@ -311,7 +311,7 @@ function cpnModel(g, d, k) {
   let moment = null;
   if (lastP && !fin) {
     const side = lastP.team, tm = side ? T[side - 1] : null, ls = scores[scores.length - 1];
-    const pid = side ? pidOf(side, lastP.no) : null;
+    const pid = side ? pidOf(side, lastP.no, lastP.name) : null;
     const pl = side ? teams[side - 1].pl.find(x => String(x.no) === String(lastP.no)) : null;
     const foulsBy = side && lastP.no ? vis.filter(p => p.type === 'foul' && p.team === side && String(p.no) === String(lastP.no)).length : 0;
     if (ls && ls.i === vis.length - 1) {
@@ -474,7 +474,7 @@ function cpnShotList(m) {
       if (i === m.vis.length - 1) lastFga.k = k;
     }
   });
-  const pidOf = (side, no) => livePid(m.g.cid, m.d.teams[side - 1] ? m.d.teams[side - 1].name : '', no) || null;
+  const pidOf = (side, no, nm) => livePid(m.g.cid, m.d.teams[side - 1] ? m.d.teams[side - 1].name : '', no, m.g.mid, nm) || null;
   let latest = -1;
   const all = [];
   raw.forEach(s => {
@@ -489,7 +489,7 @@ function cpnShotList(m) {
     if (s.three) z = d <= 3.13 ? (top ? 'cTop' : 'cBot') : ax <= 2.45 ? 't3' : (top ? 'wTop' : 'wBot');
     else z = ax <= 2.45 && d <= 5.8 ? 'pt' : ax <= 2.45 ? 'mc' : (top ? 'mTop' : 'mBot');
     const cx = s.side === 1 ? (CPN_RIM + s.y) / 28 : (28 - CPN_RIM - s.y) / 28, cy = s.side === 1 ? (7.5 - s.x) / 15 : (7.5 + s.x) / 15;
-    const pid = s.pid || (s.no ? pidOf(s.side, s.no) : null);
+    const pid = s.pid || (s.no ? pidOf(s.side, s.no, s.name) : null);
     all.push(Object.assign({}, s, { i: all.length, z, cx: Math.max(0, Math.min(1, cx)), cy: Math.max(0, Math.min(1, cy)), pid,
       short: pid ? watchShort(personName(pid)) : s.name ? watchShort(s.name) : '#' + s.no, dist: Math.sqrt(s.x * s.x + s.y * s.y) }));
   });
@@ -832,7 +832,7 @@ function cpnOrdinal(n) { const v = n % 100; return n + (v >= 11 && v <= 13 ? 'th
 function cpnMilestones(m) {
   if (!m.vis.length || !COMP_BY_ID[m.g.cid]) return [];
   const car = cpnCareer(m.g).tot, run = {}, out = [];
-  const pidOf = (side, no) => livePid(m.g.cid, m.d.teams[side - 1] ? m.d.teams[side - 1].name : '', no) || null;
+  const pidOf = (side, no, nm) => livePid(m.g.cid, m.d.teams[side - 1] ? m.d.teams[side - 1].name : '', no, m.g.mid, nm) || null;
   m.vis.forEach((p, i) => {
     if (!(p.team === 1 || p.team === 2) || !p.no) return;
     let k = null, add = 0;
@@ -840,7 +840,7 @@ function cpnMilestones(m) {
     else if (p.type === 'rebound') { k = 'reb'; add = 1; }
     else if (p.type === 'assist' || p.type === 'steal' || p.type === 'block') { k = { assist: 'ast', steal: 'stl', block: 'blk' }[p.type]; add = 1; }
     if (!k) return;
-    const pid = pidOf(p.team, p.no);
+    const pid = pidOf(p.team, p.no, p.name);
     if (!pid || !car[pid]) return;
     const R = run[pid] = run[pid] || {};
     const a = car[pid][k] + (R[k] || 0), b = a + add;
