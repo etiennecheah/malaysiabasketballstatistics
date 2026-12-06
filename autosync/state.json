@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796558081.7371166,
-  "fp": "30593dc12adec969e32f"
+  "at": 1796558725.391829,
+  "fp": "5f4a2bdbb033acff70f1"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -39,7 +39,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-21 20:10  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 20:21  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 20:24  sync: Dream Ball Championship 2026 \u2014 Ai Play 106-67 Trapo; shot charts of 1 game",
   "2026-11-21 20:30  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,21 +77,15 @@
   "2026-12-05 22:36  sync: Major Basketball League \u2014 Selangor Hornbills 84-70 Penang Sunrise Youngsters  [2951455: final 84-70 read from the live feed (the schedule page does not show it as final yet); 2951455: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 84 (Selangor Hornbills))]",
   "2026-12-05 22:46  sync: Major Basketball League \u2014 Selangor Hornbills 84-70 Penang Sunrise Youngsters  [2951455: the source's box score replaces the one from the live feed]",
   "2026-12-06 05:30  sync: Major Basketball League \u2014 shot charts of 1 game",
-  "2026-12-06 19:54  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 84-104 NS Matrix Deers  [2951457: final 84-104 read from the live feed (the schedule page does not show it as final yet); 2951457: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 84 (Penang Sunrise Youngsters))]"
+  "2026-12-06 19:54  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 84-104 NS Matrix Deers  [2951457: final 84-104 read from the live feed (the schedule page does not show it as final yet); 2951457: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 84 (Penang Sunrise Youngsters))]",
+  "2026-12-06 20:05  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 84-104 NS Matrix Deers  [2951457: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
   "49965": 1794061173.6645193,
   "50247": 1791743461.92955
  },
- "pending": {
-  "2951457": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1796558541.62899,
-   "since": 1796557941.62899
-  }
- },
+ "pending": {},
  "rechecked": {
   "1312929": "25340",
   "1312947": "25341",
@@ -105,7 +98,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1796553662.00075,
+  "21375": 1796558163.867239,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -192,6 +185,6 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1796481465.234747
+  "50458": 1796558163.867239
  }
 }
