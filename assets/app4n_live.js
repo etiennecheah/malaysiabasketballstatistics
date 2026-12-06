@@ -249,12 +249,18 @@ function liveCompName(cid) { const c = COMP_BY_ID[cid]; return c ? (c.label || c
 const LIVE_ROSTER = {};
 /* Who wore shirt `no` for `team`. A number can change hands during a season (Kenneth Perkins Jr's 0 went to
    Jaycson Bereal at NS Matrix Deers), so the competition's roster, which is today's, is asked last:
-     1. the game's own box score (`mid`), when it is saved: who wore it in that game;
-     2. today's roster, but only when the feed's own name for the player (`name`) agrees with it;
+     1. the game's own box score (`mid`), when it is saved: the player with that number in that game, when the
+        feed's own name for him (`name`) agrees; else the box-score player the feed's name matches (two words
+        or more: the live feed and the published box score sometimes disagree on a shirt number);
+     2. today's roster, but only when the feed's name agrees with it;
    otherwise nobody (the feed's name is shown without a profile link or face). */
 const LIVE_NAME_SKIP = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'a', 'l', 'al', 'ap', 'bin', 'binti', 'bt', 'bte', 'de', 'van', 'da']);
 function liveNameWords(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, ' ').trim().split(' ').filter(w => w && !LIVE_NAME_SKIP.has(w));
+}
+function liveNameScore(a, b) {
+  const B = new Set(liveNameWords(b));
+  return liveNameWords(a).filter(w => B.has(w) || (w.length >= 5 && [...B].some(x => x.length >= 5 && x.startsWith(w.slice(0, 4)) && x.endsWith(w.slice(-3))))).length;
 }
 function liveSameName(a, b) {
   const A = liveNameWords(a), B = new Set(liveNameWords(b));
@@ -266,9 +272,16 @@ function livePid(cid, team, no, mid, name) {
   const T = String(team || '').toUpperCase();
   const b = mid && typeof getBox === 'function' ? getBox(mid) : null;
   if (b && b.p) {
-    const at = b.p.filter(l => l.pid && String(l.num) === String(no));
-    const l = at.find(l => String(l.team || '').toUpperCase() === T) || (at.length && name ? at.find(l => liveSameName(name, personName(l.pid))) : null);
-    if (l) return PALIAS && PALIAS[l.pid] ? PALIAS[l.pid] : l.pid;
+    const real = p => PALIAS && PALIAS[p] ? PALIAS[p] : p;
+    const mine = b.p.filter(l => l.pid && String(l.team || '').toUpperCase() === T), pool = mine.length ? mine : b.p.filter(l => l.pid);
+    const byNo = pool.find(l => String(l.num) === String(no));
+    if (byNo && (!name || liveSameName(name, personName(byNo.pid)))) return real(byNo.pid);
+    if (name) {
+      let best = null, top = 1;
+      pool.forEach(l => { const sc = liveNameScore(name, personName(l.pid)); if (sc > top) { top = sc; best = l; } });
+      if (best) return real(best.pid);
+    }
+    if (byNo) return null;
   }
   if (!LIVE_ROSTER[cid]) {
     const m = {}, c = COMP_BY_ID[cid];
