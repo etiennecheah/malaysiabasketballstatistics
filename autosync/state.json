@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796566051.0835826,
-  "fp": "c73411b21f426d7a0fbc"
+  "at": 1796588768.9951959,
+  "fp": "b5e28f8d505dd46fc996"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -18,12 +18,12 @@
   "26279": "2026-10-10",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-12-06",
+  "48654": "2026-12-07",
   "49965": "2026-12-01",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-06"
+  "50458": "2026-12-07"
  },
  "fail": {},
  "full": {
@@ -35,11 +35,10 @@
   "50247": 1792360197.0091074,
   "50248": 1792360741.928966,
   "50457": 1794257082.5598876,
-  "50458": 1796506107.7185087
+  "50458": 1796588603.889491
  },
  "lines_retry": {},
  "log": [
-  "2026-11-21 20:40  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 20:50  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 21:01  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 21:11  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,7 +77,8 @@
   "2026-12-06 20:05  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 84-104 NS Matrix Deers  [2951457: the source's box score replaces the one from the live feed]",
   "2026-12-06 20:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-06 21:56  sync: Major Basketball League \u2014 Johor Southern Tigers 86-77 Selangor Hornbills  [2951459: final 86-77 read from the live feed (the schedule page does not show it as final yet); 2951459: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 86 (Johor Southern Tigers))]",
-  "2026-12-06 22:07  sync: Major Basketball League \u2014 Johor Southern Tigers 86-77 Selangor Hornbills; shot charts of 1 game  [2951459: the source's box score replaces the one from the live feed]"
+  "2026-12-06 22:07  sync: Major Basketball League \u2014 Johor Southern Tigers 86-77 Selangor Hornbills; shot charts of 1 game  [2951459: the source's box score replaces the one from the live feed]",
+  "2026-12-07 04:26  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
