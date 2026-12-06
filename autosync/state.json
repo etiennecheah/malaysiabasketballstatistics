@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796561904.6758034,
-  "fp": "a90d3d9c25cfb2b6389c"
+  "at": 1796565416.2809064,
+  "fp": "49f048cdf7de6cc1600d"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -39,7 +39,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-21 20:24  sync: Dream Ball Championship 2026 \u2014 Ai Play 106-67 Trapo; shot charts of 1 game",
   "2026-11-21 20:30  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 20:40  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 20:50  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,14 +77,22 @@
   "2026-12-06 05:30  sync: Major Basketball League \u2014 shot charts of 1 game",
   "2026-12-06 19:54  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 84-104 NS Matrix Deers  [2951457: final 84-104 read from the live feed (the schedule page does not show it as final yet); 2951457: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 84 (Penang Sunrise Youngsters))]",
   "2026-12-06 20:05  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 84-104 NS Matrix Deers  [2951457: the source's box score replaces the one from the live feed]",
-  "2026-12-06 20:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
+  "2026-12-06 20:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
+  "2026-12-06 21:56  sync: Major Basketball League \u2014 Johor Southern Tigers 86-77 Selangor Hornbills  [2951459: final 86-77 read from the live feed (the schedule page does not show it as final yet); 2951459: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 86 (Johor Southern Tigers))]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
   "49965": 1794061173.6645193,
   "50247": 1791743461.92955
  },
- "pending": {},
+ "pending": {
+  "2951459": {
+   "cid": "50458",
+   "kind": "box",
+   "next": 1796565897.5859082,
+   "since": 1796565297.5859082
+  }
+ },
  "rechecked": {
   "1312929": "25340",
   "1312947": "25341",
