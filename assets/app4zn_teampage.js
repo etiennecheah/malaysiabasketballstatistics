@@ -125,12 +125,13 @@ const TPG = (() => {
     const pids = R.map(r => ({ r, l: lines[r.pid] })).concat(Object.values(lines).filter(l => !seen.has(l.pid)).map(l => ({ r: { pid: l.pid }, l })));
     if (!pids.length) return '';
     const mins = l => l && l.min ? (typeof minsToNum === 'function' ? minsToNum(l.min) : parseFloat(l.min)) : -1;
-    pids.sort((p, q) => mins(q.l) - mins(p.l) || (+(p.r.num) || 99) - (+(q.r.num) || 99));
+    const gone = p => !!leftTeam(c.id, a.as, p.r.pid);   // left the club during the season: listed last, marked
+    pids.sort((p, q) => gone(p) - gone(q) || mins(q.l) - mins(p.l) || (+(p.r.num) || 99) - (+(q.r.num) || 99));
     const posN = p => (typeof PV_POS !== 'undefined' && PV_POS[p]) || p || '';
     return `<section class="tg-sec"><div class="tg-sh"><h2>Squad · ${esc((SER[c.series] ? divName(a) : shortComp(c)) + sqn(a))} <span class="tg-yr">${c.year || ''} ${SER[c.series] ? esc(SER[c.series]) : ''}</span></h2><span class="tg-hint">${Object.keys(lines).length ? 'Most minutes first' : 'No games played yet'}</span></div>
-      <div class="tg-squad">${pids.map(({ r, l }) => { const nm = personName(r.pid), g = l && l.g;
-        return `<a class="tg-pc" href="#/p/${r.pid}">${r.num != null && r.num !== '' ? `<span class="no">#${esc(r.num)}</span>` : ''}${avatar(r.pid, nm)}<b>${esc(nm)}</b>
-          <span class="m">${[posN(r.pos), r.nat && r.nat !== 'MAS' ? r.nat : ''].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</span>
+      <div class="tg-squad">${pids.map(({ r, l }) => { const nm = personName(r.pid), g = l && l.g, out = gone({ r });
+        return `<a class="tg-pc${out ? ' gone' : ''}" href="#/p/${r.pid}">${r.num != null && r.num !== '' ? `<span class="no">#${esc(r.num)}</span>` : ''}${avatar(r.pid, nm)}<b>${esc(nm)}</b>
+          <span class="m">${out ? '<span class="tg-gone">Left the club</span>' : [posN(r.pos), r.nat && r.nat !== 'MAS' ? r.nat : ''].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</span>
           <span class="s">${g ? `<b>${f1((+l.pts || 0) / g)}</b> PPG · <b>${f1((+l.reb || 0) / g)}</b> RPG` : '<span class="na">No games yet</span>'}</span></a>`; }).join('')}</div></section>`;
   }
   function trophies(t) {

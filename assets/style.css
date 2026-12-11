@@ -8721,3 +8721,9 @@ rect.wp-h{ fill:var(--wph); } rect.wp-a{ fill:var(--wpa); }
 .pv-sec-h .r{ max-width:100%; min-width:0; }
 .pv-sec-h .r > .seg{ max-width:100%; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
 .pv-sec-h .r > .seg .seg-btn{ flex:none; white-space:nowrap; }
+
+/* players who left their club during the season (player_extras "left") */
+.pv-eyebrow .pv-was{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:oklch(100% 0 0 / .62); }
+.tg-pc.gone{ opacity:.62; }
+.tg-pc.gone .avatar{ filter:grayscale(1); }
+.tg-gone{ display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid var(--border); font-size:11px; color:var(--text-muted); }

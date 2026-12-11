@@ -28,6 +28,14 @@ Object.entries(DB.playerExtras || {}).forEach(([pid, x]) => {
   if (x && x.photoFit && PHOTOS[pid]) PHOTOS[pid] = String(PHOTOS[pid]).split('#')[0] + '#pf' + Math.round(Math.min(1, Math.max(.5, +x.photoFit)) * 20) * 5;
 });
 const COMPLOGOS = DB.complogos || {};
+// Players who left a team during a season, from data/player_extras.json "left":
+// [{team, season (competition id), reported, for (the player who took his place)}]. Their games stay in every
+// table; the season's current roster (MBL page, team squad) and the profile's club line leave them out.
+const LEFT = {};
+Object.entries(DB.playerExtras || {}).forEach(([pid, x]) => ((x && x.left) || []).forEach(l => {
+  LEFT[l.season + '|' + String(l.team || '').toUpperCase() + '|' + pid] = l;
+}));
+function leftTeam(cid, team, pid) { return LEFT[cid + '|' + String(team || '').toUpperCase() + '|' + pid] || null; }
 /* ids the source published twice for one player, folded onto the survivor */
 const PALIAS = DB.palias || {};
 // Box scores ship as {t:[team names], p:[schema-ordered arrays]}; hydrate lazily,

@@ -130,11 +130,17 @@ function pvHero(pid, d, t) {
   const nl = ((DB.playerExtras || {})[pid] || {}).nameLines;
   const parts = String(name).trim().split(/\s+/);
   const last = nl ? (nl[1] || '') : parts.length > 1 ? parts.pop() : '', first = nl ? nl[0] : parts.join(' ');
-  const dbTeam = (d.rows[0] && d.rows[0].p.team) || ((DB.extraPersons || {})[pid] || {}).team || (d.hon[0] && d.hon[0].team) || '';
+  // no games yet (a new signing): the team of the newest roster he is on
+  const rosterTeam = () => { let best = null;
+    COMPS.forEach(c => Object.entries(c.roster || {}).forEach(([tid, rows]) => { if ((rows || []).some(r => r.pid === pid) && (!best || (c.start || '') > (best.c.start || ''))) best = { c, tid }; }));
+    return best ? TEAMS[best.tid] || '' : ''; };
+  const dbTeam = (d.rows[0] && d.rows[0].p.team) || ((DB.extraPersons || {})[pid] || {}).team || (d.hon[0] && d.hon[0].team) || rosterTeam();
   // a hand-kept current club (player_extras "current") wins; the jersey number then belongs to the old club, so it is dropped
   const team = d.current || dbTeam;
   const moved = d.current && d.current.toLowerCase() !== String(dbTeam).toLowerCase();
-  const b = moved ? Object.assign({}, d.bio, { num: null }) : d.bio;
+  // he has since left the club of his latest line (player_extras "left"): "Formerly", and no shirt number
+  const gone = !d.current && d.rows[0] && leftTeam(d.rows[0].c.id, dbTeam, pid);
+  const b = moved || gone ? Object.assign({}, d.bio, { num: null }) : d.bio;
   const pos = b.pos ? (PV_POS[b.pos] || b.pos) : '';
   // the details, one short row: age, height, weight, nationality, career span, caps
   const caps = pvCapsCount(pid).all;
@@ -171,7 +177,7 @@ function pvHero(pid, d, t) {
     ${ax.claim ? `<div class="acc-claim-w">${ax.claim}</div>` : ''}
     <div class="pv-in">
       <div class="pv-id">
-        <div class="pv-eyebrow">${team ? crest(team, 28) + `<b>${esc(pvCase(team))}</b>` : ''}<span>${[has(b.num) ? '#' + esc(b.num) : '', esc(pos)].filter(Boolean).join(' · ')}</span>${ax.badge || ''}</div>
+        <div class="pv-eyebrow">${team ? (gone ? '<span class="pv-was">Formerly</span>' : '') + crest(team, 28) + `<b>${esc(pvCase(team))}</b>` : ''}<span>${[has(b.num) ? '#' + esc(b.num) : '', esc(pos)].filter(Boolean).join(' · ')}</span>${ax.badge || ''}</div>
         <h1 class="pv-name page-title"><span>${esc(first)}</span>${last ? ` <span>${esc(last)}</span>` : ''}</h1>
         ${facts.length ? `<div class="pv-dets">${facts.map(([v, u, x]) => `<span><b>${esc(v)}</b>${u ? ' ' + u : ''}${x ? ` <i>(${esc(x)})</i>` : ''}</span>`).join('')}</div>` : ''}
         ${ax.links || ''}${ax.fav ? `<div class="acc-hero-act">${ax.fav}</div>` : ''}

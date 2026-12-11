@@ -38,7 +38,7 @@ const MB = (() => {
     const prev = all.filter(x => x !== c);
     const teams = (c.teams || []).map(tid => {
       const name = TEAMS[tid] || tid;
-      const roster = ((c.roster || {})[tid] || []).map(r => Object.assign({}, r, {pid: r.pid}));
+      const roster = ((c.roster || {})[tid] || []).filter(r => !leftTeam(c.id, name, r.pid)).map(r => Object.assign({}, r, {pid: r.pid}));   // not those who left
       return {tid, name, hue: hue(name), roster};
     });
     return {c, cid: c.id, y, title: `${y}/${String((y + 1) % 100).padStart(2, '0')}`, prev, teams, games: c.games || []};
