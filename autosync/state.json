@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1796975644.6104374,
-  "fp": "bf60761d8384ddd3c439"
+  "at": 1796997523.2253864,
+  "fp": "5c46a87f5107e2907db5"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -37,9 +37,16 @@
   "50457": 1794257082.5598876,
   "50458": 1796588603.889491
  },
- "lines_retry": {},
+ "lines_retry": {
+  "50458": {
+   "n": 1,
+   "next": 1796997999.137836,
+   "pids": [
+    "2885270"
+   ]
+  }
+ },
  "log": [
-  "2026-11-21 21:11  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 21:21  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 21:31  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 23:18  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,7 +85,8 @@
   "2026-12-06 22:07  sync: Major Basketball League \u2014 Johor Southern Tigers 86-77 Selangor Hornbills; shot charts of 1 game  [2951459: the source's box score replaces the one from the live feed]",
   "2026-12-07 04:26  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-10 07:24  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
-  "2026-12-11 12:45  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
+  "2026-12-11 12:45  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
+  "2026-12-11 21:58  sync: Major Basketball League \u2014 Selangor Hornbills 85-96 Johor Southern Tigers; shot charts of 1 game  [2951461: final 85-96 read from the live feed (the schedule page does not show it as final yet); season lines not read for 1 player(s): tried again next time]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
