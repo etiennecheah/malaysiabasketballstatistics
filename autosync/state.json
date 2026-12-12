@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797085129.622173,
+  "at": 1797085598.9321668,
   "fp": "b35501b54eeef5836df2"
  },
  "daily": {
@@ -42,7 +42,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-12 14:51  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
   "2026-12-12 15:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
   "2026-12-12 15:12  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
   "2026-12-12 15:24  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
@@ -81,7 +80,8 @@
   "2026-12-12 21:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-12 22:05  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-12 22:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
-  "2026-12-12 22:18  sync: Major Basketball League \u2014 Johor Southern Tigers 87-76 Penang Sunrise Youngsters; shot charts of 1 game  [2951466: final 87-76 read from the live feed (the schedule page does not show it as final yet); 2951466: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 87 (Johor Southern Tigers))]"
+  "2026-12-12 22:18  sync: Major Basketball League \u2014 Johor Southern Tigers 87-76 Penang Sunrise Youngsters; shot charts of 1 game  [2951466: final 87-76 read from the live feed (the schedule page does not show it as final yet); 2951466: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 87 (Johor Southern Tigers))]",
+  "2026-12-12 22:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -104,7 +104,7 @@
   "2966306": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797085438.151677,
+   "next": 1797086086.9355338,
    "since": 1797080225.1230588
   },
   "2966335": {
