@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797059556.170184,
+  "at": 1797060240.1249413,
   "fp": "0d6b29ddb27ed8c48f36"
  },
  "daily": {
@@ -42,7 +42,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-27 08:34  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport  [rosters published for 6 of 8 teams]",
   "2026-11-27 08:37  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-11-28 04:02  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated  [rosters published for 6 of 8 teams]",
   "2026-11-28 08:34  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 105-69 Brayden x MG Living Sport  [2896903: the source's box score replaces the one from the live feed]",
@@ -81,7 +80,8 @@
   "2026-12-12 14:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
   "2026-12-12 14:51  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
   "2026-12-12 15:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
-  "2026-12-12 15:12  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan"
+  "2026-12-12 15:12  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
+  "2026-12-12 15:24  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,7 +92,7 @@
   "2966334": {
    "cid": "50562",
    "kind": "box",
-   "next": 1797060030.7300348,
+   "next": 1797060684.8057642,
    "since": 1797054880.3775764
   }
  },
