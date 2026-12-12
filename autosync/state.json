@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797078449.7622645,
+  "at": 1797079063.4824755,
   "fp": "bfb01d8db1139c598d73"
  },
  "daily": {
@@ -42,7 +42,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-12 12:52  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 76-37 Labuan; Selangor 2 35-42 Kedah 1; shot charts of 2 games  [season lines not read for 1 player(s): tried again next time]",
   "2026-12-12 12:56  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Pahang 62-53 Johor 2; shot charts of 1 game  [rosters published for 14 of 15 teams]",
   "2026-12-12 13:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 153-18 ATM  [2966282: final 153-18 read from the live feed (the schedule page does not show it as final yet); 2966282: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 153 (Johor 1))]",
   "2026-12-12 13:57  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Sarawak 72-45 Labuan  [2966334: final 72-45 read from the live feed (the schedule page does not show it as final yet); 2966334: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 72 (Sarawak))]",
@@ -81,7 +80,8 @@
   "2026-12-12 19:57  sync: Major Basketball League \u2014 KL Titans 64-87 NS Matrix Deers; shot charts of 1 game  [2951463: final 64-87 read from the live feed (the schedule page does not show it as final yet); season lines not read for 1 player(s): tried again next time]",
   "2026-12-12 20:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2",
   "2026-12-12 20:16  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2",
-  "2026-12-12 20:27  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2"
+  "2026-12-12 20:27  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2",
+  "2026-12-12 20:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,7 +92,7 @@
   "2966286": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797078926.2716675,
+   "next": 1797082566.865195,
    "since": 1797067599.265623
   },
   "2966335": {
