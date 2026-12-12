@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797082148.0230975,
+  "at": 1797082748.9959548,
   "fp": "fd6e5c77b9c450d0dc78"
  },
  "daily": {
@@ -42,7 +42,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-12 14:01  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-12 14:05  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 153-18 ATM  [2966282: the source's box score replaces the one from the live feed]",
   "2026-12-12 14:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
   "2026-12-12 14:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
@@ -81,7 +80,8 @@
   "2026-12-12 20:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2",
   "2026-12-12 20:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Negeri Sembilan 81-35 Melaka 2  [2966306: final 81-35 read from the live feed (the schedule page does not show it as final yet); 2966306: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 81 (Negeri Sembilan))]",
   "2026-12-12 21:17  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2; shot charts of 1 game",
-  "2026-12-12 21:29  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2"
+  "2026-12-12 21:29  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
+  "2026-12-12 21:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,7 +92,7 @@
   "2966286": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797082566.865195,
+   "next": 1797086214.8795211,
    "since": 1797067599.265623
   },
   "2966306": {
