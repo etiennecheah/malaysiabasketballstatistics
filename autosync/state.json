@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797061629.9617088,
-  "fp": "aeddd85a3fe1407d9a83"
+  "at": 1797061823.3407724,
+  "fp": "4a840b7fcc2760a53fb2"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -42,7 +42,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-11-28 16:51  sync: Dream Ball Championship 2026 \u2014 Brayden x MG Living Sport 81-85 Trapo; shot charts of 1 game  [2896906: final 81-85 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-11-28 20:12  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 72-83 Ai Play  [2896904: final 72-83 read from the live feed (the schedule page does not show it as final yet); 2896904: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 72 (Vigor x TARUMT))]",
   "2026-11-28 20:22  sync: Dream Ball Championship 2026 \u2014 Vigor x TARUMT 72-83 Ai Play; shot charts of 1 game  [2896904: the source's box score replaces the one from the live feed]",
   "2026-11-29 08:01  sync: Dream Ball Championship 2026 \u2014 fixtures, standings or season lines updated",
@@ -81,7 +80,8 @@
   "2026-12-12 15:24  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
   "2026-12-12 15:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 64-53 Kelantan  [2966314: final 64-53 read from the live feed (the schedule page does not show it as final yet); 2966314: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 64 (Johor 2))]",
   "2026-12-12 15:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Sarawak v Labuan",
-  "2026-12-12 15:47  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Johor 1 63-51 Sabah  [2966337: final 63-51 read from the live feed (the schedule page does not show it as final yet); 2966337: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 63 (Johor 1))]"
+  "2026-12-12 15:47  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Johor 1 63-51 Sabah  [2966337: final 63-51 read from the live feed (the schedule page does not show it as final yet); 2966337: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 63 (Johor 1))]",
+  "2026-12-12 15:50  sync: shot charts of 2 games in 2 competitions  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -120,7 +120,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1797055122.7442257,
+  "21375": 1797061710.5117745,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -208,7 +208,7 @@
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
   "50458": 1796565500.8044531,
-  "50561": 1797055122.7442257,
-  "50562": 1797055122.7442257
+  "50561": 1797061710.5117745,
+  "50562": 1797061710.5117745
  }
 }
