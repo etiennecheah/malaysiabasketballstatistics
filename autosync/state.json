@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797050883.7700162,
-  "fp": "99a041aee6e0e6b2f3b7"
+  "at": 1797051120.220498,
+  "fp": "dca3fcd785cc33d535d9"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -23,7 +23,8 @@
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-12"
+  "50458": "2026-12-12",
+  "50561": "2026-12-12"
  },
  "fail": {},
  "full": {
@@ -37,9 +38,16 @@
   "50457": 1794257082.5598876,
   "50458": 1797025993.0059767
  },
- "lines_retry": {},
+ "lines_retry": {
+  "50561": {
+   "n": 1,
+   "next": 1797051539.2970061,
+   "pids": [
+    "2607733"
+   ]
+  }
+ },
  "log": [
-  "2026-11-21 21:31  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-21 23:18  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
   "2026-11-22 05:08  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport  [rosters published for 6 of 8 teams]",
   "2026-11-22 09:17  sync: Dream Ball Championship 2026 \u2014 play-by-play of Vigor x TARUMT v Brayden x MG Living Sport",
@@ -78,7 +86,8 @@
   "2026-12-10 07:24  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-11 12:45  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-11 21:58  sync: Major Basketball League \u2014 Selangor Hornbills 85-96 Johor Southern Tigers; shot charts of 1 game  [2951461: final 85-96 read from the live feed (the schedule page does not show it as final yet); season lines not read for 1 player(s): tried again next time]",
-  "2026-12-12 05:55  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
+  "2026-12-12 05:55  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
+  "2026-12-12 12:52  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 76-37 Labuan; Selangor 2 35-42 Kedah 1; shot charts of 2 games  [season lines not read for 1 player(s): tried again next time]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
