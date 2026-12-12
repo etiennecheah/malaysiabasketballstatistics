@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797068064.0069282,
+  "at": 1797068339.4249518,
   "fp": "866c959b3a5ad187efc8"
  },
  "daily": {
@@ -42,7 +42,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-04 21:51  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: final 86-62 read from the live feed (the schedule page does not show it as final yet); 2951452: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 86 (NS Matrix Deers))]",
   "2026-12-04 22:02  sync: Major Basketball League \u2014 NS Matrix Deers 86-62 Selangor Hornbills  [2951452: the source's box score replaces the one from the live feed; season lines not read for 2 player(s): tried again next time]",
   "2026-12-04 22:44  sync: Major Basketball League \u2014 shot charts of 1 game",
   "2026-12-05 06:29  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
@@ -81,7 +80,8 @@
   "2026-12-12 15:54  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 64-53 Kelantan  [2966314: the source's box score replaces the one from the live feed; season lines not read for 2 player(s): tried again next time]",
   "2026-12-12 15:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Sarawak 72-45 Labuan; Johor 1 63-51 Sabah; shot charts of 1 game  [2966334: the source's box score replaces the one from the live feed; 2966337: the source's box score replaces the one from the live feed]",
   "2026-12-12 17:28  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 1 94-30 Kedah 2  [2966286: final 94-30 read from the live feed (the schedule page does not show it as final yet); 2966286: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 94 (Melaka 1))]",
-  "2026-12-12 17:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Kuala Lumpur 77-22 Melaka  [2966330: final 77-22 read from the live feed (the schedule page does not show it as final yet); 2966330: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 77 (Kuala Lumpur))]"
+  "2026-12-12 17:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Kuala Lumpur 77-22 Melaka  [2966330: final 77-22 read from the live feed (the schedule page does not show it as final yet); 2966330: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 77 (Kuala Lumpur))]",
+  "2026-12-12 17:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 1 v Kedah 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,7 +92,7 @@
   "2966286": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797068199.265623,
+   "next": 1797068821.110287,
    "since": 1797067599.265623
   },
   "2966330": {
@@ -114,7 +114,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1797061710.5117745,
+  "21375": 1797068155.51705,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -202,7 +202,7 @@
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
   "50458": 1796565500.8044531,
-  "50561": 1797061710.5117745,
-  "50562": 1797061710.5117745
+  "50561": 1797068155.51705,
+  "50562": 1797068155.51705
  }
 }
