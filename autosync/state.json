@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797155619.3405092,
+  "at": 1797155876.4628322,
   "fp": "892ad12aa782db1ea8be"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 14:02  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-13 14:12  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-13 14:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-13 14:19  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
@@ -82,7 +81,8 @@
   "2026-12-13 17:41  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Sabah 50-40 Penang; shot charts of 1 game  [season lines not read for 14 player(s): tried again next time]",
   "2026-12-13 17:44  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 17:48  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
-  "2026-12-13 17:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
+  "2026-12-13 17:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
+  "2026-12-13 17:57  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -111,7 +111,7 @@
   "2966317": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797155576.1467192,
+   "next": 1797156308.5640702,
    "since": 1797147077.45369
   },
   "2966324": {
