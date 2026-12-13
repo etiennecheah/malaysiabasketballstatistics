@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797143765.5560458,
+  "at": 1797144429.6016989,
   "fp": "b6544c334e88bbff55b3"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 07:07  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-13 08:07  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-13 09:08  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-13 10:05  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Pahang 50-76 Melaka 1  [2966288: final 50-76 read from the live feed (the schedule page does not show it as final yet); 2966288: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 50 (Pahang))]",
@@ -82,7 +81,8 @@
   "2026-12-13 14:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-13 14:19  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-13 14:24  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
-  "2026-12-13 14:36  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
+  "2026-12-13 14:36  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
+  "2026-12-13 14:47  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -105,7 +105,7 @@
   "2966324": {
    "cid": "50562",
    "kind": "box",
-   "next": 1797144213.2526834,
+   "next": 1797144905.0096247,
    "since": 1797140993.7895682
   }
  },
