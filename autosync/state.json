@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797204960.2732055,
+  "at": 1797205245.7519212,
   "fp": "b8078e8e50f46d52c666"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 22:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-13 22:44  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 22:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 23:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
@@ -82,7 +81,8 @@
   "2026-12-14 06:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 06:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 07:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
-  "2026-12-14 07:36  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1"
+  "2026-12-14 07:36  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
+  "2026-12-14 07:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -105,7 +105,7 @@
   "2966324": {
    "cid": "50562",
    "kind": "box",
-   "next": 1797205089.8498836,
+   "next": 1797208706.234979,
    "since": 1797140993.7895682
   }
  },
