@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797164860.237902,
+  "at": 1797165078.053889,
   "fp": "3b20669cf13eb369a94d"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 16:47  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 16:52  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-13 16:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 17:08  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
@@ -82,7 +81,8 @@
   "2026-12-13 20:02  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 20:14  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 20:23  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
-  "2026-12-13 20:27  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak"
+  "2026-12-13 20:27  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
+  "2026-12-13 20:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -93,7 +93,7 @@
   "2966288": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797164740.511699,
+   "next": 1797168544.8653207,
    "since": 1797127380.125825
   },
   "2966306": {
