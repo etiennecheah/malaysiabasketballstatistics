@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797175372.5627468,
-  "fp": "2f12199b63922cb446fe"
+  "at": 1797175569.745262,
+  "fp": "7b553f96d9bcf8a06cae"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 18:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 18:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 18:43  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 18:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
@@ -82,7 +81,8 @@
   "2026-12-13 22:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 23:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-13 23:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 28-129 Penang  [2966289: final 28-129 read from the live feed (the schedule page does not show it as final yet); 2966289: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 28 (ATM))]",
-  "2026-12-13 23:22  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
+  "2026-12-13 23:22  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
+  "2026-12-13 23:26  sync: Major Basketball League \u2014 NS Matrix Deers 64-73 Johor Southern Tigers  [2951468: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -90,12 +90,6 @@
   "50247": 1791743461.92955
  },
  "pending": {
-  "2951468": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1797171399.9594414,
-   "since": 1797170799.9594414
-  },
   "2966288": {
    "cid": "50561",
    "kind": "box",
