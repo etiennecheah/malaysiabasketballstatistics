@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797149930.15396,
+  "at": 1797150150.7343867,
   "fp": "3530950c8a95b306ff95"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 11:54  sync: shot charts of 2 games in 2 competitions  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-13 11:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-13 12:02  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Johor 2 42-73 Selangor 1  [2966323: the source's box score replaces the one from the live feed]",
   "2026-12-13 12:05  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kedah 2 19-85 Selangor 1  [2966290: the source's box score replaces the one from the live feed]",
@@ -82,7 +81,8 @@
   "2026-12-13 16:05  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 16:07  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-13 16:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
-  "2026-12-13 16:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2"
+  "2026-12-13 16:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
+  "2026-12-13 16:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -111,7 +111,7 @@
   "2966324": {
    "cid": "50562",
    "kind": "box",
-   "next": 1797149761.3956876,
+   "next": 1797150580.947797,
    "since": 1797140993.7895682
   }
  },
