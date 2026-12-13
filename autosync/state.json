@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797201607.355351,
-  "fp": "7441e13b6a607948c1eb"
+  "at": 1797204692.963918,
+  "fp": "b8078e8e50f46d52c666"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 22:08  sync: Major Basketball League \u2014 NS Matrix Deers 64-73 Johor Southern Tigers  [2951468: final 64-73 read from the live feed (the schedule page does not show it as final yet); 2951468: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 64 (NS Matrix Deers))]",
   "2026-12-13 22:24  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-13 22:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-13 22:44  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
@@ -82,7 +81,8 @@
   "2026-12-14 05:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 06:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 06:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
-  "2026-12-14 06:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
+  "2026-12-14 06:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
+  "2026-12-14 07:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -99,7 +99,7 @@
   "2966306": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797204560.0727634,
+   "next": 1797208189.7901583,
    "since": 1797080225.1230588
   },
   "2966324": {
@@ -121,7 +121,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1797200533.7856085,
+  "21375": 1797204134.654499,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -209,7 +209,7 @@
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
   "50458": 1797175214.0635824,
-  "50561": 1797200533.7856085,
-  "50562": 1797200533.7856085
+  "50561": 1797204134.654499,
+  "50562": 1797204134.654499
  }
 }
