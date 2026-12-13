@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797192414.8277993,
-  "fp": "289674df17ab2661d3d4"
+  "at": 1797192674.0646496,
+  "fp": "7441e13b6a607948c1eb"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -25,7 +25,7 @@
   "50457": "2026-11-12",
   "50458": "2026-12-14",
   "50561": "2026-12-14",
-  "50562": "2026-12-13"
+  "50562": "2026-12-14"
  },
  "fail": {},
  "full": {
@@ -39,11 +39,10 @@
   "50457": 1794257082.5598876,
   "50458": 1797192016.421633,
   "50561": 1797192217.2682068,
-  "50562": 1797106167.8203788
+  "50562": 1797192494.4725006
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 20:43  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 20:48  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 20:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-13 21:23  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
@@ -82,7 +81,8 @@
   "2026-12-14 03:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 03:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 04:02  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
-  "2026-12-14 04:06  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated"
+  "2026-12-14 04:06  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated",
+  "2026-12-14 04:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
