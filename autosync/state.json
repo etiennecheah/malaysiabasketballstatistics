@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797154672.433353,
-  "fp": "2e56516aaecac3a30612"
+  "at": 1797154863.876243,
+  "fp": "b3fe34efca90c9e56cf3"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -41,9 +41,29 @@
   "50561": 1797105897.270855,
   "50562": 1797106167.8203788
  },
- "lines_retry": {},
+ "lines_retry": {
+  "50562": {
+   "n": 1,
+   "next": 1797155351.2806015,
+   "pids": [
+    "2303420",
+    "2386540",
+    "2455043",
+    "2615747",
+    "2886225",
+    "2886228",
+    "2886229",
+    "2886233",
+    "2886234",
+    "2886237",
+    "2886240",
+    "2886242",
+    "2886260",
+    "2886262"
+   ]
+  }
+ },
  "log": [
-  "2026-12-13 13:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kelantan 61-29 Putrajaya  [2966316: final 61-29 read from the live feed (the schedule page does not show it as final yet); 2966316: box score taken from the live feed (the source's box score is not complete: Kelantan players' points add to 0, scoreboard says 61)]",
   "2026-12-13 13:52  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Perak 75-63 Pahang  [2966324: final 75-63 read from the live feed (the schedule page does not show it as final yet); 2966324: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 75 (Perak))]",
   "2026-12-13 13:55  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-13 13:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kelantan 61-29 Putrajaya  [2966316: the source's box score replaces the one from the live feed]",
@@ -82,7 +102,8 @@
   "2026-12-13 17:19  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2; play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 17:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-13 17:29  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
-  "2026-12-13 17:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 2 52-93 Perak  [2966308: final 52-93 read from the live feed (the schedule page does not show it as final yet); 2966308: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 52 (Melaka 2))]"
+  "2026-12-13 17:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 2 52-93 Perak  [2966308: final 52-93 read from the live feed (the schedule page does not show it as final yet); 2966308: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 52 (Melaka 2))]",
+  "2026-12-13 17:41  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Sabah 50-40 Penang; shot charts of 1 game  [season lines not read for 14 player(s): tried again next time]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
