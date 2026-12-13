@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797183495.4838424,
-  "fp": "566f22fbed13b9964445"
+  "at": 1797186647.340906,
+  "fp": "25b6409990a99e5e6519"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 19:52  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 19:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-13 20:02  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 20:14  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
@@ -82,7 +81,8 @@
   "2026-12-14 00:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 2 52-93 Perak  [2966308: the source's box score replaces the one from the live feed]",
   "2026-12-14 01:29  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 01:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
-  "2026-12-14 01:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
+  "2026-12-14 01:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
+  "2026-12-14 02:30  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -99,7 +99,7 @@
   "2966306": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797186465.8989387,
+   "next": 1797190086.2093835,
    "since": 1797080225.1230588
   },
   "2966324": {
@@ -121,7 +121,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1797182439.9466782,
+  "21375": 1797186060.7792697,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -209,7 +209,7 @@
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
   "50458": 1797175214.0635824,
-  "50561": 1797182439.9466782,
-  "50562": 1797182439.9466782
+  "50561": 1797186060.7792697,
+  "50562": 1797186060.7792697
  }
 }
