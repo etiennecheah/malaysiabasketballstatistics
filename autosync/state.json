@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797162345.7128544,
-  "fp": "b73c978aa3be973fb1cf"
+  "at": 1797162531.213988,
+  "fp": "9370da36f7c291f144ff"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -48,10 +48,21 @@
    "pids": [
     "2191614"
    ]
+  },
+  "50561": {
+   "n": 1,
+   "next": 1797163014.532562,
+   "pids": [
+    "2615251",
+    "2861294",
+    "2885935",
+    "2885949",
+    "2885953",
+    "2885962"
+   ]
   }
  },
  "log": [
-  "2026-12-13 16:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 16:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-13 16:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-13 16:25  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1; play-by-play of Kuala Lumpur 1 v Sabah",
@@ -90,7 +101,8 @@
   "2026-12-13 19:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Selangor 2 49-66 Johor 1; shot charts of 1 game  [2966339: final 49-66 read from the live feed (the schedule page does not show it as final yet); season lines not read for 13 player(s): tried again next time]",
   "2026-12-13 19:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 19:42  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
-  "2026-12-13 19:45  sync: Major Basketball League \u2014 Selangor Hornbills 68-94 KL Titans; shot charts of 1 game  [season lines not read for 1 player(s): tried again next time]"
+  "2026-12-13 19:45  sync: Major Basketball League \u2014 Selangor Hornbills 68-94 KL Titans; shot charts of 1 game  [season lines not read for 1 player(s): tried again next time]",
+  "2026-12-13 19:48  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kuala Lumpur 2 31-106 Johor 1; shot charts of 1 game  [season lines not read for 6 player(s): tried again next time]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
