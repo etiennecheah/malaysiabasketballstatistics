@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797174271.9603672,
-  "fp": "533d7b4d326df4f842ad"
+  "at": 1797175133.2409995,
+  "fp": "e8e48b818a0e63d25fd0"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 18:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-13 18:30  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 18:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 18:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
@@ -82,7 +81,8 @@
   "2026-12-13 22:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-13 22:44  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 22:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
-  "2026-12-13 23:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game"
+  "2026-12-13 23:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
+  "2026-12-13 23:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 28-129 Penang  [2966289: final 28-129 read from the live feed (the schedule page does not show it as final yet); 2966289: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 28 (ATM))]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -101,6 +101,12 @@
    "kind": "box",
    "next": 1797175838.461186,
    "since": 1797127380.125825
+  },
+  "2966289": {
+   "cid": "50561",
+   "kind": "box",
+   "next": 1797175617.7814405,
+   "since": 1797175017.7814405
   },
   "2966306": {
    "cid": "50561",
