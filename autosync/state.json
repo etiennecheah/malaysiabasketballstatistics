@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797172340.5021877,
+  "at": 1797173054.2395897,
   "fp": "b22db938015841a7943b"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 18:10  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Melaka 2 v Perak",
   "2026-12-13 18:19  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah",
   "2026-12-13 18:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2; play-by-play of Melaka 2 v Perak",
   "2026-12-13 18:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
@@ -82,7 +81,8 @@
   "2026-12-13 21:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kedah 1 68-43 Negeri Sembilan  [2966309: the source's box score replaces the one from the live feed]",
   "2026-12-13 22:08  sync: Major Basketball League \u2014 NS Matrix Deers 64-73 Johor Southern Tigers  [2951468: final 64-73 read from the live feed (the schedule page does not show it as final yet); 2951468: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 64 (NS Matrix Deers))]",
   "2026-12-13 22:24  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
-  "2026-12-13 22:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1"
+  "2026-12-13 22:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
+  "2026-12-13 22:44  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Kuala Lumpur 1 v Sabah"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -117,7 +117,7 @@
   "2966317": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797172914.005713,
+   "next": 1797176560.467533,
    "since": 1797147077.45369
   },
   "2966324": {
