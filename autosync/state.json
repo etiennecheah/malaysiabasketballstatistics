@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797215969.58196,
-  "fp": "149cdb782cce47e338c1"
+  "at": 1797219250.4576843,
+  "fp": "29f2f2fb939c7911da81"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 00:23  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-14 00:30  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 00:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 00:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
@@ -82,7 +81,8 @@
   "2026-12-14 09:57  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 10:03  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 78-56 Putrajaya; shot charts of 1 game  [2966318: the source's box score replaces the one from the live feed]",
   "2026-12-14 10:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
-  "2026-12-14 10:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1"
+  "2026-12-14 10:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
+  "2026-12-14 11:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 2 42-59 Kedah 1; play-by-play of Negeri Sembilan v Melaka 2  [2966311: final 42-59 read from the live feed (the schedule page does not show it as final yet); 2966311: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 42 (Melaka 2))]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -99,8 +99,14 @@
   "2966306": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797219101.9638886,
+   "next": 1797222723.168326,
    "since": 1797080225.1230588
+  },
+  "2966311": {
+   "cid": "50561",
+   "kind": "box",
+   "next": 1797219723.168326,
+   "since": 1797219123.168326
   },
   "2966324": {
    "cid": "50562",
