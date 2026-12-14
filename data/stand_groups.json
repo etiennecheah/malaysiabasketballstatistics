@@ -1,0 +1,88 @@
+{
+ "_note": "Groups kept by hand for a competition whose source standings page does not separate its groups (each pool lists every team at 0-0). build_data.py works out each group's table from the results (2 points a win, 1 a loss, 0 a forfeit loss; ties the FIBA way) and shows the note. Group names and members are the organiser's official schedule. Remove an entry once the source's own pools are right.",
+ "50561": {
+  "note": "The source's standings page lists every team in every group at 0-0, so the group tables are worked out here from the results, using the groups in the organiser's official schedule: 2 points a win, 1 a loss; teams level on points are separated by the games between them, then by points difference (FIBA rules).",
+  "groups": [
+   [
+    "Group stage — Group A",
+    [
+     "Johor 1",
+     "Penang",
+     "Sarawak",
+     "Kuala Lumpur 2",
+     "ATM"
+    ]
+   ],
+   [
+    "Group stage — Group B",
+    [
+     "Selangor 1",
+     "Pahang",
+     "Melaka 1",
+     "Labuan",
+     "Kedah 2"
+    ]
+   ],
+   [
+    "Group stage — Group C",
+    [
+     "Negeri Sembilan",
+     "Perak",
+     "Selangor 2",
+     "Kedah 1",
+     "Melaka 2"
+    ]
+   ],
+   [
+    "Group stage — Group D",
+    [
+     "Kuala Lumpur 1",
+     "Sabah",
+     "Putrajaya",
+     "Kelantan",
+     "Johor 2"
+    ]
+   ]
+  ]
+ },
+ "50562": {
+  "note": "The source's standings page lists every team in every group at 0-0, so the group tables are worked out here from the results, using the groups in the organiser's official schedule: 2 points a win, 1 a loss; teams level on points are separated by the games between them, then by points difference (FIBA rules).",
+  "groups": [
+   [
+    "Group stage — Group A",
+    [
+     "Selangor 1",
+     "Perak",
+     "Pahang",
+     "Johor 2"
+    ]
+   ],
+   [
+    "Group stage — Group B",
+    [
+     "Kuala Lumpur",
+     "Kedah",
+     "Melaka"
+    ]
+   ],
+   [
+    "Group stage — Group C",
+    [
+     "Negeri Sembilan",
+     "Sarawak",
+     "Labuan",
+     "Kelantan"
+    ]
+   ],
+   [
+    "Group stage — Group D",
+    [
+     "Penang",
+     "Johor 1",
+     "Selangor 2",
+     "Sabah"
+    ]
+   ]
+  ]
+ }
+}

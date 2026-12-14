@@ -114,11 +114,14 @@ def group_games(games, members):
     return out
 
 
-def fiba_table(members, inner, codes, code_of, gi):
+def fiba_table(members, inner, codes, code_of, gi, by_pct=False):
     """A group table from its results. 2 points a win, 1 a loss, 0 a forfeit loss.
     Teams level on points are separated by the games between them (points, then points
     difference, then points scored in those games), then by difference and points scored
-    in all group games (FIBA Official Basketball Rules, D.1.3)."""
+    in all group games (FIBA Official Basketball Rules, D.1.3).
+    by_pct: while the teams have not all played the same number of games, rank by share of games
+    won (then more wins, then fewer losses) before points, so a team 1-0 is not placed under a team
+    0-2 that has played more."""
     rec = {t: {'w': 0, 'l': 0, 'pf': 0, 'pa': 0, 'pts': 0} for t in members}
     for g in inner:
         for t, f, x in ((g['h'], g['hs'], g['as']), (g['a'], g['as'], g['hs'])):
@@ -147,9 +150,11 @@ def fiba_table(members, inner, codes, code_of, gi):
                          -(rec[t]['pf'] - rec[t]['pa']), -rec[t]['pf'], t)
         return sorted(ts, key=key)
 
+    uneven = by_pct and len({r['w'] + r['l'] for r in rec.values()}) > 1
     by_pts = collections.defaultdict(list)
     for t, r in rec.items():
-        by_pts[(r['pts'], r['w'] + r['l'] > 0)].append(t)
+        gp = r['w'] + r['l']
+        by_pts[((r['w'] / gp if gp else 0) * 1e6 + r['w'] * 1e3 - r['l'] if uneven else r['pts'], gp > 0)].append(t)
     ranked = []
     for k in sorted(by_pts, key=lambda k: (-k[0], not k[1])):
         ts = by_pts[k]
@@ -670,6 +675,11 @@ def main():
     # competitions still being played although every listed fixture is finished (more games to come)
     opp = os.path.join(D, 'open_comps.json')
     open_comps = {k: v for k, v in (json.load(open(opp)) if os.path.exists(opp) else {}).items() if not k.startswith('_')}
+    # groups kept by hand for a competition whose source standings do not separate them
+    # (data/stand_groups.json: every team in every pool, all at 0-0): each group's table is
+    # worked out here from its results
+    sgp = os.path.join(D, 'stand_groups.json')
+    stand_groups = {k: v for k, v in (json.load(open(sgp)) if os.path.exists(sgp) else {}).items() if not k.startswith('_')}
     # an entry may name the competition's final ({"note": ..., "final": "<match id>"}): once that game
     # is finished the competition is over by itself, and its winner is the champion
     raw_boxes = {}
@@ -897,6 +907,14 @@ def main():
         # against each other, or (a single table) leaves a team out. Points as the source
         # awards them: 2 a win, 1 a loss, 0 a forfeit loss; ties broken the FIBA way. Once the
         # published table catches up it is used again.
+        sg = stand_groups.get(c['id'])
+        stand_note = c.get('standNote') or (sg or {}).get('note')
+        if sg:
+            stand, groups = [], []
+            for title, members in sg['groups']:
+                gi = len(groups)
+                groups.append(title)
+                stand += fiba_table(set(members), group_games(games, set(members)), {}, code_of, gi, by_pct=True)
         stand_fix, fix_why = [], ''
         oc = open_comps.get(c['id'])
         oc_final = oc.get('final') if isinstance(oc, dict) else None
@@ -998,7 +1016,7 @@ def main():
             # organisers announced and a note on how their group tables were made
             **({'final': c['final']} if c.get('final') else {}),
             **({'finalHint': c['finalHint']} if c.get('finalHint') else {}),
-            **({'standNote': c['standNote']} if c.get('standNote') else {}),
+            **({'standNote': stand_note} if stand_note else {}),
             **({'open': oc['note'] if isinstance(oc, dict) else oc} if is_open else {}), 'games': games, 'roster': roster,
             **({'rosterSrc': roster_src[c['id']]} if c['id'] in roster_src else {}),
             'players': players, 'leaders': leaders,
