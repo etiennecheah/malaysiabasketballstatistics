@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797233021.4413066,
-  "fp": "f447bd0f155543cf0dfc"
+  "at": 1797233211.1919918,
+  "fp": "c02257e93d97de6c9776"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 08:41  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 09:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 09:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 09:42  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 32-77 Kuala Lumpur 1; shot charts of 1 game  [2966319: final 32-77 read from the live feed (the schedule page does not show it as final yet)]",
@@ -82,7 +81,8 @@
   "2026-12-14 14:54  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 15:05  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 15:12  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kuala Lumpur 2 83-18 ATM  [2966293: final 83-18 read from the live feed (the schedule page does not show it as final yet); 2966293: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 83 (Kuala Lumpur 2))]",
-  "2026-12-14 15:23  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kuala Lumpur 2 83-18 ATM  [2966293: the source's box score replaces the one from the live feed]"
+  "2026-12-14 15:23  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kuala Lumpur 2 83-18 ATM  [2966293: the source's box score replaces the one from the live feed]",
+  "2026-12-14 15:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
