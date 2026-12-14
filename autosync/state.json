@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797230038.8175619,
-  "fp": "efee5c6cee06ff7c990a"
+  "at": 1797230323.632926,
+  "fp": "ac66c7e35fa71a03aa6b"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 06:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 07:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 07:36  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 07:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
@@ -82,7 +81,8 @@
   "2026-12-14 14:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 14:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Labuan 42-61 Melaka 1; play-by-play of Perak v Selangor 2  [2966292: the source's box score replaces the one from the live feed]",
   "2026-12-14 14:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
-  "2026-12-14 14:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2"
+  "2026-12-14 14:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
+  "2026-12-14 14:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -93,7 +93,7 @@
   "2966306": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797230123.50631,
+   "next": 1797233795.910645,
    "since": 1797080225.1230588
   },
   "2966310": {
