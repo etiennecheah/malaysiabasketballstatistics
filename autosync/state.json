@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797235693.4091775,
-  "fp": "de57e40ad9d82a072bec"
+  "at": 1797235888.9121141,
+  "fp": "c1b3d2c63417ccf03748"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 09:52  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 78-56 Putrajaya  [2966318: final 78-56 read from the live feed (the schedule page does not show it as final yet); 2966318: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 78 (Sabah))]",
   "2026-12-14 09:57  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 10:03  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 78-56 Putrajaya; shot charts of 1 game  [2966318: the source's box score replaces the one from the live feed]",
   "2026-12-14 10:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
@@ -82,7 +81,8 @@
   "2026-12-14 15:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-14 15:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 16:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Penang 64-40 Sarawak  [2966291: final 64-40 read from the live feed (the schedule page does not show it as final yet); 2966291: box score taken from the live feed (the source's box score is not complete: Sarawak players' points add to 0, scoreboard says 40)]",
-  "2026-12-14 16:08  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
+  "2026-12-14 16:08  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
+  "2026-12-14 16:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -105,7 +105,7 @@
   "2966310": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797235420.4693775,
+   "next": 1797239375.7402003,
    "since": 1797220599.1500874
   },
   "2966324": {
