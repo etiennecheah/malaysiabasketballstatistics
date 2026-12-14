@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797225119.9932053,
-  "fp": "ad89c4186add2d842894"
+  "at": 1797225819.9421878,
+  "fp": "33fb5202345d24dbbf6b"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 04:02  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-14 04:06  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated",
   "2026-12-14 04:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated",
   "2026-12-14 04:30  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
@@ -82,7 +81,8 @@
   "2026-12-14 12:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1; play-by-play of Perak v Selangor 2",
   "2026-12-14 12:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 13:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
-  "2026-12-14 13:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2"
+  "2026-12-14 13:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
+  "2026-12-14 13:23  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Pahang 56-37 Kedah 2; play-by-play of Perak v Selangor 2  [2966294: final 56-37 read from the live feed (the schedule page does not show it as final yet); 2966294: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 56 (Pahang))]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -96,6 +96,12 @@
    "next": 1797226672.451413,
    "since": 1797127380.125825
   },
+  "2966294": {
+   "cid": "50561",
+   "kind": "box",
+   "next": 1797226251.5466495,
+   "since": 1797225651.5466495
+  },
   "2966306": {
    "cid": "50561",
    "kind": "box",
@@ -105,7 +111,7 @@
   "2966310": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797225594.7435908,
+   "next": 1797226251.5466495,
    "since": 1797220599.1500874
   },
   "2966324": {
