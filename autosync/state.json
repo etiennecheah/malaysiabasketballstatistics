@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797228940.3135712,
-  "fp": "db9872a0f2e550743d2c"
+  "at": 1797229375.892724,
+  "fp": "766cab24f0ce66932c7a"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 05:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 06:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 06:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 06:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
@@ -82,7 +81,8 @@
   "2026-12-14 13:49  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 13:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 14:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Labuan 42-61 Melaka 1; play-by-play of Perak v Selangor 2  [2966292: final 42-61 read from the live feed (the schedule page does not show it as final yet); 2966292: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 42 (Labuan))]",
-  "2026-12-14 14:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
+  "2026-12-14 14:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
+  "2026-12-14 14:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Labuan 42-61 Melaka 1; play-by-play of Perak v Selangor 2  [2966292: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -90,12 +90,6 @@
   "50247": 1791743461.92955
  },
  "pending": {
-  "2966292": {
-   "cid": "50561",
-   "kind": "box",
-   "next": 1797229167.722831,
-   "since": 1797228567.722831
-  },
   "2966306": {
    "cid": "50561",
    "kind": "box",
@@ -105,7 +99,7 @@
   "2966310": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797229167.722831,
+   "next": 1797229817.1224556,
    "since": 1797220599.1500874
   },
   "2966324": {
