@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797208632.9614315,
+  "at": 1797208862.2088313,
   "fp": "7441e13b6a607948c1eb"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-13 23:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-13 23:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 28-129 Penang  [2966289: final 28-129 read from the live feed (the schedule page does not show it as final yet); 2966289: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 28 (ATM))]",
   "2026-12-13 23:22  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-13 23:26  sync: Major Basketball League \u2014 NS Matrix Deers 64-73 Johor Southern Tigers  [2951468: the source's box score replaces the one from the live feed]",
@@ -82,7 +81,8 @@
   "2026-12-14 07:36  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 07:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 08:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
-  "2026-12-14 08:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1"
+  "2026-12-14 08:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
+  "2026-12-14 08:41  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -105,7 +105,7 @@
   "2966324": {
    "cid": "50562",
    "kind": "box",
-   "next": 1797208706.234979,
+   "next": 1797212325.6958244,
    "since": 1797140993.7895682
   }
  },
