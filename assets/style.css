@@ -8727,3 +8727,9 @@ rect.wp-h{ fill:var(--wph); } rect.wp-a{ fill:var(--wpa); }
 .tg-pc.gone{ opacity:.62; }
 .tg-pc.gone .avatar{ filter:grayscale(1); }
 .tg-gone{ display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid var(--border); font-size:11px; color:var(--text-muted); }
+/* Boys / Girls on a game box whose championship runs both events side by side (update-147) */
+.sx-tag{ flex:none; display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:999px; font:700 10.5px var(--body); letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--border); color:var(--text); background:var(--surface-alt); white-space:nowrap; }
+.td-m .sx-tag{ height:22px; }
+.lv-card-top .sx-tag{ margin-left:8px; }
+.tk-g .sx-tag.tk-sx{ height:18px; padding:0 6px; font-size:9.5px; letter-spacing:.06em; }
+@media (max-width:560px){ .td-m .sx-tag{ padding:0 6px; font-size:9.5px; height:19px; } }

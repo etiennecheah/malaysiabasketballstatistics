@@ -244,6 +244,23 @@ function liveTip(g) {
   return day + ' ' + d.getUTCDate() + ' ' + mon + ' · ' + g.time;
 }
 function liveCompName(cid) { const c = COMP_BY_ID[cid]; return c ? (c.label || c.name) : ''; }
+/* Boys or Girls (Men or Women) for a game whose championship runs a twin of the other sex in the same
+   year, the same age group and series (a national U15 with its boys' and girls' events side by side):
+   there the teams carry the same names, so a game box says which one it is. '' where no twin exists
+   (the MBL), so nothing is added where nobody could confuse them. */
+const LIVE_SX = {};
+function liveSex(cid) {
+  if (cid in LIVE_SX) return LIVE_SX[cid];
+  const c = COMP_BY_ID[cid];
+  let v = '';
+  if (c && (c.gender === 'Men' || c.gender === 'Women')) {
+    const twin = COMPS.some(o => o !== c && o.year === c.year && o.level === c.level && o.series === c.series
+      && (o.gender === 'Men' || o.gender === 'Women') && o.gender !== c.gender);
+    if (twin) v = /^U\d|Youth/.test(c.level || '') ? (c.gender === 'Men' ? 'Boys' : 'Girls') : c.gender;
+  }
+  return (LIVE_SX[cid] = v);
+}
+const liveSexTag = (cid, cls) => { const v = liveSex(cid); return v ? `<span class="sx-tag${cls ? ' ' + cls : ''}" data-sx="${v.toLowerCase()}">${v}</span>` : ''; };
 
 /* a player in the feed → their profile, through the competition roster (team + shirt number) */
 const LIVE_ROSTER = {};
@@ -350,7 +367,7 @@ function liveTkChip(x) {
   const d = x.data, [h, a] = d.teams, c = COMP_BY_ID[x.g.cid];
   const side = (t, o, i) => `<span class="tk-t${t.score > o.score ? ' lead' : ''}" data-tkt="${x.g.mid}:${i}">${i ? '' : crest(t.name, 20)}${i ? `<strong data-tks="${x.g.mid}:${i}">${t.score}</strong>` : ''}<b>${esc(watchCode(t.name))}</b>${i ? crest(t.name, 20) : `<strong data-tks="${x.g.mid}:${i}">${t.score}</strong>`}</span>`;
   return `<a class="tk-g${liveNowMid() === x.g.mid ? ' on' : ''}" href="#/live/${x.g.mid}" aria-label="${esc(h.name)} ${h.score}, ${esc(a.name)} ${a.score}, ${esc(liveClock(d))}">
-    ${c ? compCrest(c, 18) : ''}${side(h, a, 0)}<span class="tk-d">–</span>${side(a, h, 1)}<span class="tk-clk" data-tkc="${x.g.mid}">${esc(liveTkClock(d))}</span></a>`;
+    ${c ? compCrest(c, 18) : ''}${liveSexTag(x.g.cid, 'tk-sx')}${side(h, a, 0)}<span class="tk-d">–</span>${side(a, h, 1)}<span class="tk-clk" data-tkc="${x.g.mid}">${esc(liveTkClock(d))}</span></a>`;
 }
 function liveBarSig() { return liveBarGames().map(x => x.g.mid).join(',') + '|' + liveNowMid(); }
 function liveBarInner() {
@@ -436,7 +453,7 @@ function liveCard(x) {
   return `<article class="card lv-card${fin ? ' lv-fin' : ''}">
     <div class="lv-card-main">
       <div class="lv-card-top">${fin ? '<span class="lv-tag lv-tag-fin">FINAL</span>' : '<span class="lv-tag"><span class="lv-dot"></span>LIVE</span>'}
-        <a href="#/c/${g.cid}">${esc(liveCompName(g.cid))}</a></div>
+        <a href="#/c/${g.cid}">${esc(liveCompName(g.cid))}</a>${liveSexTag(g.cid)}</div>
       <div class="lv-teams">
         ${[h, a].map((t, i) => `<div class="lv-team${(i === 0 ? h.score >= a.score : a.score >= h.score) ? ' lv-ahead' : ''}">
           ${crest(t.name, 30)}<span class="lv-tname">${esc(t.name)}</span><span class="lv-tscore">${t.score}</span></div>`).join('')}

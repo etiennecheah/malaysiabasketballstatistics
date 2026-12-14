@@ -167,7 +167,7 @@ function hmLiveCard(x, i) {
   const first = !HM_LV.seen.has(mid); HM_LV.seen.add(mid);
   const hl = h.score > a.score, al = a.score > h.score;
   return `<a class="td-live${fin ? ' fin' : ''}${first ? ' in' : ''}" href="#/live/${mid}" style="--p:${hmLvProgress(d).toFixed(3)};--i:${i}">
-    <div class="td-fk">${c ? compCrest(c, 20) : ''}<span>${esc(liveCompName(x.g.cid))}</span><em class="${fin ? 'fin' : 'on'}">${fin ? 'Final' : '<i></i>Live'}</em></div>
+    <div class="td-fk">${c ? compCrest(c, 20) : ''}${liveSexTag(x.g.cid)}<span>${esc(liveCompName(x.g.cid))}</span><em class="${fin ? 'fin' : 'on'}">${fin ? 'Final' : '<i></i>Live'}</em></div>
     <div class="td-lm">
       <div class="td-ls${hl ? ' lead' : ''}">${crest(h.name, 40)}<b>${esc(h.name)}</b><strong>${hmLvScore(mid, 0, h.score, x.at)}</strong></div>
       <div class="td-ls${al ? ' lead' : ''}">${crest(a.name, 40)}<b>${esc(a.name)}</b><strong>${hmLvScore(mid, 1, a.score, x.at)}</strong></div>
@@ -200,7 +200,7 @@ function hmHeroSide() {
   const c = COMP_BY_ID[g.cid], s = liveStart(g), r = hmRel(g);
   const side = (n, cls) => `<div class="td-side ${cls}">${hmMark(n, 72)}<b>${esc(hmTeamName(n))}</b></div>`;
   return `<a class="td-feat" href="#/c/${g.cid}/schedule" style="--th:${teamBloom(g.h)};--ta:${teamBloom(g.a)}">
-    <div class="td-fk">${c ? compCrest(c, 20) : ''}<span>${esc(liveCompName(g.cid))}</span><em>Next game${r ? ' · ' + r : ''}</em></div>
+    <div class="td-fk">${c ? compCrest(c, 20) : ''}${liveSexTag(g.cid)}<span>${esc(liveCompName(g.cid))}</span><em>Next game${r ? ' · ' + r : ''}</em></div>
     <div class="td-match">${side(g.h, 'h')}<div class="td-vs"><span>vs</span></div>${side(g.a, 'a')}</div>
     <div class="td-ff"><span class="td-when"><b>${esc(hmDayLabel(g))}${g.time ? ' · ' + esc(g.time) : ''}</b>${g.venue ? `<small>${esc(g.venue)}</small>` : ''}</span>
       <span class="td-cd" data-cdbox="${s}" aria-label="Countdown to tip-off">${hmCdBoxes(s - liveNow())}</span></div></a>`;
@@ -215,7 +215,7 @@ function hmRow(g, done) {
   return `<a class="td-row" href="${href}" title="${esc(liveCompName(g.cid))}">
     ${done ? '' : `<span class="td-t"><b>${esc((g.time || 'TBC').replace(/\s?(AM|PM)$/i, ''))}</b><small>${esc(((g.time || '').match(/AM|PM/i) || [''])[0])}</small></span>`}
     <span class="td-tms">${t(g.h, hs, hw)}${t(g.a, as, aw)}</span>
-    <span class="td-m">${done && g.ff ? '<small>Forfeit</small>' : ''}${c ? compCrest(c, 38) : ''}<i class="td-arr">→</i></span></a>`;
+    <span class="td-m">${done && g.ff ? '<small>Forfeit</small>' : ''}${liveSexTag(g.cid)}${c ? compCrest(c, 38) : ''}<i class="td-arr">→</i></span></a>`;
 }
 function hmByDay(list, done) {
   let last = '', k = 0;
