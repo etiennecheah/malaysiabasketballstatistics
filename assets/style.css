@@ -8733,3 +8733,16 @@ rect.wp-h{ fill:var(--wph); } rect.wp-a{ fill:var(--wpa); }
 .lv-card-top .sx-tag{ margin-left:8px; }
 .tk-g .sx-tag.tk-sx{ height:18px; padding:0 6px; font-size:9.5px; letter-spacing:.06em; }
 @media (max-width:560px){ .td-m .sx-tag{ padding:0 6px; font-size:9.5px; height:19px; } }
+/* Today's rows: the right-hand column (Boys/Girls tag or forfeit, the competition's crest, the arrow) has one
+   fixed width whatever it holds, so every score sits in the same place, row under row (update-148) */
+.td-m{ justify-content:flex-end; }
+.td-sxs{ flex:none; width:64px; display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:3px; }
+.td-sxs:empty{ visibility:hidden; }
+.td-m .comp-crest, .td-nocrest{ flex:none; width:38px !important; height:38px !important; }
+.td-arr{ flex:none; width:12px; text-align:center; }
+@media (max-width:560px){
+  .td-sxs{ width:50px; }
+  .td-m .comp-crest, .td-nocrest{ width:32px !important; height:32px !important; }
+}
+.td-t{ width:62px; min-width:0; box-sizing:border-box; }
+@media (max-width:560px){ .td-t{ width:56px; } .td-t b{ font-size:18px; } }
