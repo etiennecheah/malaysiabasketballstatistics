@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797221332.4020321,
+  "at": 1797221939.4403732,
   "fp": "ad89c4186add2d842894"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 01:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
   "2026-12-14 02:30  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 02:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Pahang v Melaka 1",
   "2026-12-14 02:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
@@ -82,7 +81,8 @@
   "2026-12-14 11:47  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 2 42-59 Kedah 1  [2966311: the source's box score replaces the one from the live feed]",
   "2026-12-14 11:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Perak 62-40 Selangor 2  [2966310: final 62-40 read from the live feed (the schedule page does not show it as final yet); 2966310: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 62 (Perak))]",
   "2026-12-14 12:03  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Perak v Pahang",
-  "2026-12-14 12:08  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2"
+  "2026-12-14 12:08  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
+  "2026-12-14 12:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -105,7 +105,7 @@
   "2966310": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797221801.3677113,
+   "next": 1797222418.7640438,
    "since": 1797220599.1500874
   },
   "2966324": {
