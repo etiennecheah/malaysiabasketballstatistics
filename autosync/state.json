@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797400780.0679212,
+  "at": 1797401382.403752,
   "fp": "a32d25fc03bda522642f"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 16:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Penang 64-40 Sarawak  [2966291: final 64-40 read from the live feed (the schedule page does not show it as final yet); 2966291: box score taken from the live feed (the source's box score is not complete: Sarawak players' points add to 0, scoreboard says 40)]",
   "2026-12-14 16:08  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-14 16:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 16:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Perak 75-63 Pahang  [2966324: the source's box score replaces the one from the live feed]",
@@ -82,7 +81,8 @@
   "2026-12-16 13:44  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 2 61-55 Melaka 2  [2966305: final 61-55 read from the live feed (the schedule page does not show it as final yet); 2966305: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 61 (Selangor 2))]",
   "2026-12-16 13:49  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
   "2026-12-16 13:54  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 2 61-55 Melaka 2; shot charts of 1 game  [2966305: the source's box score replaces the one from the live feed]",
-  "2026-12-16 13:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan"
+  "2026-12-16 13:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
+  "2026-12-16 14:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -99,7 +99,7 @@
   "2966331": {
    "cid": "50562",
    "kind": "box",
-   "next": 1797401216.9926224,
+   "next": 1797401841.3758702,
    "since": 1797399122.458641
   }
  },
