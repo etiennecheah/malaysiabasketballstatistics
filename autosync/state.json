@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797402725.4674706,
-  "fp": "a32d25fc03bda522642f"
+  "at": 1797403208.4832742,
+  "fp": "0a36d9e25c0c76dfad6d"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 16:15  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Perak 75-63 Pahang  [2966324: the source's box score replaces the one from the live feed]",
   "2026-12-14 16:20  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Penang 64-40 Sarawak; shot charts of 1 game  [2966291: the source's box score replaces the one from the live feed]",
   "2026-12-14 16:46  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-15 14:35  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
@@ -82,7 +81,8 @@
   "2026-12-16 13:59  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
   "2026-12-16 14:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
   "2026-12-16 14:20  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
-  "2026-12-16 14:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan"
+  "2026-12-16 14:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
+  "2026-12-16 14:40  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Negeri Sembilan 81-35 Melaka 2  [2966306: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -90,12 +90,6 @@
   "50247": 1791743461.92955
  },
  "pending": {
-  "2966306": {
-   "cid": "50561",
-   "kind": "box",
-   "next": 1797403020.335073,
-   "since": 1797080225.1230588
-  },
   "2966331": {
    "cid": "50562",
    "kind": "box",
