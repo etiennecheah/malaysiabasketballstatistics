@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797420153.0395021,
-  "fp": "84c5d1aca8d85693f5eb"
+  "at": 1797420758.8749049,
+  "fp": "8869c33549c12789df85"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-16 09:29  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 11-135 Sarawak  [2966299: final 11-135 read from the live feed (the schedule page does not show it as final yet); 2966299: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 11 (ATM))]",
   "2026-12-16 09:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 11-135 Sarawak  [2966299: the source's box score replaces the one from the live feed]",
   "2026-12-16 10:34  sync: shot charts of 1 game in 1 competition",
   "2026-12-16 11:27  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Putrajaya 33-50 Johor 2  [2966312: final 33-50 read from the live feed (the schedule page does not show it as final yet); 2966312: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 33 (Putrajaya))]",
@@ -82,21 +81,15 @@
   "2026-12-16 18:57  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Kelantan 61-28 Labuan; Johor 1 61-38 Penang  [2966331: the source's box score replaces the one from the live feed; 2966342: the source's box score replaces the one from the live feed]",
   "2026-12-16 19:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Selangor 1 v Pahang",
   "2026-12-16 19:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Selangor 1 v Pahang",
-  "2026-12-16 19:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Selangor 1 v Pahang"
+  "2026-12-16 19:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Selangor 1 v Pahang",
+  "2026-12-16 19:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 94-47 Pahang; shot charts of 1 game  [2966283: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
   "49965": 1794061173.6645193,
   "50247": 1791743461.92955
  },
- "pending": {
-  "2966283": {
-   "cid": "50561",
-   "kind": "box",
-   "next": 1797420589.5007257,
-   "since": 1797418055.3037844
-  }
- },
+ "pending": {},
  "rechecked": {
   "1312929": "25340",
   "1312947": "25341",
