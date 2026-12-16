@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797409136.9548059,
+  "at": 1797409709.0564408,
   "fp": "26de6b4032eaf8eb358c"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-15 16:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Pahang 34-103 Selangor 1; shot charts of 1 game  [2966326: final 34-103 read from the live feed (the schedule page does not show it as final yet); season lines not read for 1 player(s): tried again next time]",
   "2026-12-15 16:57  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sarawak 33-89 Johor 1; shot charts of 1 game  [2966298: final 33-89 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-15 17:49  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-15 18:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
@@ -82,7 +81,8 @@
   "2026-12-16 15:45  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
   "2026-12-16 15:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
   "2026-12-16 16:07  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
-  "2026-12-16 16:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan"
+  "2026-12-16 16:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
+  "2026-12-16 16:28  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -93,7 +93,7 @@
   "2966331": {
    "cid": "50562",
    "kind": "box",
-   "next": 1797409569.3463352,
+   "next": 1797410188.6561859,
    "since": 1797399122.458641
   }
  },
