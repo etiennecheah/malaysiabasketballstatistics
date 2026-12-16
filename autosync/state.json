@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797385151.4929132,
-  "fp": "73806848eb6c9368a866"
+  "at": 1797388446.1770875,
+  "fp": "f4bd1e4f510549b4081c"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-14 14:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 14:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Negeri Sembilan v Melaka 2",
   "2026-12-14 14:44  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
   "2026-12-14 14:54  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Perak v Selangor 2",
@@ -82,7 +81,8 @@
   "2026-12-16 04:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [rosters published for 10 of 20 teams; 2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-16 04:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated  [rosters published for 11 of 15 teams; 2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-16 09:29  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 11-135 Sarawak  [2966299: final 11-135 read from the live feed (the schedule page does not show it as final yet); 2966299: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 11 (ATM))]",
-  "2026-12-16 09:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 11-135 Sarawak  [2966299: the source's box score replaces the one from the live feed]"
+  "2026-12-16 09:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 ATM 11-135 Sarawak  [2966299: the source's box score replaces the one from the live feed]",
+  "2026-12-16 10:34  sync: shot charts of 1 game in 1 competition"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -109,7 +109,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1797381616.5883105,
+  "21375": 1797385253.5725641,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -197,7 +197,7 @@
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
   "50458": 1797175214.0635824,
-  "50561": 1797384666.899362,
+  "50561": 1797388290.9920208,
   "50562": 1797235593.8097913
  }
 }
