@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797488450.8076255,
+  "at": 1797489114.9091976,
   "fp": "ff499d7599fb559ae69c"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-16 17:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 shot charts of 1 game",
   "2026-12-16 18:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Johor 1 61-38 Penang  [2966342: final 61-38 read from the live feed (the schedule page does not show it as final yet); 2966342: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 61 (Johor 1))]",
   "2026-12-16 18:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 94-47 Pahang  [2966283: final 94-47 read from the live feed (the schedule page does not show it as final yet); 2966283: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 94 (Selangor 1))]",
   "2026-12-16 18:53  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
@@ -82,7 +81,8 @@
   "2026-12-17 13:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
   "2026-12-17 14:00  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
   "2026-12-17 14:10  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
-  "2026-12-17 14:20  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2"
+  "2026-12-17 14:20  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
+  "2026-12-17 14:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -93,7 +93,7 @@
   "2968229": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797488909.8375154,
+   "next": 1797492575.4361587,
    "since": 1797478156.8455906
   }
  },
