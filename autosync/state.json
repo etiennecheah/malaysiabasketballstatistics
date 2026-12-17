@@ -1,6 +1,6 @@
 {
  "built": {
-  "at": 1797486600.0792143,
+  "at": 1797487206.2623203,
   "fp": "ff499d7599fb559ae69c"
  },
  "daily": {
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-16 17:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Selangor 1 69-32 Perak; shot charts of 1 game",
   "2026-12-16 17:17  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kelantan 48-74 Sabah; shot charts of 1 game  [2966313: final 48-74 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-16 17:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
   "2026-12-16 17:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 shot charts of 1 game",
@@ -82,7 +81,8 @@
   "2026-12-17 13:25  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Labuan 25-71 Johor 2; shot charts of 1 game  [2968422: final 25-71 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-17 13:29  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
   "2026-12-17 13:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
-  "2026-12-17 13:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2"
+  "2026-12-17 13:50  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
+  "2026-12-17 14:00  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -93,7 +93,7 @@
   "2968229": {
    "cid": "50561",
    "kind": "box",
-   "next": 1797487070.2999978,
+   "next": 1797487678.7597609,
    "since": 1797478156.8455906
   }
  },
