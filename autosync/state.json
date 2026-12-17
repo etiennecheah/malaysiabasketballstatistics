@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797484073.1087494,
-  "fp": "f65d9006032c52ea9d67"
+  "at": 1797485131.1160486,
+  "fp": "656494017ceed10f7715"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-16 16:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 play-by-play of Kelantan v Labuan",
   "2026-12-16 16:42  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated",
   "2026-12-16 16:46  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated",
   "2026-12-16 16:48  FAILED 50562 (1): fixtures missing from the source page: 2968425, 2968426, 2968427, 2968429, 2968428",
@@ -82,7 +81,8 @@
   "2026-12-17 12:34  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
   "2026-12-17 12:45  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
   "2026-12-17 12:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2",
-  "2026-12-17 13:07  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 1 37-73 Johor 1; play-by-play of Putrajaya v Kedah 2; shot charts of 1 game  [2968216: final 37-73 read from the live feed (the schedule page does not show it as final yet)]"
+  "2026-12-17 13:07  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Melaka 1 37-73 Johor 1; play-by-play of Putrajaya v Kedah 2; shot charts of 1 game  [2968216: final 37-73 read from the live feed (the schedule page does not show it as final yet)]",
+  "2026-12-17 13:25  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Labuan 25-71 Johor 2; shot charts of 1 game  [2968422: final 25-71 read from the live feed (the schedule page does not show it as final yet)]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
