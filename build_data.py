@@ -14,6 +14,11 @@ import json, re, os, datetime, collections, statistics
 import merges
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+# fixture corrections the source has not made yet (data/fixture_fix.json; see its _note)
+try:
+    FIXTURE_FIX = {k: v for k, v in json.load(open(os.path.join(D, 'fixture_fix.json'))).items() if not k.startswith('_')}
+except (OSError, ValueError):
+    FIXTURE_FIX = {}
 # nationality corrections from the owner (data/nat_fix.json): {pid: IOC code}
 try:
     NAT_FIX = {k: v for k, v in json.load(open(os.path.join(D, 'nat_fix.json'))).items() if not k.startswith('_')}
@@ -834,6 +839,7 @@ def main():
     comps_out = []
     box_line_log = []
     box_only = []
+    fixture_fixed = []
     for c in bb['comps']:
         cid = c['id']
         known = [team_reg[t] for t in c['teams'] if t in team_reg]
@@ -841,6 +847,11 @@ def main():
         games = []
         for g in c['games']:
             mid, status, dt, venue, h, hs, a, ascore, detail = g
+            # a fixture the organiser moved but the source still lists as before (data/fixture_fix.json)
+            fx = FIXTURE_FIX.get(mid)
+            if fx and (fx.get('was') or {}).get('when') == dt and (fx.get('was') or {}).get('venue', venue) == venue:
+                dt, venue = fx.get('when', dt), fx.get('venue', venue)
+                fixture_fixed.append(mid)
             date, tm = parse_dt(dt)
             row = {'mid': mid, 'st': status, 'date': date, 'time': tm, 'venue': venue,
                    'h': h, 'hs': num(hs), 'a': a, 'as': num(ascore), 'box': detail}
@@ -1047,6 +1058,8 @@ def main():
     logos = load_logos()
     flags = load_flags()
     complogos = load_complogos()
+    if fixture_fixed:
+        print('fixture corrections applied: %d (%s)' % (len(fixture_fixed), ', '.join(fixture_fixed)))
     out = {'teams': team_reg, 'persons': person_reg, 'comps': comps_out, 'boxes': boxes,
            'pkeys': ['pid', 'team'] + PF_KEYS, 'bkeys': BOX_KEYS, 'photos': photos,
            # merged-away person ids, so a link minted before the merge still lands

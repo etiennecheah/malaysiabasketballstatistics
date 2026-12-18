@@ -99,6 +99,32 @@ def tipoff(dt):
     return t.replace(tzinfo=MYT).timestamp()
 
 
+# ---- fixture corrections the source has not made yet (data/fixture_fix.json) ----------
+def _fixture_fix():
+    try:
+        return {k: v for k, v in json.load(open(os.path.join(D, 'fixture_fix.json'))).items() if not k.startswith('_')}
+    except (OSError, ValueError):
+        return {}
+
+
+FIXTURE_FIX = _fixture_fix()
+
+
+def fixed(g):
+    """A fixture row's (when, venue), corrected while the source still lists exactly what the
+    correction says it lists ('was'); once the source changes the fixture, the source wins."""
+    f = FIXTURE_FIX.get(g[0])
+    w = (f or {}).get('was') or {}
+    if f and w.get('when') == g[2] and w.get('venue', g[3]) == g[3]:
+        return f.get('when', g[2]), f.get('venue', g[3])
+    return g[2], g[3]
+
+
+def tip(g):
+    """Tip-off of a fixture row in seconds since the epoch, after corrections, or None."""
+    return tipoff(fixed(g)[0])
+
+
 def done(row):
     return row[1] == 'COMPLETE' and str(row[5]).isdigit() and str(row[7]).isdigit()
 

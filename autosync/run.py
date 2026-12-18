@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
-from store import Store, Gate, tipoff, done, MYT   # noqa: E402
+from store import Store, Gate, tipoff, tip, done, MYT   # noqa: E402
 
 SITE = json.load(open(os.path.join(ROOT, 'data', 'site_config.json')))['url'].rstrip('/') + '/'
 STATE = os.path.join(HERE, 'state.json')
@@ -127,7 +127,7 @@ def plan(st, state, now):
             # a competition added to data/shot_comps.json after its games were played: the catch-up
             # pass in main() reads its charts a batch at a time (sync.SHOTS_BATCH), until none is missing
             P['shots'].append(cid)
-        tips = [t for t in (tipoff(g[2]) for g in opens) if t]
+        tips = [t for t in (tip(g) for g in opens) if t]
         if any(t + POLL_FROM <= now <= t + POLL_UNTIL for t in tips):
             P['due'].append(cid)
         if any(t - HOLD_BEFORE <= now <= t + POLL_UNTIL for t in tips):
@@ -145,7 +145,7 @@ def plan(st, state, now):
             if state['daily'].get(cid) != today.strftime('%Y-%m-%d') or (f and f.get('next', 0) <= now):
                 P['daily'].append(cid)
             continue
-        last = max([t for t in (tipoff(g[2]) for g in c['games'] if g[1] == 'COMPLETE') if t] or [0])
+        last = max([t for t in (tip(g) for g in c['games'] if g[1] == 'COMPLETE') if t] or [0])
         if (opens or cid in more or now - last < RECENT) and today.hour >= DAILY_HOUR and \
                 state['daily'].get(cid) != today.strftime('%Y-%m-%d'):
             # the old competitions whose only open fixtures the source never finished are not in here:
@@ -365,7 +365,7 @@ def full_lines_due(st, state, cid, now):
     """Every player's season line is re-read once after the latest game (the source corrects
     statistics afterwards) and otherwise once a week."""
     c = st.comp(cid)
-    last = max([t for t in (tipoff(g[2]) for g in c['games'] if g[1] == 'COMPLETE') if t] or [0])
+    last = max([t for t in (tip(g) for g in c['games'] if g[1] == 'COMPLETE') if t] or [0])
     got = state['full'].get(cid, 0)
     return got < last + POLL_FROM or now - got > 7 * 86400
 

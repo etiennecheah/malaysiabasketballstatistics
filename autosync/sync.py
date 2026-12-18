@@ -22,7 +22,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 import source                       # noqa: E402
 import livestats                    # noqa: E402
-from store import Store, Gate, tipoff, done, kept, D, MYT   # noqa: E402,F401
+from store import Store, Gate, tipoff, tip, done, kept, D, MYT   # noqa: E402,F401
 from statmap import to_line, SRC    # noqa: E402
 
 WORKERS = 4                         # player pages fetched at once, at most
@@ -206,8 +206,8 @@ def _key(n):
 
 
 def ls_due(st, g, now):
-    """A fixture we do not hold as final, an hour or more after its tip-off."""
-    t = tipoff(g[2])
+    """A fixture we do not hold as final, an hour or more after its tip-off (as corrected)."""
+    t = tip(g)
     return g[1] != 'COMPLETE' and g[0] not in st.not_played and t is not None and t + LS_FROM <= now <= t + LS_UNTIL
 
 
