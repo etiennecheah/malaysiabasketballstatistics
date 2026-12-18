@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797631302.0960152,
-  "fp": "d0a301da8442a48782d4"
+  "at": 1797631591.9722888,
+  "fp": "9bfe9cdb33aefdbccea5"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -25,7 +25,7 @@
   "50457": "2026-11-12",
   "50458": "2026-12-19",
   "50561": "2026-12-19",
-  "50562": "2026-12-18"
+  "50562": "2026-12-19"
  },
  "fail": {},
  "full": {
@@ -39,11 +39,10 @@
   "50457": 1794257082.5598876,
   "50458": 1797192016.421633,
   "50561": 1797631036.1038702,
-  "50562": 1797538260.3379016
+  "50562": 1797631402.5805078
  },
  "lines_retry": {},
  "log": [
-  "2026-12-17 17:23  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Pahang 55-43 Kelantan  [2968233: the source's box score replaces the one from the live feed]",
   "2026-12-17 17:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 play-by-play of Putrajaya v Kedah 2; shot charts of 1 game",
   "2026-12-17 18:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Pahang 87-45 Kelantan; shot charts of 1 game  [2968423: final 87-45 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-17 19:24  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 65-22 Selangor 2; shot charts of 1 game  [2968413: final 65-22 read from the live feed (the schedule page does not show it as final yet)]",
@@ -82,7 +81,8 @@
   "2026-12-18 20:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kedah 1 61-106 Kuala Lumpur 1; shot charts of 1 game  [2968220: final 61-106 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-18 22:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 61-57 Johor 1; shot charts of 1 game  [2968221: final 61-57 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-19 05:55  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
-  "2026-12-19 06:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [rosters published for 19 of 20 teams; 2 player page(s) not published by the source now: the lines we hold are kept]"
+  "2026-12-19 06:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [rosters published for 19 of 20 teams; 2 player page(s) not published by the source now: the lines we hold are kept]",
+  "2026-12-19 06:06  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated  [rosters published for 14 of 15 teams; 3 player page(s) not published by the source now: the lines we hold are kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
