@@ -464,7 +464,7 @@ TEAM_RENAME = {
     'Putrajaya Harimau': 'Harimau',                       # the source's own newer name (D-League 2026 U23)
     'Johore': 'Johor',                                    # the old spelling on the 2018 source pages
 }
-SKIP_RENAME = {'photos', 'logos', 'flags', 'complogos', 'natflags', 'persons', 'palias'}
+SKIP_RENAME = {'photos', 'logos', 'flags', 'complogos', 'natflags', 'persons', 'palias', 'natFix'}
 
 
 def rename_teams(out):
@@ -1053,7 +1053,10 @@ def main():
            'palias': pidmap,
            'logos': logos, 'flags': flags, 'complogos': complogos,
            # national flags keyed on the IOC code the rosters use (flag-icons, MIT; data/natflags)
-           'natflags': _img_dir('natflags')}
+           'natflags': _img_dir('natflags'),
+           # the owner's nationality corrections, for players the page knows only from their games
+           # (a signing not on the roster page yet), where there is no roster row to carry them
+           'natFix': NAT_FIX}
     # one club, one name: the source keeps a team's old and alternate names, and
     # the user has said which ones are the same club (see TEAM_RENAME)
     renamed = rename_teams(out)

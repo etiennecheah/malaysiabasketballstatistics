@@ -547,9 +547,16 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
     c['games'] = out
 
     # ---- teams and rosters, on the daily pass of a competition still being played (a
-    # roster is often published only days before tip-off, and squads change during it)
-    if force and any(g[1] != 'COMPLETE' and g[0] not in st.not_played for g in out):
-        sync_rosters(st, c, B, fetch, note)
+    # roster is often published only days before tip-off, and squads change during it), and
+    # after every game that has just finished: a signing made during the season plays first and
+    # is put on the roster page some hours later, so waiting for the next daily pass left him off
+    # the MBL page's rosters for a day or more (Ray McCallum, Chris Vogt, Anthony Wroten Jr, Dec 2026).
+    # Five or six pages; a failure here never holds up the results
+    if (force or need_box) and any(g[1] != 'COMPLETE' and g[0] not in st.not_played for g in out):
+        try:
+            sync_rosters(st, c, B, fetch, note)
+        except source.SourceError as e:
+            note('rosters not read this time: %s' % e)
 
     # ---- standings, every phase and pool
     if need_box or force:

@@ -25,7 +25,7 @@ const MB = (() => {
   const NAT = {MAS: 'Malaysia', USA: 'United States', BRA: 'Brazil', SWE: 'Sweden', UKR: 'Ukraine', GBR: 'Great Britain', ESP: 'Spain', AUS: 'Australia',
     PHI: 'Philippines', SGP: 'Singapore', TPE: 'Chinese Taipei', JPN: 'Japan', CHN: 'China', INA: 'Indonesia', NGR: 'Nigeria', SEN: 'Senegal',
     NZL: 'New Zealand', SSD: 'South Sudan', SUD: 'Sudan', RUS: 'Russia', BUL: 'Bulgaria', KEN: 'Kenya', ZIM: 'Zimbabwe', BOT: 'Botswana',
-    COD: 'DR Congo', THA: 'Thailand', VIE: 'Vietnam', BRU: 'Brunei', HKG: 'Hong Kong'};
+    COD: 'DR Congo', CPV: 'Cape Verde', THA: 'Thailand', VIE: 'Vietnam', BRU: 'Brunei', HKG: 'Hong Kong'};
   const ST = {team: null, show: 'all', sort: 'num', sel: null, lead: null, mk: 'all', mh: 3, rs: null, rw: 'all', rb: null, rk: 'tpm', rm: 'best', rx: null, rswap: false, at: null, sec: 'mb-over', leg: null};
   let S = null, cdTimer = null, cdPrev = [], bound = false, JUMP = false;
 
@@ -39,9 +39,28 @@ const MB = (() => {
     const teams = (c.teams || []).map(tid => {
       const name = TEAMS[tid] || tid;
       const roster = ((c.roster || {})[tid] || []).filter(r => !leftTeam(c.id, name, r.pid)).map(r => Object.assign({}, r, {pid: r.pid}));   // not those who left
+      // a signing made during the season plays before the league puts him on the roster page (the sync reads
+      // the rosters again after every game, but the page can lag): he is on the team from his first game,
+      // with his shirt number from the box scores, and his card says he joined during the season
+      const on = new Set(roster.map(r => r.pid));
+      (c.players || []).forEach(p => {
+        if (p.team !== name || on.has(p.pid) || leftTeam(c.id, name, p.pid)) return;
+        on.add(p.pid);
+        roster.push({pid: p.pid, num: joinedNum(c, name, p.pid), nat: (DB.natFix || {})[p.pid] || mrNat(p.pid) || '', joined: 1});
+      });
       return {tid, name, hue: hue(name), roster};
     });
     return {c, cid: c.id, y, title: `${y}/${String((y + 1) % 100).padStart(2, '0')}`, prev, teams, games: c.games || []};
+  }
+  // the shirt number a player wore in his latest game for the team (box scores; '' while they are not in)
+  function joinedNum(c, name, pid) {
+    const gs = (c.games || []).filter(g => g.st === 'COMPLETE' && (g.h === name || g.a === name)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    for (const g of gs) {
+      const b = typeof getBox === 'function' ? getBox(g.mid) : null;
+      const r = b && (b.p || []).find(x => x.pid === pid);
+      if (r && r.num != null && r.num !== '') return String(r.num);
+    }
+    return '';
   }
   function hue(n) { if (HUE[n] != null) return HUE[n]; let h = 0; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; }
   const team = n => S.teams.find(t => t.name === n);
@@ -264,6 +283,7 @@ const MB = (() => {
             <span class="bk-big"><b>${per(c, 'pts').toFixed(1)}</b><small>PTS<br>per game</small></span>
             <span class="bk-g">${[['reb', 'REB'], ['ast', 'AST'], ['stl', 'STL'], ['blk', 'BLK'], ['tpm', '3PM']].map(([k, l]) => `<span><b>${per(c, k).toFixed(1)}</b><small>${l}</small></span>`).join('')}</span>
             <span class="bk-f">${c.pts} career points</span>`
+          : p.joined ? `<span class="bk-rk imp">${p.nat ? flag(p.nat, 44) : ''}<b>NEW</b><small>${p.nat && NAT[p.nat] ? esc(NAT[p.nat]) + ' · ' : ''}joined during the season</small></span>`
           : !imp(p) ? `<span class="bk-rk"><b>ROOKIE</b><small>First MBL season</small></span>`
           : `<span class="bk-rk imp">${flag(p.nat, 44)}<b>IMPORT</b><small>${esc(NAT[p.nat] || p.nat)} · first MBL season</small></span>`;
         return `<a class="mb-pc" href="#/p/${esc(p.pid)}" style="animation-delay:${Math.min(i, 16) * .025}s;--h:${t.hue}" aria-label="${esc(name)}">
