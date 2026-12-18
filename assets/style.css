@@ -7920,6 +7920,8 @@ a.td-feat:hover{ transform:translateY(-3px); box-shadow:var(--shadow-2); text-de
   .td-games .td-up{ animation-delay:.5s; } .td-games .td-res{ animation-delay:.6s; }
   .td-games .td-row{ animation:tdUp .5s var(--ease-out) both; animation-delay:calc(.6s + var(--i, 0) * 45ms); }
   .td-games.again .td-col, .td-games.again .td-row{ animation-delay:0s; animation-duration:.35s; }
+  /* drawn again because a game started or ended: no entrance, the list just updates */
+  .td-games.lvq .td-col, .td-games.lvq .td-row{ animation:none; }
   .td-pill i{ animation:tdPulse 2.2s infinite; }
 }
 @media (prefers-reduced-motion: reduce){ .td-court .ball{ offset-distance:100%; } .td-pill i, .td-fk em.on i{ animation:none; } }

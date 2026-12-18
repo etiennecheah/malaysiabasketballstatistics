@@ -219,6 +219,8 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('pagehide', () => { if (!LIVE.hiddenAt) LIVE.hiddenAt = Date.now(); });
 addEventListener('pageshow', e => { if (e.persisted) liveBack(); });
 
+// which games have live data, and in what state: what Home's lists were last drawn with
+function liveSig() { return Object.values(LIVE.games).filter(x => x.data).map(x => x.g.mid + ':' + x.state).sort().join(); }
 function liveList(state) { return Object.values(LIVE.games).filter(x => !state || x.state === state); }
 function liveErr() { const v = Object.values(LIVE.games); return v.length && v.every(x => x.err && !x.data); }
 
@@ -229,6 +231,10 @@ function liveRefresh() {
   if (home) home.innerHTML = liveHomeInner();
   const side = document.getElementById('lv-hero-side');
   if (side && typeof hmHeroSide === 'function') side.innerHTML = hmHeroSide();
+  // Home's Coming up list leaves out the games that are on (they have their own cards): when a game starts or
+  // ends while the page is open the list is drawn again, otherwise only its count changes
+  const games = document.getElementById('hm-games'), sig = liveSig();
+  if (games && typeof hmGamesInner === 'function' && games.dataset.lv !== sig) { games.classList.remove('again'); games.classList.add('lvq'); games.innerHTML = hmGamesInner(); games.dataset.lv = sig; }
   const upn = document.getElementById('hm-upn');
   if (upn && typeof hmUpCountNow === 'function') upn.innerHTML = hmUpCountNow();
   const page = document.getElementById('live-game');

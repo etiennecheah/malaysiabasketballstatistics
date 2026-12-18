@@ -92,7 +92,7 @@ function renderHome() {
   return `<div class="td"><h1 class="sr-only">HoopStats MY: Malaysian basketball statistics</h1>
     ${typeof NTX !== 'undefined' ? NTX.render() : ''}
     <div class="td-feat-wrap" id="lv-hero-side">${hmHeroSide()}</div>
-    <div class="td-games" id="hm-games">${hmGamesInner()}</div>
+    <div class="td-games" id="hm-games" data-lv="${liveSig()}">${hmGamesInner()}</div>
     ${hmHoopsLife()}
     ${hmHelp()}
   </div>`;
@@ -245,7 +245,7 @@ function hmGamesInner() {
       </section>
     </div>`;
 }
-const hmBoxPaint = () => { const el = document.getElementById('hm-games'); if (el) { el.innerHTML = hmGamesInner(); el.classList.add('again'); } };
+const hmBoxPaint = () => { const el = document.getElementById('hm-games'); if (el) { el.innerHTML = hmGamesInner(); el.classList.remove('lvq'); el.classList.add('again'); } };
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-hmshow], [data-hmmore], [data-td-jump]'); if (!t) return;
   const d = t.dataset;
