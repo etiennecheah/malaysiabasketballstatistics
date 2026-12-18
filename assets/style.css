@@ -8746,3 +8746,22 @@ rect.wp-h{ fill:var(--wph); } rect.wp-a{ fill:var(--wpa); }
 }
 .td-t{ width:62px; min-width:0; box-sizing:border-box; }
 @media (max-width:560px){ .td-t{ width:56px; } .td-t b{ font-size:18px; } }
+/* the sign-up wall (update-152): a members-only page blurred under a sign-up card */
+.acc-wall{ position:relative; min-height:560px; }
+.acc-wall-prev{ filter:blur(7px) saturate(.8); opacity:.5; pointer-events:none; user-select:none; max-height:1100px; overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 35%, transparent 95%); mask-image:linear-gradient(#000 35%, transparent 95%); }
+.acc-wall-card{ position:absolute; top:48px; left:50%; translate:-50% 0; width:min(480px, calc(100% - 32px)); display:flex; flex-direction:column; align-items:flex-start; gap:12px;
+  padding:30px 30px 26px; border-radius:20px; border:1px solid var(--border); background:var(--surface); box-shadow:0 24px 60px -20px rgba(0,0,0,.45); }
+.acc-wall-k{ display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--hl-soft); color:var(--text); font:700 12.5px var(--body); }
+.acc-wall-k i{ font-style:normal; display:grid; place-items:center; width:16px; height:16px; border-radius:50%; background:var(--hl); color:var(--hl-ink); font-size:10px; }
+.acc-wall-t{ margin:0; font:800 32px/1.05 var(--display); letter-spacing:.005em; color:var(--text); text-wrap:balance; }
+.acc-wall-card p{ margin:0; color:var(--text-muted); font-size:15.5px; line-height:1.5; }
+.acc-wall-l{ margin:2px 0 4px; padding:0; list-style:none; display:grid; gap:6px; font-size:15px; }
+.acc-wall-l li{ display:flex; gap:10px; align-items:baseline; }
+.acc-wall-l li::before{ content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--hl); translate:0 -2px; }
+.acc-wall-go{ align-self:stretch; justify-content:center; background:var(--hl) !important; color:var(--hl-ink) !important; border-color:var(--hl) !important; }
+.acc-wall-in{ align-self:center; font-size:14.5px; color:var(--text-muted); }
+.pv-lock svg, .tk-lock svg{ width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:2.4; vertical-align:-1px; margin-left:5px; opacity:.7; }
+.pv-lock{ font-style:normal; }
+@media (max-width:560px){ .acc-wall-card{ top:24px; padding:24px 20px 20px; } .acc-wall-t{ font-size:27px; } }
+

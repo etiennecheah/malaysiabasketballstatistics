@@ -51,6 +51,7 @@ function accAge(iso) {
   return a;
 }
 const accTick = '<i class="acc-tk" aria-hidden="true">✓</i>';
+const ACC_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function accErr(e) {
   const c = (e && (e.code || e.message)) || '';
   if (/popup-closed|cancelled-popup/.test(c)) return '';
@@ -310,15 +311,16 @@ function accModalBody(m) {
   if (m.kind === 'signin') {
     const nm = m.pid ? PERSONS[m.pid] : '';
     return `${nm ? `<div class="acc-eyebrow">Claim this profile</div><h2 id="acc-dt">${esc(nm)}</h2>
-        <p>Sign in so we know who is asking. You only need an account to claim a profile or keep favourites. Everything else on HoopStatsMY stays open to everyone.</p>`
+        <p>Sign in so we know who is asking. You need a free account to claim a profile, keep favourites, or see advanced stats, Compare and the Tools. Scores, results and player stats stay open to everyone.</p>`
       : `<h2 id="acc-dt">Sign in or sign up</h2><p>One button does both. If it is your first time, we set up your account in the next step.</p>`}
       <button type="button" class="acc-btn dark big" data-acc="google" data-autofocus${accBusy(m)}>${m.busy ? 'Opening Google…' : 'Continue with Google'}</button>
       ${accErrLine(m)}
       <div class="acc-box"><b>With an account you can</b>
+        <span>${accTick}See advanced stats, splits, shot maps, player reports, Compare and the Tools.</span>
         <span>${accTick}Keep your favourite players and teams on one page.</span>
         <span>${accTick}Save player comparisons to come back to.</span>
         <span>${accTick}Claim your own profile, if you are a player.</span></div>
-      <p class="acc-fine">We get your name, email address and profile picture from Google. Your email is never shown on the site. All stats stay free to view without an account.</p>
+      <p class="acc-fine">We get your name, email address and profile picture from Google. Your email is never shown on the site. The account is free, and scores, results, box scores and player stats stay open to everyone.</p>
       <div class="acc-foot"><a href="#/privacy">Privacy notice</a><button type="button" class="acc-link" data-acc="close">Not now</button></div>`;
   }
   if (m.kind === 'welcome') {
@@ -486,6 +488,29 @@ function accTeamGames(t) {
 }
 const accWL = x => `<b class="${x.own > x.opp ? 'w' : 'l'}">${x.own > x.opp ? 'W' : 'L'} ${x.own}–${x.opp}</b>`;
 function accShell(head, body) { return `<div class="acc-pg">${head}<div class="page acc-page">${body}</div></div>`; }
+/* ---- the sign-up wall (update-152) --------------------------------------
+   The Tools (Lineups, Clutch, WOWY, Stat Line Shift, Milestones), Compare, and a player's Advanced, Splits,
+   Shot map and Report tabs need a free account. A signed-out visitor sees the page blurred under a card
+   that opens the usual sign-in dialog; once signed in (and the welcome step done) the page is drawn as
+   normal. The prerendered copies (search engines, first paint) stay whole, and so does every copy of the
+   site where accounts are off. */
+function accWalled() { return ACC.on && !(typeof navigator !== 'undefined' && navigator.userAgent === 'prerender') && !(ACC.state === 'in' && ACC.me); }
+function accWall(body, what) {
+  if (!accWalled()) return body;
+  const card = ACC.state === 'loading'
+    ? `<p class="acc-wall-t">Checking your account…</p>`
+    : ACC.state === 'in'
+      ? `<h2 class="acc-wall-t">One more step to see ${esc(what)}</h2><p>Finish setting up your free account: pick a display name and you are in.</p>
+         <button type="button" class="acc-btn big" data-acc="welcome">Finish sign-up</button>`
+      : `<span class="acc-wall-k"><i aria-hidden="true">✓</i>Free account</span>
+         <h2 class="acc-wall-t">Sign up free to see ${esc(what)}</h2>
+         <p>Advanced stats, splits, shot maps, player reports, Compare and the Tools are for members. Sign-up is one tap with your Google account.</p>
+         <ul class="acc-wall-l"><li>Free, with no password to remember</li><li>Your email is never shown on the site</li><li>Follow players and teams on your own page</li></ul>
+         <button type="button" class="acc-btn big acc-wall-go" data-acc="signin">Sign up free</button>
+         <span class="acc-wall-in">Already have an account? <button type="button" class="acc-link" data-acc="signin">Sign in</button></span>`;
+  return `<div class="acc-wall"><div class="acc-wall-prev" aria-hidden="true" inert>${body}</div>
+    <div class="acc-wall-card" role="region" aria-label="Sign up to see ${esc(what)}">${card}</div></div>`;
+}
 function accGate(title, text, btn) {
   return accShell('', `<div class="acc-gate"><h1 class="page-title">${title}</h1><p>${text}</p>${btn || ''}</div>`);
 }
@@ -798,7 +823,7 @@ async function accAdmin(act, id) {
 /* ---- site rules and privacy notice --------------------------------------- */
 function renderPrivacy() {
   return accShell('', `<article class="acc-doc"><h1 class="page-title">Site rules and privacy notice</h1>
-    <p class="lede">HoopStatsMY is free to read without an account. An account is only needed to keep favourites, save comparisons, or claim your own player profile.</p>
+    <p class="lede">HoopStatsMY is free. Scores, results, box scores, standings and player stats can be read without an account. A free account is needed for a player's advanced stats, splits, shot map and report, for Compare and the Tools, and to keep favourites, save comparisons, or claim your own player profile.</p>
     <h2>What we keep when you sign in</h2>
     <ul><li><b>From Google:</b> your name, email address and profile picture. We never see your password.</li>
       <li><b>From you:</b> your display name, your favourite players and teams, and the comparisons you save.</li>
@@ -823,7 +848,7 @@ function renderPrivacy() {
     <ul><li><b>Bio and links:</b> remove them yourself on the edit page. They come down straight away.</li>
       <li><b>Your account:</b> My page → Delete my account. Everything listed above is deleted.</li>
       <li><b>Anything else,</b> including a player or parent who wants a profile looked at: message <a href="https://www.instagram.com/${ACC_IG}/" target="_blank" rel="noopener">@${ACC_IG}</a> on Instagram.</li></ul>
-    <p class="acc-fine">Last updated 7 November 2026.</p></article>`);
+    <p class="acc-fine">Last updated 18 December 2026.</p></article>`);
 }
 
 /* ---- events -------------------------------------------------------------- */

@@ -187,14 +187,17 @@ function route() {
   } else if (parts[0] === 'stats') {
     // Stats: Lineups and Clutch, chosen from the menu under the Stats tab
     state = 'stats'; tab = parts[1] === 'clutch' ? 'clutch' : 'lineups'; body = renderStats(tab);
+    if (typeof accWall === 'function') body = accWall(body, tab === 'clutch' ? 'Clutch' : 'Lineups');
   } else if (parts[0] === 'cf' && parts[1]) {
     state = 'cfam'; body = renderFamily(parts[1]);
   } else if (parts[0] === 'shift') {
     // Tools › Stat Line Shift: one player's line with and without chosen teammates (app4ze_shift.js)
     state = 'shift'; body = renderShift();
+    if (typeof accWall === 'function') body = accWall(body, 'Stat Line Shift');
   } else if (parts[0] === 'wowy') {
     // Tools › WOWY: on/off combinations of up to five players (app4zd_wowy.js)
     state = 'wowy'; body = renderWowy();
+    if (typeof accWall === 'function') body = accWall(body, 'WOWY');
   } else if (parts[0] === 'records') {
     state = 'records'; body = renderRecords();
   } else if (parts[0] === 'mbl') {
@@ -202,6 +205,7 @@ function route() {
     state = 'mbl'; body = renderMbl();
   } else if (parts[0] === 'milestones') {
     state = 'milestones'; body = renderMilestones();
+    if (typeof accWall === 'function') body = accWall(body, 'Milestones');
   } else if (parts[0] === 'formulas') {
     state = 'formulas'; body = renderFormulas();
   } else if (parts[0] === 'help') {
@@ -210,11 +214,13 @@ function route() {
   } else if (parts[0] === 'compare' && parts[1] === 'lineups') {
     // Compare › Lineups: two teams' fives against each other, in one competition
     state = 'compare'; body = renderCmpLineups(parts[2]);
+    if (typeof accWall === 'function') body = accWall(body, 'Compare lineups');
   } else if (parts[0] === 'compare') {
     state = 'compare';
     COMPARE.a = parts[1] && PERSONS[parts[1]] ? parts[1] : '';
     COMPARE.b = parts[2] && PERSONS[parts[2]] ? parts[2] : '';
     body = renderCompare();
+    if (typeof accWall === 'function') body = accWall(body, 'Compare players');
   } else if (parts[0] === 'p' && parts[1]) {
     state = 'player'; tab = parts[2] || 'overview'; body = renderPlayer(parts[1], tab);
   } else if (parts[0] === 'c' && parts[1] && COMP_BY_ID[parts[1]]) {

@@ -626,11 +626,14 @@ function renderPlayer(pid, tab) {
   const d = pvData(pid);
   const t = d.tiers.find(x => x.key === heroTierFor(pid, d.tiers)) || null;
   const body = tab === 'report' ? rpTab(pid) : tab === 'clips' ? pvcTab(pid, d) : tab === 'shots' ? smTab(pid) : tab === 'stats' ? pvStats(pid, d, t) : tab === 'log' ? pvLog(pid, d) : tab === 'adv' ? pvAdv(pid, d, t) : tab === 'splits' ? pvSplits(pid, d) : pvOverview(pid, d);
+  // Advanced, Splits, Shot map and Report need a free account (update-152, accWall in app4p_account.js)
+  const PV_WALL = { adv: 'Advanced stats', splits: 'Splits', shots: 'the Shot map', report: 'the Report' };
+  const shown = PV_WALL[tab] && typeof accWall === 'function' ? accWall(body, PV_WALL[tab]) : body;
   return `<div class="pv">
     ${pvHero(pid, d, t)}
     <div class="page pv-page">
-      <nav class="pv-tabs" role="tablist" aria-label="Player sections">${tabs.map(([k, l]) => `<a href="#/p/${pid}/${k}" class="${tab === k ? 'on' : ''}" role="tab" aria-selected="${tab === k}">${l}${k === 'log' && d.log.length ? `<span class="n">${d.log.length}</span>` : k === 'clips' && pvcCount(pid) ? `<span class="n">${pvcCount(pid)}</span>` : ''}</a>`).join('')}</nav>
-      ${body}
+      <nav class="pv-tabs" role="tablist" aria-label="Player sections">${tabs.map(([k, l]) => `<a href="#/p/${pid}/${k}" class="${tab === k ? 'on' : ''}" role="tab" aria-selected="${tab === k}">${l}${PV_WALL[k] && typeof accWalled === 'function' && accWalled() ? '<i class="pv-lock" aria-label="members">' + ACC_LOCK + '</i>' : ''}${k === 'log' && d.log.length ? `<span class="n">${d.log.length}</span>` : k === 'clips' && pvcCount(pid) ? `<span class="n">${pvcCount(pid)}</span>` : ''}</a>`).join('')}</nav>
+      ${shown}
     </div>
   </div>`;
 }
