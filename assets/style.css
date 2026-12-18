@@ -7850,6 +7850,12 @@ a.td-feat:hover{ transform:translateY(-3px); box-shadow:var(--shadow-2); text-de
 .td-ls{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; color:var(--text-muted); }
 .td-ls b{ font:700 18px var(--body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .td-ls strong{ font:800 40px/1 var(--display); font-variant-numeric:tabular-nums; }
+/* a score that just changed rolls up inside its own 40px window (the roll's styles were made for the old
+   34px live card: here the old number stayed visible above the new one and drifted over the row) */
+.td-ls strong{ display:block; height:40px; overflow:hidden; text-align:right; }
+.td-ls strong .lvc-roll{ animation-name:tdScRoll; }
+.td-ls strong .lvc-roll b{ display:block; height:40px; font:inherit; line-height:40px; overflow:visible; text-overflow:clip; }
+@keyframes tdScRoll{ from{ transform:translateY(0); } to{ transform:translateY(-40px); } }
 .td-ls.lead{ color:var(--text); }
 .td-lf{ display:flex; justify-content:space-between; gap:10px; font:600 13px var(--body); color:var(--text-muted); }
 .td-lf .go{ color:var(--text); display:inline-flex; gap:6px; }
