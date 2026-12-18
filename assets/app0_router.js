@@ -76,6 +76,12 @@ const HS = (() => {
     if (onerror) s.onerror = onerror;
     document.head.appendChild(s);
   };
+  // A data file that will not load because the site has been rebuilt since this page was opened (its name
+  // is the old build's: 404) means the page was loaded again, so it gets the current build's files.
+  // Only for a 404: a phone that lost its signal keeps the page it has. hsMiss (the page head) does it
+  // at most once a minute.
+  const gone = src => fetch(src, { method: 'HEAD', cache: 'no-store' })
+    .then(r => { if (r.status === 404 && typeof hsMiss === 'function') hsMiss(); }).catch(() => {});
   // The box scores come in files of their own right after the first page (DB.box -> boxes()): the finished
   // competitions' (kept by the browser for good) and the current ones'. Home and the directories never
   // read them; any other page waits for them (route(): a page the server drew stays on screen meanwhile)
@@ -87,7 +93,7 @@ const HS = (() => {
   function loadBoxes() {
     srcs(DB.box).forEach((src, i) => {
       if (boxGot[i ? 'c' : 'a'] || src in boxTries) return;
-      const go = () => load(src, () => { if (++boxTries[src] < 2) setTimeout(go, 1500); else loadMore(); });
+      const go = () => load(src, () => { if (++boxTries[src] < 2) setTimeout(go, 1500); else { gone(src); loadMore(); } });
       boxTries[src] = 0;
       go();
     });
@@ -108,7 +114,7 @@ const HS = (() => {
   function loadMore() {
     if (!DB.more || moreIn || moreAsked) return;
     moreAsked = true;
-    srcs(DB.more).forEach(src => load(src));
+    srcs(DB.more).forEach(src => load(src, () => gone(src)));
   }
   function more(part, which) {
     // the two parts hold the same keys (bpm, adv, …) for different competitions: merged key by key

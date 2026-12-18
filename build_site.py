@@ -493,13 +493,15 @@ SHELL = """<!doctype html>
 {verify}<link rel="icon" type="image/png" href="{base}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://live.hoopstats.my" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{css}">
 <script>try{{var t=localStorage.getItem("hsmy-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}</script>
-{gatehead}<script defer src="{arc}"></script>
-<script defer src="{db}"></script>
-<script defer src="{js}"></script>
+<script>/* a script that will not load (a newer build replaced it while this page was loading): load the page again, at most once a minute */function hsMiss(){{if(navigator.onLine===false)return;try{{var k="hs-miss",t=+sessionStorage.getItem(k)||0;if(Date.now()-t<6e4)return;sessionStorage.setItem(k,String(Date.now()))}}catch(e){{return}}location.reload()}}</script>
+{gatehead}<script defer src="{arc}" onerror="hsMiss()"></script>
+<script defer src="{db}" onerror="hsMiss()"></script>
+<script defer src="{js}" onerror="hsMiss()"></script>
 {{{{PRELOAD}}}}
 {{{{LD}}}}
 <script>/* visitor counts: Cloudflare Web Analytics (no cookies), on the live site only */if(location.hostname==="hoopstats.my"||location.hostname==="www.hoopstats.my"){{var cfb=document.createElement("script");cfb.defer=true;cfb.src="https://static.cloudflareinsights.com/beacon.min.js";cfb.setAttribute("data-cf-beacon",'{{"token":"f5e54919996d42ddbfee1b621ad9d5e5","spa":true}}');document.head.appendChild(cfb);}}</script>

@@ -14,7 +14,7 @@
 Nothing is committed or published unless every check passes; a failure leaves both the
 repository and the live site as they were.
 """
-import datetime, hashlib, json, os, shutil, subprocess, sys, time, urllib.request
+import datetime, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -238,6 +238,63 @@ def published():
         return None
 
 
+KEEP_FOR = 86400              # an old build's app and data files stay on the site this long after a newer build
+KEEP_NAME = re.compile(r'[a-z][a-z-]*\.[0-9a-f]{10}\.(?:js|css)$')
+
+
+def fetch(url, timeout=60):
+    req = urllib.request.Request(url, headers={'User-Agent': 'HoopStatsMY-sync/1.0'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        if r.status != 200:
+            raise RuntimeError('%s answered %d' % (url, r.status))
+        return r.read()
+
+
+def keep_old_assets():
+    """Every deploy replaces all of the site's files, so the app and data files of the build before
+    (assets/app.<hash>.js, db.<hash>.js, the box score files...) vanished the moment a new build went
+    live: up to twenty times on a tournament day, and always while games are on. A phone that had the
+    page but not yet its 2-6 MB of scripts, or a tab opened earlier, then asked for a file that was
+    gone: the app never started (or a page waited for its box scores for ever) and the visitor saw the
+    frozen copy the server drew ("Next game", no live score) until a lucky refresh.
+    So each build also carries the files of the builds of the last day, fetched from the live
+    site and listed, with the time each was last current, in assets/keep.json."""
+    adir = os.path.join(OUT, 'assets')
+    now = int(time.time())
+    keep = {f: now for f in os.listdir(adir) if KEEP_NAME.match(f)}
+    try:
+        old = json.loads(fetch(SITE + 'assets/keep.json?t=%d' % now, 30))
+    except Exception as e:
+        # the first build with this list: take the live build's files from its home page and db file
+        log("assets/keep.json not readable (%s): reading the live build's files from its page" % e)
+        old = {}
+        try:
+            html = fetch(SITE + '?t=%d' % now, 30).decode('utf-8', 'replace')
+            names = set(re.findall(r'/assets/([a-z][a-z-]*\.[0-9a-f]{10}\.(?:js|css))', html))
+            for n in [x for x in names if x.startswith('db.')]:
+                names |= set(re.findall(r'/assets/(db-[a-z]+\.[0-9a-f]{10}\.js)', fetch(SITE + 'assets/' + n).decode('utf-8', 'replace')))
+            old = {n: now for n in names}
+        except Exception as e2:
+            log("live build's files not readable: %s" % e2)
+    carried, size = 0, 0
+    for f, t in sorted(old.items()):
+        if f in keep or not KEEP_NAME.match(f) or not isinstance(t, (int, float)) or now - t > KEEP_FOR:
+            continue
+        try:
+            b = fetch(SITE + 'assets/' + f)
+        except Exception as e:
+            log('old file %s not carried: %s' % (f, e))
+            continue
+        with open(os.path.join(adir, f), 'wb') as o:
+            o.write(b)
+        keep[f] = int(t)
+        carried += 1
+        size += len(b)
+    with open(os.path.join(adir, 'keep.json'), 'w') as o:
+        json.dump(keep, o, sort_keys=True)
+    log('kept %d files of earlier builds (%.1f MB) for pages still loading them' % (carried, size / 1e6))
+
+
 def build(fp, why):
     pip_deps()
     t = time.time()
@@ -251,6 +308,8 @@ def build(fp, why):
     json.dump({'inputs': fp, 'built': datetime.datetime.now(MYT).strftime('%Y-%m-%d %H:%M MYT'), 'why': why,
                'commit': sh('git', 'rev-parse', 'HEAD', check=False)},
               open(os.path.join(OUT, 'build.json'), 'w'))
+    if os.environ.get('GITHUB_ACTIONS'):
+        keep_old_assets()
     n = sum(len(f) for _, _, f in os.walk(OUT))
     size = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f)
     log('built in %ds: %d files, %.0f MB' % (time.time() - t, n, size / 1e6))

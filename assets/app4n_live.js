@@ -149,6 +149,15 @@ async function liveFetchAll(mids) {
 async function liveTick() {
   clearTimeout(LIVE.timer);
   if (document.hidden) return;                      // resumes on visibilitychange
+  // whatever goes wrong in one round, the next one is always booked (an error here used to stop the
+  // live scores until the page was loaded again)
+  try { await liveRound(); } catch (e) {
+    if (typeof console !== 'undefined') console.error('live:', e);
+    clearTimeout(LIVE.timer);
+    LIVE.timer = setTimeout(liveTick, 30e3);
+  }
+}
+async function liveRound() {
   const cands = liveCandidates();
   const keep = {};
   const got = cands.length ? await liveFetchAll(cands.map(g => g.mid)) : {};
@@ -184,7 +193,31 @@ async function liveTick() {
   liveRefresh();
   LIVE.timer = setTimeout(liveTick, wait);
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) liveWsClose(); else liveTick(); });
+/* A tab left open (a phone keeps one for hours) knows only the fixtures and data files of the build it was
+   opened with: a game added since, or a data file the newer build replaced, never shows. When the reader
+   comes back after ten minutes or more and the site has been rebuilt meanwhile, the page is loaded again
+   (hsMiss in the page head: at most once a minute), so it opens on today's fixtures and live scores. */
+LIVE.build = null;
+fetch(HS.BASE + 'build.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+  .then(b => { LIVE.build = (b && (b.commit || b.built)) || null; }).catch(() => {});
+async function liveBack() {
+  const away = LIVE.hiddenAt ? Date.now() - LIVE.hiddenAt : 0;
+  LIVE.hiddenAt = 0;
+  if (away >= 10 * 60e3 && LIVE.build && typeof hsMiss === 'function' && !/^#\/(admin|me|scout)/.test(HS.hash())) {
+    try {
+      const b = await (await fetch(HS.BASE + 'build.json', { cache: 'no-store' })).json();
+      const now = (b && (b.commit || b.built)) || null;
+      if (now && now !== LIVE.build) { hsMiss(); return; }
+    } catch (e) {}
+  }
+  liveTick();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { LIVE.hiddenAt = Date.now(); liveWsClose(); } else liveBack();
+});
+// a page the browser kept in memory and shows again (Back, or reopening the app) counts as coming back
+addEventListener('pagehide', () => { if (!LIVE.hiddenAt) LIVE.hiddenAt = Date.now(); });
+addEventListener('pageshow', e => { if (e.persisted) liveBack(); });
 
 function liveList(state) { return Object.values(LIVE.games).filter(x => !state || x.state === state); }
 function liveErr() { const v = Object.values(LIVE.games); return v.length && v.every(x => x.err && !x.data); }
