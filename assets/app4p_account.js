@@ -821,6 +821,7 @@ async function accAdmin(act, id) {
 }
 
 /* ---- site rules and privacy notice --------------------------------------- */
+function accAds() { return !!((typeof window !== 'undefined' && window.HS_ADS_ON) || (typeof DB !== 'undefined' && DB && DB.ads)); }
 function renderPrivacy() {
   return accShell('', `<article class="acc-doc"><h1 class="page-title">Site rules and privacy notice</h1>
     <p class="lede">HoopStatsMY is free. Scores, results, box scores, standings and player stats can be read without an account. A free account is needed for a player's advanced stats, splits, shot map and report, for Compare and the Tools, and to keep favourites, save comparisons, or claim your own player profile.</p>
@@ -835,6 +836,8 @@ function renderPrivacy() {
       <li>Your email is never shown on the site and is never sold or passed to anyone else.</li></ul>
     <h2>Visitor counts</h2>
     <p>We count visits with Cloudflare Web Analytics: which pages are opened, the site that sent you, and your country, browser and type of device. It sets no cookies, does not follow you to other sites and cannot tell who you are.</p>
+    ${accAds() ? `<h2>Advertising</h2>
+    <p>The site shows ads from Google AdSense, which pays for running it. Google and its partners use cookies to show ads based on your visits to this and other sites. You can turn off personalised ads in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google's My Ad Center</a>, and read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>. HoopStatsMY never gives Google your account details.</p>` : ''}
     <h2>Where it is kept</h2>
     <p>Accounts and requests are stored with Google Firebase. The stats on the site come from the MABA / Genius Sports competition portal and are public competition records.</p>
     <h2>Profile rules</h2>
@@ -848,7 +851,7 @@ function renderPrivacy() {
     <ul><li><b>Bio and links:</b> remove them yourself on the edit page. They come down straight away.</li>
       <li><b>Your account:</b> My page → Delete my account. Everything listed above is deleted.</li>
       <li><b>Anything else,</b> including a player or parent who wants a profile looked at: message <a href="https://www.instagram.com/${ACC_IG}/" target="_blank" rel="noopener">@${ACC_IG}</a> on Instagram.</li></ul>
-    <p class="acc-fine">Last updated 18 December 2026.</p></article>`);
+    <p class="acc-fine">Last updated ${accAds() ? '19' : '18'} December 2026.</p></article>`);
 }
 
 /* ---- events -------------------------------------------------------------- */

@@ -1,6 +1,7 @@
 {
- "_note": "The site's public address. Change url when the site moves to its own domain (for example https://hoopstats.my/); every page's canonical link, preview card and the sitemap follow it. google_verification is the content of Google Search Console's HTML-tag verification, if you use that method. gate_sha256: the SHA-256 of the password every visitor must enter (the password screen); leave it empty to open the site to everyone.",
+ "_note": "The site's public address. Change url when the site moves to its own domain (for example https://hoopstats.my/); every page's canonical link, preview card and the sitemap follow it. google_verification is the content of Google Search Console's HTML-tag verification, if you use that method. gate_sha256: the SHA-256 of the password every visitor must enter (the password screen); leave it empty to open the site to everyone. adsense_client: the Google AdSense publisher id (ca-pub- and 16 digits); empty = no ads. When set, every page gets the AdSense account meta tag, ads.txt is published, the privacy notice gets an Advertising section, and the AdSense script loads on hoopstats.my only (never in the prerender or local tests).",
  "url": "https://hoopstats.my/",
  "google_verification": "",
- "gate_sha256": ""
+ "gate_sha256": "",
+ "adsense_client": "ca-pub-3649199926925213"
 }

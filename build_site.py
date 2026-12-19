@@ -364,6 +364,8 @@ def write_site(payload, css):
     cfg = site_config()
     url, base = cfg['url'], cfg['base']
     out = os.path.join(R, 'public')
+    if (cfg.get('adsense_client') or '').strip():
+        payload['ads'] = 1   # DB.ads: the privacy notice shows its Advertising section (the prerender reads it too)
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     n_img, img_bytes = externalize_images(payload, out, base)
@@ -413,11 +415,25 @@ def write_site(payload, css):
     if os.path.isdir(vendor):
         shutil.copytree(vendor, os.path.join(out, 'vendor'))
     verify = ('<meta name="google-site-verification" content="%s">\n' % html_esc(cfg['google_verification'])) if cfg.get('google_verification') else ''
+    # Google AdSense (site_config.json "adsense_client": ca-pub-…; empty = no ads). The meta tag is how AdSense
+    # checks the site is ours; ads.txt names the one seller allowed to sell its ad space. The script itself is
+    # added only on hoopstats.my and not while pages are prerendered, so builds and tests never ask for ads.
+    ads = (cfg.get('adsense_client') or '').strip()
+    if ads and not re.fullmatch(r'ca-pub-\d{16}', ads):
+        raise SystemExit('site_config.json adsense_client must look like ca-pub-0123456789012345, not %r' % ads)
+    ads_head = ''
+    if ads:
+        verify += '<meta name="google-adsense-account" content="%s">\n' % ads
+        put(out, 'ads.txt', 'google.com, %s, DIRECT, f08c47fec0942fa0\n' % ads.replace('ca-pub-', 'pub-'))
+        ads_head = ('<script>/* Google AdSense: on the live site only */window.HS_ADS_ON=1;'
+                    'if((location.hostname==="hoopstats.my"||location.hostname==="www.hoopstats.my")&&navigator.userAgent!=="prerender"){'
+                    'var ag=document.createElement("script");ag.async=true;ag.crossOrigin="anonymous";'
+                    'ag.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s";document.head.appendChild(ag);}</script>\n' % ads)
     # the password screen (site_config.json "gate_sha256": SHA-256 of the password; empty = an open site).
     # It hides the pages from casual visitors only: GitHub Pages still serves every file to anyone.
     g = (cfg.get('gate_sha256') or '').strip().lower()
     gate = (GATE_HEAD.replace('@HASH@', g), GATE_BODY) if g else ('', '')
-    shell = SHELL.format(base=base, site=url, css=css_url, arc=arc_url, db=db_url, js=js_url, verify=verify, gatehead=gate[0], gatebody=gate[1])
+    shell = SHELL.format(base=base, site=url, css=css_url, arc=arc_url, db=db_url, js=js_url, verify=verify, gatehead=gate[0], gatebody=gate[1], adshead=ads_head)
     tmp = os.path.join(D, 'shell.tmp')
     open(tmp, 'w').write(shell)
     loc = lambda u: os.path.join(out, u[len(base):])
@@ -504,7 +520,7 @@ SHELL = """<!doctype html>
 <script defer src="{js}" onerror="hsMiss()"></script>
 {{{{PRELOAD}}}}
 {{{{LD}}}}
-<script>/* visitor counts: Cloudflare Web Analytics (no cookies), on the live site only */if(location.hostname==="hoopstats.my"||location.hostname==="www.hoopstats.my"){{var cfb=document.createElement("script");cfb.defer=true;cfb.src="https://static.cloudflareinsights.com/beacon.min.js";cfb.setAttribute("data-cf-beacon",'{{"token":"f5e54919996d42ddbfee1b621ad9d5e5","spa":true}}');document.head.appendChild(cfb);}}</script>
+{adshead}<script>/* visitor counts: Cloudflare Web Analytics (no cookies), on the live site only */if(location.hostname==="hoopstats.my"||location.hostname==="www.hoopstats.my"){{var cfb=document.createElement("script");cfb.defer=true;cfb.src="https://static.cloudflareinsights.com/beacon.min.js";cfb.setAttribute("data-cf-beacon",'{{"token":"f5e54919996d42ddbfee1b621ad9d5e5","spa":true}}');document.head.appendChild(cfb);}}</script>
 </head>
 <body>
 {gatebody}<div id="app">{{{{APP}}}}</div>
