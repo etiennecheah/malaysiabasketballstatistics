@@ -9,8 +9,10 @@
 
    Which games to ask about comes from the snapshot's own fixture list: a game
    still marked as not played whose tip-off is between 20 minutes from now and
-   3.5 hours ago. Outside those windows the site never contacts the relay, and
-   if the relay does not answer the page simply shows the saved data.
+   3.5 hours ago, plus (every two minutes, shown only once the feed has them)
+   unfinished MBL games listed within 30 hours of now, because MBL's listed
+   times are often wrong (liveLoose). If the relay does not answer the page
+   simply shows the saved data.
 
    Requests: every 15 s on Home, a live game page and the Watch page, every 60 s
    elsewhere, and none while the tab is in the background. Every game being
@@ -79,6 +81,25 @@ function liveCandidates() {
     if (s != null && now >= s - LIVE_BEFORE && now <= s + LIVE_AFTER) out.push(g);
   }));
   return out.sort((a, b) => liveStart(a) - liveStart(b));
+}
+
+/* MBL's listed fixtures are often wrong: a game moved two hours earlier, or to another day, while the portal
+   still shows the old time (Dec 2026). So every unfinished MBL game listed within 30 hours of now is asked
+   about too, every two minutes. Such a game is shown only once the feed has it (live or finished), so a wrong
+   listing never puts a "tip-off soon" note on the page; the moment Genius starts keying it, it is followed
+   like any other live game. */
+const LIVE_LOOSE = 30 * 3600e3, LIVE_LOOSE_WAIT = 120e3;
+function liveLoose(core) {
+  const now = liveNow(), have = new Set(core.map(g => g.mid)), out = [];
+  COMPS.forEach(c => {
+    if (!c || c.series !== MBL_SERIES) return;
+    c.games.forEach(g => {
+      if (g.st === 'COMPLETE' || g.st === 'NOT_PLAYED' || have.has(g.mid)) return;
+      const s = liveStart(g);
+      if (s != null && Math.abs(now - s) <= LIVE_LOOSE) out.push(g);
+    });
+  });
+  return out;
 }
 
 // how the reader is told the page keeps itself current
@@ -158,9 +179,14 @@ async function liveTick() {
   }
 }
 async function liveRound() {
-  const cands = liveCandidates();
+  const cands = liveCandidates(), loose = liveLoose(cands);
   const keep = {};
-  const got = cands.length ? await liveFetchAll(cands.map(g => g.mid)) : {};
+  const got = cands.length || loose.length ? await liveFetchAll(cands.concat(loose).map(g => g.mid)) : {};
+  // an MBL game outside its listed window counts only once the feed has it; until then it is not on the page
+  loose.forEach(g => {
+    const r = got[g.mid] || { status: 0 }, prev = LIVE.games[g.mid];
+    if ((r.status === 200 && r.d && Array.isArray(r.d.teams) && (r.d.status === 'live' || r.d.status === 'final')) || (prev && prev.data)) cands.push(g);
+  });
   cands.forEach(g => {
     const prev = LIVE.games[g.mid] || { g, state: 'pending', data: null, at: 0 };
     prev.g = g;
@@ -188,7 +214,7 @@ async function liveRound() {
   // game page changes at most every few minutes)
   if (cands.length && cands.every(g => liveFibaEvent(g.mid)))
     fast = cands.some(g => LIVE.games[g.mid] && liveFibaApi(LIVE.games[g.mid].data)) ? LIVE_FIBA_FAST : LIVE_FIBA_WAIT;
-  const wait = cands.length ? (liveFast() || document.getElementById('cn') ? fast : 60e3) : 5 * 60e3;
+  const wait = cands.length ? (liveFast() || document.getElementById('cn') ? fast : 60e3) : loose.length ? LIVE_LOOSE_WAIT : 5 * 60e3;
   LIVE.wait = wait;
   liveRefresh();
   LIVE.timer = setTimeout(liveTick, wait);
