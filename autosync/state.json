@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797663495.8556435,
-  "fp": "e8d29447ed580fbc1546"
+  "at": 1797666813.536233,
+  "fp": "02a57f99ce0b081b3eb2"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-17 20:31  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Putrajaya 51-49 Kedah 2  [2968229: the source's box score replaces the one from the live feed]",
   "2026-12-17 20:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Sabah 32-61 Kedah; shot charts of 1 game",
   "2026-12-17 22:11  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kuala Lumpur 1 80-55 Perak  [2968214: final 80-55 read from the live feed (the schedule page does not show it as final yet); 2968214: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 80 (Kuala Lumpur 1))]",
   "2026-12-17 22:21  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Kuala Lumpur 1 80-55 Perak  [2968214: the source's box score replaces the one from the live feed]",
@@ -82,14 +81,22 @@
   "2026-12-19 14:18  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Penang 65-58 Kedah 1  [2968230: the source's box score replaces the one from the live feed; rosters published for 19 of 20 teams]",
   "2026-12-19 14:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-19 14:47  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Negeri Sembilan 55-64 Labuan  [2968232: final 55-64 read from the live feed (the schedule page does not show it as final yet); 2968232: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 55 (Negeri Sembilan)); rosters published for 19 of 20 teams]",
-  "2026-12-19 14:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Negeri Sembilan 55-64 Labuan; shot charts of 1 game  [2968232: the source's box score replaces the one from the live feed; rosters published for 19 of 20 teams]"
+  "2026-12-19 14:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Negeri Sembilan 55-64 Labuan; shot charts of 1 game  [2968232: the source's box score replaces the one from the live feed; rosters published for 19 of 20 teams]",
+  "2026-12-19 15:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 49-53 Kuala Lumpur; shot charts of 1 game  [2968418: final 49-53 read from the live feed (the schedule page does not show it as final yet); 2968418: box score taken from the live feed (the source's box score is not complete: box total 0 is not the scoreboard's 49 (Negeri Sembilan)); rosters published for 14 of 15 teams]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
   "49965": 1794061173.6645193,
   "50247": 1791743461.92955
  },
- "pending": {},
+ "pending": {
+  "2968418": {
+   "cid": "50562",
+   "kind": "box",
+   "next": 1797667253.2662737,
+   "since": 1797666653.2662737
+  }
+ },
  "rechecked": {
   "1312929": "25340",
   "1312947": "25341",
