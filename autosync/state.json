@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797689444.486849,
-  "fp": "1a7d8321f4ca72c72ba5"
+  "at": 1797692567.7605424,
+  "fp": "10ab0c20aa88db458809"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-18 15:02  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Perak 63-71 Sabah  [2968217: final 63-71 read from the live feed (the schedule page does not show it as final yet); 2968217: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 63 (Perak))]",
   "2026-12-18 15:06  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Johor 2 65-31 Penang; shot charts of 1 game  [2968425: final 65-31 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-18 15:12  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Perak 63-71 Sabah; shot charts of 1 game  [2968217: the source's box score replaces the one from the live feed]",
   "2026-12-18 16:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 2 43-64 Pahang; shot charts of 1 game  [2968239: final 43-64 read from the live feed (the schedule page does not show it as final yet)]",
@@ -82,7 +81,8 @@
   "2026-12-19 21:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: final 59-72 read from the live feed (the schedule page does not show it as final yet); 2968223: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 59 (Johor 1)); rosters published for 16 of 20 teams]",
   "2026-12-19 21:51  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: the source's box score replaces the one from the live feed; rosters published for 16 of 20 teams]",
   "2026-12-19 21:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
-  "2026-12-19 22:10  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: final 92-75 read from the live feed (the schedule page does not show it as final yet); 2951470: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 92 (Johor Southern Tigers))]"
+  "2026-12-19 22:10  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: final 92-75 read from the live feed (the schedule page does not show it as final yet); 2951470: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 92 (Johor Southern Tigers))]",
+  "2026-12-19 23:02  sync: shot charts of 2 games in 2 competitions  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -109,7 +109,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1797676561.12257,
+  "21375": 1797692419.6222131,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -196,8 +196,8 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1797175214.0635824,
+  "50458": 1797692419.6222131,
   "50561": 1797668882.657589,
-  "50562": 1797676561.12257
+  "50562": 1797692419.6222131
  }
 }
