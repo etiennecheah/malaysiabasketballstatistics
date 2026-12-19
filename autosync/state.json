@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797692567.7605424,
-  "fp": "10ab0c20aa88db458809"
+  "at": 1797692789.3230386,
+  "fp": "b49f98d6ba057f97d229"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-18 15:06  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Johor 2 65-31 Penang; shot charts of 1 game  [2968425: final 65-31 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-18 15:12  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Perak 63-71 Sabah; shot charts of 1 game  [2968217: the source's box score replaces the one from the live feed]",
   "2026-12-18 16:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 2 43-64 Pahang; shot charts of 1 game  [2968239: final 43-64 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-18 16:56  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Johor 1 38-62 Negeri Sembilan; shot charts of 1 game  [2968416: final 38-62 read from the live feed (the schedule page does not show it as final yet)]",
@@ -82,21 +81,16 @@
   "2026-12-19 21:51  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: the source's box score replaces the one from the live feed; rosters published for 16 of 20 teams]",
   "2026-12-19 21:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-19 22:10  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: final 92-75 read from the live feed (the schedule page does not show it as final yet); 2951470: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 92 (Johor Southern Tigers))]",
-  "2026-12-19 23:02  sync: shot charts of 2 games in 2 competitions  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
+  "2026-12-19 23:02  sync: shot charts of 2 games in 2 competitions  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
+  "2026-12-19 23:06  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
   "49965": 1794061173.6645193,
-  "50247": 1791743461.92955
+  "50247": 1791743461.92955,
+  "50561": 1797692652.6977413
  },
- "pending": {
-  "2951470": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1797689872.7171714,
-   "since": 1797689272.7171714
-  }
- },
+ "pending": {},
  "rechecked": {
   "1312929": "25340",
   "1312947": "25341",
