@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797669353.3646166,
-  "fp": "fd3814ec053e65a13d3b"
+  "at": 1797670911.3228693,
+  "fp": "0ed444920eb85bd3b432"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-17 23:15  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-18 04:02  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-18 04:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-18 04:14  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated  [3 player page(s) not published by the source now: the lines we hold are kept]",
@@ -82,7 +81,8 @@
   "2026-12-19 15:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 49-53 Kuala Lumpur; shot charts of 1 game  [2968418: final 49-53 read from the live feed (the schedule page does not show it as final yet); 2968418: box score taken from the live feed (the source's box score is not complete: box total 0 is not the scoreboard's 49 (Negeri Sembilan)); rosters published for 14 of 15 teams]",
   "2026-12-19 16:03  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 49-53 Kuala Lumpur  [2968418: the source's box score replaces the one from the live feed; rosters published for 14 of 15 teams]",
   "2026-12-19 16:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 42-70 Sarawak  [2968234: final 42-70 read from the live feed (the schedule page does not show it as final yet); 2968234: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 42 (Johor 2)); rosters published for 19 of 20 teams]",
-  "2026-12-19 16:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 42-70 Sarawak; shot charts of 1 game  [2968234: the source's box score replaces the one from the live feed; rosters published for 19 of 20 teams]"
+  "2026-12-19 16:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 42-70 Sarawak; shot charts of 1 game  [2968234: the source's box score replaces the one from the live feed; rosters published for 19 of 20 teams]",
+  "2026-12-19 17:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -102,7 +102,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1797666900.9040701,
+  "21375": 1797670529.92854,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
