@@ -95,6 +95,12 @@ function pvData(pid) {
   // an approved birthday, height or weight replaces the source's
   // the position is the one registered in his latest competition that gives one (latestPos)
   const bio1 = Object.assign({}, bio0, latestPos(pid) ? { pos: latestPos(pid) } : {});
+  // that roster gives no birthday (none, or a wrong one left out by the build): the newest roster that does
+  if (!bio1.dob) {
+    const yr = cid => { const c = COMP_BY_ID[cid]; return (c && (c.start || String(c.year || ''))) || ''; };
+    const w = Object.entries(bios).filter(([, b]) => b && b.dob).sort((a, b) => yr(b[0]).localeCompare(yr(a[0])))[0];
+    if (w) { bio1.dob = w[1].dob; bio1.age = w[1].age; }
+  }
   const bio = typeof accOverBio === 'function' ? accOverBio(pid, bio1) : bio1;
   const extra = (DB.playerExtras || {})[pid] || {};
   // career steps outside the database: the hand-kept ones, plus a signing abroad reported in the News
