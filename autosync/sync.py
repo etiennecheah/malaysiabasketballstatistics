@@ -347,6 +347,13 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
         o = ours.get(g[0])
         if o and o[1] == 'COMPLETE' and not done(g) and (st.boxes.get(g[0]) or {}).get('src') == 'ls':
             fx[i] = theirs[g[0]] = list(o[:8])
+        # a game the source still calls final while its schedule page has dropped the score (Genius, girls'
+        # U15 semi-final 2968419 on 20 Dec 2026: "Final" with empty score cells) is still over: keep the
+        # score we hold instead of stopping the whole competition as if the result had been taken back
+        elif o and o[1] == 'COMPLETE' and done(o) and g[1] == 'COMPLETE' and not done(g):
+            fx[i] = theirs[g[0]] = list(o[:8])
+            note('%s: the source lists %s v %s as final without its score: the score we hold (%s-%s) is kept'
+                 % (g[0], o[4], o[6], o[5], o[7]))
     gone = [m for m in ours if m not in theirs]
     # an organiser moving a fixture deletes it and lists a new one (Dream Ball 2026: 2896892, 1 Nov, went
     # and 2946767, 23 Oct, came). A fixture that was never played - not final, no box score - dropping
