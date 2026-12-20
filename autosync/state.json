@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797738367.7202506,
-  "fp": "8d24804af3b29ad38dea"
+  "at": 1797749886.704317,
+  "fp": "3e13113b07f85c2503e8"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -32,7 +32,7 @@
    "last": 1797729747.6801302,
    "msg": "games we hold as final are no longer final on the source: 2968419",
    "n": 6,
-   "next": 1797748947.6801302
+   "next": 0
   }
  },
  "full": {
