@@ -1038,6 +1038,8 @@ def main():
             'nTeams': len(c['teams']), 'nPlayers': len(players), 'tg': tg,
         })
 
+    clean_dobs(comps_out)
+
     # teams referenced only in fixtures (source's team list is occasionally incomplete)
     for c in comps_out:
         for g in c['games']:
@@ -1088,6 +1090,57 @@ def main():
              sum(c['nPlayers'] for c in comps_out), withdet, len(boxes)))
     print('photos %d | site_data.json %.2f MB' % (len(photos), size / 1024 / 1024))
 
+
+
+def clean_dobs(comps_out):
+    """Birth dates the rosters give that cannot be right are left out (blank on the site), with the age
+    beside them. The source's rosters carry typing errors: the day the record was keyed in as the
+    birthday ("10/10/26" on a 2018 roster, 92 years old), a 2000-born player on a U15 roster, an age of
+    73 beside a 2000 birthday (U15 2026). A date is wrong when
+      * it makes the player under 5 or over 70 in the competition's year;
+      * it makes him older than an age-group competition allows (U15: 16 at most in its year, a year of slack);
+      * the source's own age (his age now) is two or more years off what the date gives.
+    A date found wrong is blanked for that player in every roster that has it, so no page shows it."""
+    newest = max([c['year'] for c in comps_out if c.get('year')] or [0])
+    bad, n_rows = set(), 0
+
+    def born(dob, cy):
+        m = re.match(r'^(\d{1,2})/(\d{1,2})/(\d{2,4})$', dob or '')
+        if not m:
+            return None
+        y = int(m.group(3))
+        return y + (2000 if y <= cy % 100 else 1900) if y < 100 else y
+
+    for c in comps_out:
+        cy = int((c.get('start') or '')[:4] or c.get('year') or 0)
+        if not cy:
+            continue
+        m = re.match(r'^U(\d+)$', c.get('level') or '')
+        lim = int(m.group(1)) + 1 if m else None
+        for rows in c['roster'].values():
+            for r in rows:
+                if not r.get('dob'):
+                    continue
+                y = born(r['dob'], cy)
+                if y is None:
+                    continue
+                a = cy - y
+                wrong = a < 5 or a > 70 or (lim and a > lim) or \
+                    (r.get('age') is not None and abs(r['age'] - (newest - y)) > 1 and abs(r['age'] - a) > 1)
+                if wrong:
+                    bad.add((r['pid'], r['dob']))
+    for c in comps_out:
+        for rows in c['roster'].values():
+            for r in rows:
+                if (r['pid'], r.get('dob')) in bad:
+                    r['dob'], r['age'] = '', None
+                    n_rows += 1
+                elif r.get('age') is not None and not 5 <= r['age'] <= 70:
+                    r['age'] = None
+                    n_rows += 1
+    if bad:
+        print('birth dates left out: %d (wrong for the competition, impossible, or against the age given), in %d roster rows'
+              % (len(bad), n_rows))
 
 if __name__ == '__main__':
     main()

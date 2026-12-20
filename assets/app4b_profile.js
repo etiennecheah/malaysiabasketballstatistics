@@ -333,6 +333,8 @@ function renderPlayerLegacy(pid, tab) {
   const tiers = playerTiers(pid);
   const bios = BIO[pid] || {};
   const bio = Object.assign({}, career.map(r => bios[r.c.id]).find(Boolean) || {}, latestPos(pid) ? { pos: latestPos(pid) } : {});
+  // the newest roster gives no birthday (none, or a wrong one left out by the build): the newest one that does
+  if (!bio.dob) { const w = career.map(r => bios[r.c.id]).find(b => b && b.dob); if (w) { bio.dob = w.dob; bio.age = w.age; } }
   const hk = heroTierFor(pid, tiers);
   const ht = tiers.find(t => t.key === hk) || null;
 
