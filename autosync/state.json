@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797749886.704317,
-  "fp": "3e13113b07f85c2503e8"
+  "at": 1797750246.3001347,
+  "fp": "6c8ff245e3b295dd7d4e"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -25,16 +25,9 @@
   "50457": "2026-11-12",
   "50458": "2026-12-20",
   "50561": "2026-12-20",
-  "50562": "2026-12-19"
+  "50562": "2026-12-20"
  },
- "fail": {
-  "50562": {
-   "last": 1797729747.6801302,
-   "msg": "games we hold as final are no longer final on the source: 2968419",
-   "n": 6,
-   "next": 0
-  }
- },
+ "fail": {},
  "full": {
   "26279": 1791577474.9493973,
   "35136": 1791565381.5329828,
@@ -46,11 +39,10 @@
   "50457": 1794257082.5598876,
   "50458": 1797710429.8909557,
   "50561": 1797710703.751842,
-  "50562": 1797631402.5805078
+  "50562": 1797749978.5208125
  },
  "lines_retry": {},
  "log": [
-  "2026-12-18 22:38  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 61-57 Johor 1; shot charts of 1 game  [2968221: final 61-57 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-19 05:55  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-19 06:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [rosters published for 19 of 20 teams; 2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-19 06:06  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated  [rosters published for 14 of 15 teams; 3 player page(s) not published by the source now: the lines we hold are kept]",
@@ -89,7 +81,8 @@
   "2026-12-20 05:22  FAILED 50562 (4): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 06:42  FAILED 50562 (5): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 09:22  FAILED 50562 (6): games we hold as final are no longer final on the source: 2968419",
-  "2026-12-20 11:46  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 59-68 Johor 1; shot charts of 1 game  [rosters published for 16 of 20 teams]"
+  "2026-12-20 11:46  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 59-68 Johor 1; shot charts of 1 game  [rosters published for 16 of 20 teams]",
+  "2026-12-20 15:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 72-52 Johor 1; Kuala Lumpur 49-52 Selangor 1; shot charts of 2 games  [2968419: the source lists Johor 1 v Selangor 1 as final without its score: the score we hold (51-68) is kept; 3 player page(s) not published by the source now: the lines we hold are kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
