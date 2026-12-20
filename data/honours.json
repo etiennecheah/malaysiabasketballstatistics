@@ -281,6 +281,16 @@
    "awards": [
     "Finals MVP"
    ]
+  },
+  {
+   "year": 2026,
+   "cid": "50561",
+   "short": "National U15",
+   "team": "Selangor 1",
+   "champ": true,
+   "awards": [
+    "Finals MVP"
+   ]
   }
  ],
  "1900464": [
@@ -346,6 +356,16 @@
    "awards": [
     "Top assist"
    ]
+  },
+  {
+   "year": 2026,
+   "cid": "50562",
+   "short": "National U15",
+   "team": "Kuala Lumpur",
+   "champ": false,
+   "awards": [
+    "Top scorer"
+   ]
   }
  ],
  "2767093": [
@@ -362,6 +382,16 @@
    "year": 2026,
    "cid": "49218",
    "team": "NS Matrix Deers",
+   "champ": false,
+   "awards": [
+    "Top steal"
+   ]
+  },
+  {
+   "year": 2026,
+   "cid": "50562",
+   "short": "National U15",
+   "team": "Negeri Sembilan",
    "champ": false,
    "awards": [
     "Top steal"
@@ -520,6 +550,17 @@
   }
  ],
  "2386502": [
+  {
+   "year": 2026,
+   "cid": "50562",
+   "short": "National U15",
+   "team": "Selangor 1",
+   "champ": true,
+   "awards": [
+    "Finals MVP",
+    "Top assist"
+   ]
+  },
   {
    "year": 2025,
    "cid": "47559",
@@ -7320,6 +7361,103 @@
    "champ": true,
    "awards": [
     "Top block"
+   ]
+  }
+ ],
+ "2252554": [
+  {
+   "year": 2026,
+   "cid": "50561",
+   "short": "National U15",
+   "team": "Selangor 1",
+   "champ": true,
+   "awards": [
+    "Top scorer",
+    "MVP"
+   ]
+  }
+ ],
+ "2886060": [
+  {
+   "year": 2026,
+   "cid": "50561",
+   "short": "National U15",
+   "team": "Kedah 1",
+   "champ": false,
+   "awards": [
+    "Top rebounder"
+   ]
+  }
+ ],
+ "2371374": [
+  {
+   "year": 2026,
+   "cid": "50561",
+   "short": "National U15",
+   "team": "Selangor 1",
+   "champ": true,
+   "awards": [
+    "Top assist"
+   ]
+  }
+ ],
+ "2371417": [
+  {
+   "year": 2026,
+   "cid": "50561",
+   "short": "National U15",
+   "team": "Penang",
+   "champ": false,
+   "awards": [
+    "Top steal"
+   ]
+  }
+ ],
+ "2455712": [
+  {
+   "year": 2026,
+   "cid": "50561",
+   "short": "National U15",
+   "team": "Perak",
+   "champ": false,
+   "awards": [
+    "Top block"
+   ]
+  }
+ ],
+ "2386521": [
+  {
+   "year": 2026,
+   "cid": "50562",
+   "short": "National U15",
+   "team": "Johor 1",
+   "champ": false,
+   "awards": [
+    "Top rebounder"
+   ]
+  }
+ ],
+ "2455042": [
+  {
+   "year": 2026,
+   "cid": "50562",
+   "short": "National U15",
+   "team": "Melaka",
+   "champ": false,
+   "awards": [
+    "Top block"
+   ]
+  }
+ ],
+ "2786680": [
+  {
+   "year": 2026,
+   "cid": "50562",
+   "short": "National U15",
+   "team": "Negeri Sembilan",
+   "champ": false,
+   "awards": [
+    "MVP"
    ]
   }
  ]
