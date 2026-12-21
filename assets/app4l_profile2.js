@@ -687,6 +687,15 @@ function pvcLoad() {
   fetch(PVC_HOME + 'index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
     PVC.idx = j && j.players ? j : { games: {}, players: {} };
     PVC.state = 'done';
+    // the clips index is always fresh, this page's games are from the build it was opened with: a clip game
+    // the page still shows as not played or "To be determined" (a tab kept open since before the final's teams
+    // were known) means a newer build has it, so the page is loaded again (hsMiss: at most once a minute)
+    if (Object.keys(PVC.idx.games).some(m => { const g = GAME_BY_MID[m]; return g && (pvcTbd(g) || g.st !== 'COMPLETE'); })
+        && typeof hsMiss === 'function' && typeof LIVE !== 'undefined' && LIVE.build)
+      fetch(HS.BASE + 'build.json', { cache: 'no-store' }).then(r => r.json()).then(b => {
+        const now = b && (b.commit || b.built);
+        if (now && now !== LIVE.build) hsMiss();
+      }).catch(() => {});
     // the profile on screen gets its tab now (or, opened at /clips, its clips)
     if (ROUTE_PID && (pvcHas(ROUTE_PID) || PVC.want)) softRoute();
   });
@@ -699,12 +708,27 @@ const pvcSecs = clk => { const [m, s] = String(clk).split(':'); return (+m || 0)
 const pvcWhen = c => (c.q > 4 ? 'OT' + (c.q - 4) : 'Q' + c.q) + ' ' + c.clk;
 
 /* one game: the result and box score line as the site has them, else FIBA's own numbers from the index */
+// a fixture still listed with a placeholder team: the index's own teams and score are used instead
+const pvcTbd = g => !g || /to be determined|^\s*tb[ad]\s*$/i.test(g.h || '') || /to be determined|^\s*tb[ad]\s*$/i.test(g.a || '');
+// an index team code as a team name: only when one team of that competition has the code (KUL is both
+// Kuala Lumpur 1 and 2 at U15), else nothing rather than a wrong name
+function pvcTeam(cid, code) {
+  if (PV_NAT[code]) return PV_NAT[code];
+  const c = COMP_BY_ID[cid];
+  if (!c) return code || '';                       // a competition the site does not hold: the code, as before
+  const hit = [...new Set((c.stand || []).filter(s => s.code === code).map(s => s.team))];
+  return hit.length === 1 ? hit[0] : '';
+}
 function pvcGame(pid, d, mid, clips) {
-  const m = (PVC.idx.games || {})[mid] || {}, g = GAME_BY_MID[mid], lg = d.log.find(x => x.mid === mid);
+  const m = (PVC.idx.games || {})[mid] || {}, g0 = GAME_BY_MID[mid], g = pvcTbd(g0) ? null : g0, lg = d.log.find(x => x.mid === mid);
   const side = m.team === 'A' ? 'a' : 'b', other = side === 'a' ? 'b' : 'a';
-  const ownName = PV_NAT[m[side]] || m[side] || '', oppName = PV_NAT[m[other]] || m[other] || '';
-  const home = lg ? lg.home : g ? String(g.h).toLowerCase() === ownName.toLowerCase() : false;
-  const own = lg ? lg.own : m['s' + side], opp = lg ? lg.opp : m['s' + other];
+  const oppName = pvcTeam(m.cid, m[other]);
+  // without his box score line: his team in that competition's roster against the fixture; else the index's
+  // own side for the game (it lists the home team first, as the site's fixtures do: all 69 clip games)
+  const reg = g && (BIO[pid] || {})[g.cid], myTeam = reg && typeof TEAMS !== 'undefined' ? TEAMS[reg.tid] : '';
+  const home = lg ? lg.home : myTeam && (myTeam === g.h || myTeam === g.a) ? myTeam === g.h : side === 'a';
+  const fx = g && g.hs != null && g.hs !== '' && g.as != null && g.as !== '';
+  const own = lg ? lg.own : fx ? +(home ? g.hs : g.as) : m['s' + side], opp = lg ? lg.opp : fx ? +(home ? g.as : g.hs) : m['s' + other];
   const sorted = clips.slice().sort((x, y) => x.q - y.q || pvcSecs(y.clk) - pvcSecs(x.clk));
   return { mid, m, lg, clips: sorted, side, home, own, opp, win: own != null && opp != null && own > opp,
     date: (g && g.date) || m.date || '', cid: (g && g.cid) || m.cid || '',
