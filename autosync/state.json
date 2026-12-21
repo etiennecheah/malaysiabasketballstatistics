@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797860911.2145293,
-  "fp": "1d3555865e19d2a44441"
+  "at": 1797861919.2191033,
+  "fp": "602c443ee1ceb8b063d9"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,7 +43,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 14:22  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-19 14:47  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Negeri Sembilan 55-64 Labuan  [2968232: final 55-64 read from the live feed (the schedule page does not show it as final yet); 2968232: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 55 (Negeri Sembilan)); rosters published for 19 of 20 teams]",
   "2026-12-19 14:58  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Negeri Sembilan 55-64 Labuan; shot charts of 1 game  [2968232: the source's box score replaces the one from the live feed; rosters published for 19 of 20 teams]",
   "2026-12-19 15:53  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 49-53 Kuala Lumpur; shot charts of 1 game  [2968418: final 49-53 read from the live feed (the schedule page does not show it as final yet); 2968418: box score taken from the live feed (the source's box score is not complete: box total 0 is not the scoreboard's 49 (Negeri Sembilan)); rosters published for 14 of 15 teams]",
@@ -82,7 +81,8 @@
   "2026-12-20 22:35  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-85 KL Titans; shot charts of 1 game  [2951471: final 88-85 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-21 07:30  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-21 07:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [2 player page(s) not published by the source now: the lines we hold are kept]",
-  "2026-12-21 21:44  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
+  "2026-12-21 21:44  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
+  "2026-12-21 22:05  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: final 79-83 read from the live feed (the schedule page does not show it as final yet); 2951474: box score taken from the live feed (the source has not published its box score)]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -90,7 +90,14 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {},
+ "pending": {
+  "2951474": {
+   "cid": "50458",
+   "kind": "box",
+   "next": 1797862351.290169,
+   "since": 1797861751.290169
+  }
+ },
  "rechecked": {
   "1312929": "25340",
   "1312947": "25341",
