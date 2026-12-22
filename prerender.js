@@ -61,7 +61,8 @@ vm.runInContext(fs.readFileSync(APPJS, 'utf8') + '\n;this.__route = route; this.
 
 // ---- every page that gets a file of its own
 const routes = vm.runInContext(`(() => {
-  const r = ['', 'mbl', 'players', 'competitions', 'teams', 'milestones', 'records', 'formulas', 'compare', 'privacy', 'help', 'help/glossary', 'help/data'];
+  const r = ['', 'mbl', 'players', 'competitions', 'teams', 'milestones', 'records', 'formulas', 'compare', 'privacy', 'help', 'help/glossary', 'help/data',
+    'stats', 'stats/lineups', 'stats/clutch', 'wowy', 'shift', 'compare/lineups'];   // (their tabs: worker.js)
   Object.keys(PERSONS).forEach(pid => { if (!PALIAS[pid]) r.push('p/' + pid); });
   COMPS.forEach(c => {
     r.push('c/' + c.id);
@@ -85,6 +86,11 @@ function fill(t, m, html, r) {
     .replace('{{LD}}', ld).replace('{{PRELOAD}}', preload(r)).replace('{{APP}}', () => html);
 }
 
+// A drawn page can link a team that its competition's Teams list does not carry: write that page too.
+// A team linked under a second id of a listed one needs no file, worker.js sends it on to the listed one.
+const TEAM_LINK = new RegExp('href="' + BASE + '(c/[^/"]+/team/[^/"]+)/"', 'g');
+const hasTwin = vm.runInContext(`((cid, tid) => { const c = COMP_BY_ID[cid]; return !!c && !!TEAMS[tid] && c.teams.some(t => TEAMS[t] === TEAMS[tid]); })`, ctx);
+
 const t0 = Date.now(), sitemap = [];
 let n = 0, bytes = 0, bad = 0;
 for (const r of routes) {
@@ -106,9 +112,25 @@ for (const r of routes) {
   fs.writeFileSync(file, page);
   n++; bytes += page.length;
   if (m.index) sitemap.push(absOf(r));
+  // (routes grows while it is walked: a for…of over an array visits what is pushed)
+  for (const x of html.matchAll(TEAM_LINK)) {
+    const linked = x[1].split('/').map(decodeURIComponent).join('/'), [, cid, , tid] = linked.split('/');
+    if (!routes.includes(linked) && !hasTwin(cid, tid)) routes.push(linked);
+  }
 }
-// any address without a file of its own (a player's Stats tab, a play-by-play, Compare with two players)
-// gets the app with nothing drawn yet; the app draws the page from the address
+// what worker.js needs to answer the addresses that have no file of their own: which competition a game
+// belongs to and who played (the live screen's address carries the game alone), the merged player ids,
+// and the team names with each competition's Teams list (to find the listed id behind a second one)
+fs.writeFileSync(path.join(OUT, 'link-map.json'), JSON.stringify(vm.runInContext(`(() => {
+  const games = {}, comps = {};
+  COMPS.forEach(c => {
+    comps[c.id] = c.teams;
+    c.games.forEach(g => { if (g.mid) games[g.mid] = [c.id, g.h, g.a]; });
+  });
+  return { games, alias: PALIAS, teams: TEAMS, comps };
+})()`, ctx)));
+// every other address (worker.js hands on what it cannot answer: a typo, a private page) gets the app
+// with nothing drawn yet; the app draws the page from the address
 fs.writeFileSync(path.join(OUT, '404.html'), fill(shell, { title: 'HoopStatsMY — Malaysia Basketball Database', desc: 'Malaysian basketball statistics.', index: false, ld: [] },
   '<div class="page"><div class="page-head"><div><h1 class="page-title">Loading…</h1></div></div></div>', 'p')
   .replace(/<link rel="canonical"[^>]*>\n?/, '').replace(/<meta property="og:url"[^>]*>\n?/, ''));

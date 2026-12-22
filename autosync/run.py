@@ -224,7 +224,7 @@ def pip_deps():
 def fingerprint():
     """What the site is built from: every tracked file under assets/ and data/ plus the build scripts."""
     sh('git', 'add', '-A', 'data', 'assets')
-    ls = sh('git', 'ls-files', '-s', '--', 'assets', 'data', '*.py', 'prerender.js')
+    ls = sh('git', 'ls-files', '-s', '--', 'assets', 'data', '*.py', 'prerender.js', 'worker.js', 'wrangler.jsonc')
     return hashlib.sha256(ls.encode()).hexdigest()[:20]
 
 

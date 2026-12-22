@@ -1,9 +1,14 @@
 {
-  // hoopstats.my on Cloudflare Workers (static assets only, no server code).
-  // The sync workflow builds _site and runs `wrangler deploy` with this file.
+  // hoopstats.my on Cloudflare Workers: static assets, plus worker.js for the addresses that have no file
+  // of their own (tabs, the live screen, a team under a second id). The sync workflow builds _site and
+  // runs `wrangler deploy` with this file.
   "name": "hoopstatsmy-site",
   "account_id": "3dc6462533d9b3f65a06d2dc012acec4",
   "compatibility_date": "2026-10-01",
+  // Only requests that match no file reach worker.js. Without this flag Cloudflare answers a browser
+  // opening such an address with 404.html itself and never runs the script.
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
+  "main": "worker.js",
   "workers_dev": true,
   "preview_urls": false,
   // Routes only take effect while the hoopstats.my / www DNS records are proxied (orange cloud).
@@ -14,6 +19,7 @@
   ],
   "assets": {
     "directory": "./_site",
+    "binding": "ASSETS",
     // like GitHub Pages: /p/123 -> /p/123/, unknown addresses get 404.html
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
