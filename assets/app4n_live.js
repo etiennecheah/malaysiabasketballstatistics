@@ -374,7 +374,35 @@ function livePid(cid, team, no, mid, name) {
     LIVE_ROSTER[cid] = m;
   }
   const pid = LIVE_ROSTER[cid][T + '#' + no] || null;
-  return pid && name && !liveSameName(name, personName(pid)) ? null : pid;
+  if (pid && (!name || liveSameName(name, personName(pid)))) return pid;
+  return liveJoined(cid, T, name);
+}
+/* Not on the source's roster page: a signing made during the season (Ray McCallum and Chris Vogt, Johor
+   Southern Tigers, MBL 2026/27) is missing there for weeks, so his live line had no profile link and no photo.
+   He is found by name among those who played for the team in this competition, then among the players the
+   site has a portrait for. Two or more name words must agree and the match must be the only one. */
+const LIVE_JOINED = {};
+function liveNameBest(name, list) {
+  let best = null, top = 0, tie = false;
+  list.forEach(pid => {
+    const sc = liveNameScore(name, personName(pid));
+    if (sc > top) { top = sc; best = pid; tie = false; } else if (sc && sc === top && pid !== best) tie = true;
+  });
+  return best && !tie && top >= 2 ? best : null;
+}
+function liveJoined(cid, T, name) {
+  if (!name) return null;
+  const c = COMP_BY_ID[cid];
+  if (!LIVE_JOINED[cid]) {
+    const m = {};
+    ((c && c.players) || []).forEach(p => { if (p.pid && p.team) (m[String(p.team).toUpperCase()] = m[String(p.team).toUpperCase()] || []).push(p.pid); });
+    LIVE_JOINED[cid] = m;
+  }
+  const real = p => (PALIAS && PALIAS[p]) || p;
+  const hit = liveNameBest(name, LIVE_JOINED[cid][T] || []);
+  if (hit) return real(hit);
+  const faces = liveNameBest(name, Object.keys(PHOTOS || {}));
+  return faces ? real(faces) : null;
 }
 function livePlayer(cid, team, p, mid) {
   const pid = livePid(cid, team, p.no, mid, p.name);
