@@ -115,7 +115,7 @@ const TPG = (() => {
     return `<section class="tg-card tg-season">
       <header>${compCrest(c, 26)}<h2>${c.year || ''} ${esc(nice(c, a))}</h2>${SER[c.series] ? '' : `<span class="tg-div" style="--dc:${DIV_COL[a.sex]}"><i></i>${esc(divName(a))}</span>`}<a class="tg-more" href="#/c/${c.id}/team/${a.tid}">Competition page<span aria-hidden="true">→</span></a></header>
       <div class="tg-nums">${pos}${tile(fin.length ? `${a.w}–${a.l}` : '0–0', 'record')}${fin.length ? tile((pf - pa > 0 ? '+' : '') + (pf - pa), 'point difference', 'Points scored minus points conceded') : ''}</div>
-      ${next ? `<a class="tg-next" href="#/c/${c.id}/schedule">${ICO.cal}<span>Next: <b>${next.h === a.as ? 'vs' : 'at'} ${esc(opp)}</b> · ${dDay(next.date)}${next.time ? ' · ' + esc(next.time) : ''}</span></a>` : ''}
+      ${next ? `<a class="tg-next" href="#/c/${c.id}/${hasPreview(next) ? 'preview/' + next.mid : 'schedule'}">${ICO.cal}<span>Next: <b>${next.h === a.as ? 'vs' : 'at'} ${esc(opp)}</b> · ${dDay(next.date)}${next.time ? ' · ' + esc(next.time) : ''}</span></a>` : ''}
     </section>`;
   }
   function squad(t, { a, c }) {

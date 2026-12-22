@@ -81,6 +81,8 @@ function renderBox(cid, mid) {
   const g = c && c.games.find(x => x.mid === mid);
   const b = getBox(mid);
   if (!g) return `<div class="page"><div class="card"><div class="note" style="border-top:none;">Game not found.</div></div></div>`;
+  // a game still to be played has no box score: its preview stands here (app4zs_preview.js)
+  if (hasPreview(g) && !(b && b.p && b.p.length)) return renderPreview(cid, mid);
   const head = matchHead(cid, mid, 'box');
 
   if (!b || !b.p || !b.p.length) {

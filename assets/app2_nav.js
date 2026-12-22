@@ -239,6 +239,7 @@ function route() {
     else if (r[0] === 'shots' && r[1]) { state = 'schedule'; body = renderMatchShots(cid, r[1]); }
     else if (r[0] === 'postgame' && r[1]) { state = 'schedule'; body = renderMatchPostgame(cid, r[1]); }
     else if (r[0] === 'wp' && r[1]) { state = 'schedule'; body = renderMatchWP(cid, r[1]); }
+    else if (r[0] === 'preview' && r[1]) { state = 'schedule'; body = renderPreview(cid, r[1]); }
     else { state = 'dashboard'; body = renderCompDash(cid); }
   } else if (parts[0] === 'c') {
     state = 'notfound'; body = renderNotFound(parts[1]);

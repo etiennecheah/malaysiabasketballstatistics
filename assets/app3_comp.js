@@ -269,14 +269,15 @@ function gameRow(cid, g) {
   }
   const complete = g.st === 'COMPLETE';
   const hw = complete && g.hs > g.as, aw = complete && g.as > g.hs;
-  const clickable = complete && g.box;
-  return `<div class="row ${clickable ? 'clickable' : ''}" data-gmid="${esc(g.mid)}" ${clickable ? `data-href="#/c/${cid}/box/${g.mid}"` : ''}>
+  const pre = hasPreview(g);
+  const clickable = pre || complete && g.box;
+  return `<div class="row ${clickable ? 'clickable' : ''}" data-gmid="${esc(g.mid)}" ${clickable ? `data-href="#/c/${cid}/${pre ? 'preview' : 'box'}/${g.mid}"` : ''}>
     <div class="r-date"><div class="d1">${fmtDateShort(g.date)}</div><div>${g.date ? g.date.slice(0, 4) : ''}</div></div>
     <div class="team ${complete ? (hw ? 'win' : 'loss') : ''}">${crest(g.h)}<span class="name">${esc(g.h)}</span><span class="score">${complete ? fmt0(g.hs) : ''}</span></div>
     <div class="team ${complete ? (aw ? 'win' : 'loss') : ''}">${crest(g.a)}<span class="name">${esc(g.a)}</span><span class="score">${complete ? fmt0(g.as) : ''}</span></div>
-    <div class="venue">${phaseLabel(COMP_BY_ID[cid], g.mid) || g.ff || (complete && g.hs == null) ? `<div class="po-line">${phaseLabel(COMP_BY_ID[cid], g.mid) ? `<span class="po-tag">${esc(phaseLabel(COMP_BY_ID[cid], g.mid))}</span> ` : ''}${gameFlag(g)}</div>` : ''}${esc(g.venue || '')}${clickable ? `<a class="box-link row-link" href="#/c/${cid}/box/${g.mid}">${hasPbp(g.mid) ? 'Play-by-play' : 'Match'} →</a>`
+    <div class="venue">${phaseLabel(COMP_BY_ID[cid], g.mid) || g.ff || (complete && g.hs == null) ? `<div class="po-line">${phaseLabel(COMP_BY_ID[cid], g.mid) ? `<span class="po-tag">${esc(phaseLabel(COMP_BY_ID[cid], g.mid))}</span> ` : ''}${gameFlag(g)}</div>` : ''}${esc(g.venue || '')}${clickable && !pre ? `<a class="box-link row-link" href="#/c/${cid}/box/${g.mid}">${hasPbp(g.mid) ? 'Play-by-play' : 'Match'} →</a>`
       : g.st === 'NOT_PLAYED' ? `<span class="box-link np-flag" data-imtip="${esc(g.np || 'Never played')}">Not played</span>`
-      : (complete ? '' : `<span class="box-link" style="color:var(--text-faint);font-weight:500;">${esc(g.time || 'Scheduled')}</span>`)}</div>
+      : (complete ? '' : `<span class="box-link" style="color:var(--text-faint);font-weight:500;">${esc(g.time || 'Scheduled')}</span>`)}${pre ? `<a class="box-link row-link" href="#/c/${cid}/preview/${g.mid}">Preview →</a>` : ''}</div>
   </div>`;
 }
 

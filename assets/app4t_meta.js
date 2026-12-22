@@ -91,7 +91,19 @@ function hsMeta(hash) {
       return page(g.h + sc + g.a + ' — Win Probability', 'Win probability of ' + g.h + sc + g.a + ', ' + label + (g.date ? ', ' + hsMetaDate(g) : '') +
         ': each team\'s chance to win after every play, the biggest swings and who moved the needle.', { index: false });
     }
-    if (sub === 'box' && parts[3]) {
+    // a game still to be played: its preview, also at its box score address (app4zs_preview.js)
+    const up = (sub === 'preview' || sub === 'box') && parts[3] ? GAME_BY_MID[parts[3]] : null;
+    if (up && up.cid === c.id && hasPreview(up) && (sub === 'preview' || !getBox(up.mid))) {
+      const when = [up.date ? hsMetaDate(up) : '', up.time || ''].filter(Boolean).join(', ');
+      const ev = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: up.h + ' v ' + up.a, sport: 'Basketball',
+        homeTeam: { '@type': 'SportsTeam', name: up.h }, awayTeam: { '@type': 'SportsTeam', name: up.a },
+        superEvent: { '@type': 'SportsEvent', name: label } };
+      if (up.date) ev.startDate = up.date;
+      if (up.venue) ev.location = { '@type': 'Place', name: up.venue };
+      return page(up.h + ' v ' + up.a + ' — Game Preview', up.h + ' v ' + up.a + ', ' + label + (when ? ', ' + when : '') + (up.venue ? ' at ' + up.venue : '') +
+        '. Recent form, head-to-head record and players to watch.', { ld: [ev] });
+    }
+    if ((sub === 'box' || sub === 'preview') && parts[3]) {
       const g = GAME_BY_MID[parts[3]];
       if (!g || g.cid !== c.id) return page('Box score', label, { index: false });
       const sc = (g.hs !== undefined && g.hs !== null && g.hs !== '') ? ' ' + g.hs + '–' + g.as + ' ' : ' v ';

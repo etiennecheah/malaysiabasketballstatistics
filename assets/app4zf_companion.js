@@ -722,7 +722,7 @@ function cpnPaintPre(m) {
     document.getElementById('cn-info-' + i).innerHTML = `${crest(name, 56)}<div class="cn-names"><span class="cn-code">${esc(watchCode(name))}</span><b>${esc(name)}</b></div>`;
     document.getElementById('cn-big-' + i).innerHTML = '';
   });
-  document.getElementById('cn-center').innerHTML = `<span class="cn-per">${esc(liveTip(g))}</span><span class="cn-clock cn-num" id="cn-countdown">${esc(cpnCountdown(g))}</span><span class="cn-lead">${g.st === 'COMPLETE' ? 'Final' : 'until tip-off'}</span>`;
+  document.getElementById('cn-center').innerHTML = `<span class="cn-per">${esc(liveTip(g))}</span><span class="cn-clock cn-num" id="cn-countdown">${esc(cpnCountdown(g))}</span><span class="cn-lead">${g.st === 'COMPLETE' ? 'Final' : 'until tip-off'}</span>${hasPreview(g) ? `<a class="cn-preview" href="#/c/${g.cid}/preview/${g.mid}">Game preview →</a>` : ''}`;
   document.getElementById('cn-flow').innerHTML = `<div class="cn-empty">The game flow draws itself from tip-off.</div>`;
   document.getElementById('cn-tabs').innerHTML = '<button type="button" role="tab" aria-selected="true" class="on">Rosters</button><span class="cn-tabbar" style="left:0;width:84px"></span>';
   document.getElementById('cn-tabnote').textContent = '';

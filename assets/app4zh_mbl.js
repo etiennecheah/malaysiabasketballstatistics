@@ -157,12 +157,13 @@ const MB = (() => {
     const label = live ? 'Live now' : !nxt ? 'Final game' : !any ? 'Opening night' : 'Next game';
     const ph = phaseOf(g), f = done(g);
     const side = n => `<div class="mb-tm"><i>${logo(n) ? `<img src="${logo(n)}" alt="">` : ''}</i>${esc(n)}</div>`;
-    const href = f ? `#/c/${S.cid}/box/${g.mid}` : `#/watch/${g.mid}`;
+    const pre = !f && !live && hasPreview(g);
+    const href = f ? `#/c/${S.cid}/box/${g.mid}` : pre ? `#/c/${S.cid}/preview/${g.mid}` : `#/watch/${g.mid}`;
     return `<div class="mb-nt"><span>${label}</span><em>${ph ? esc(ph.r + ' · G' + ph.g) : dlong(g.date) + ' · ' + hm(g.time)}</em></div>
       <div class="mb-mu">${side(g.h)}${nxt && !live ? '<span class="mb-vs">VS</span>' : `<span class="mb-sc">${g.hs ?? 0}<s>–</s>${g.as ?? 0}</span>`}${side(g.a)}</div>
       ${nxt && !live ? `<div class="mb-cd" id="mb-cd" aria-label="Time to tip-off">${['DAYS', 'HRS', 'MIN', 'SEC'].map(u => `<div><b><span>–</span></b><small>${u}</small></div>`).join('')}</div>` : ''}
       <div class="mb-where"><span>${esc(g.venue || '')}</span></div>
-      <a class="mb-go" href="${href}">${live ? 'Follow live' : f ? 'Box score' : 'Live stats screen'}</a>`;
+      <a class="mb-go" href="${href}">${live ? 'Follow live' : f ? 'Box score' : pre ? 'Game preview' : 'Live stats screen'}</a>`;
   }
   function tick() {
     const el = document.getElementById('mb-cd'), {nxt, live} = nextGame();
@@ -230,7 +231,7 @@ const MB = (() => {
   function gameRow(g) {
     const f = done(g), hw = f && +g.hs > +g.as, ph = phaseOf(g);
     const on = ST.team && (g.h === ST.team || g.a === ST.team);
-    return `<a class="mb-gm${ST.team ? (on ? ' hit' : ' fade') : ''}" href="${f ? `#/c/${S.cid}/box/${g.mid}` : `#/watch/${g.mid}`}" style="--h:${ST.team ? hue(ST.team) : 250}" title="${esc(g.venue || '')}">
+    return `<a class="mb-gm${ST.team ? (on ? ' hit' : ' fade') : ''}" href="${f ? `#/c/${S.cid}/box/${g.mid}` : hasPreview(g) && !(tipAt(g) <= new Date()) ? `#/c/${S.cid}/preview/${g.mid}` : `#/watch/${g.mid}`}" style="--h:${ST.team ? hue(ST.team) : 250}" title="${esc(g.venue || '')}">
       <span class="s${hw ? ' w' : ''}"><span>${esc(short(g.h))}</span>${crestI(g.h, 22)}</span>
       <span class="m${f ? '' : ' up'}">${ph ? `<small>${esc(ph.r.replace('Semi-final', 'Semi'))} G${ph.g}</small>` : ''}${f ? `${g.hs}–${g.as}` : hm(g.time)}</span>
       <span class="s${f && !hw ? ' w' : ''}">${crestI(g.a, 22)}<span>${esc(short(g.a))}</span></span></a>`;

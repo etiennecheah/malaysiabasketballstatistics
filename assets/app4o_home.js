@@ -199,8 +199,8 @@ function hmHeroSide() {
   if (!g) return `<div class="td-feat td-none"><b>No fixtures published yet</b><span>New games show here as soon as an organiser lists them.</span></div>`;
   const c = COMP_BY_ID[g.cid], s = liveStart(g), r = hmRel(g);
   const side = (n, cls) => `<div class="td-side ${cls}">${hmMark(n, 72)}<b>${esc(hmTeamName(n))}</b></div>`;
-  return `<a class="td-feat" href="#/c/${g.cid}/schedule" style="--th:${teamBloom(g.h)};--ta:${teamBloom(g.a)}">
-    <div class="td-fk">${c ? compCrest(c, 20) : ''}${liveSexTag(g.cid)}<span>${esc(liveCompName(g.cid))}</span><em>Next game${r ? ' · ' + r : ''}</em></div>
+  return `<a class="td-feat" href="#/c/${g.cid}/${hasPreview(g) ? 'preview/' + g.mid : 'schedule'}" style="--th:${teamBloom(g.h)};--ta:${teamBloom(g.a)}">
+    <div class="td-fk">${c ? compCrest(c, 20) : ''}${liveSexTag(g.cid)}<span>${esc(liveCompName(g.cid))}</span><em>Next game${r ? ' · ' + r : ''}${hasPreview(g) ? ' · Preview →' : ''}</em></div>
     <div class="td-match">${side(g.h, 'h')}<div class="td-vs"><span>vs</span></div>${side(g.a, 'a')}</div>
     <div class="td-ff"><span class="td-when"><b>${esc(hmDayLabel(g))}${g.time ? ' · ' + esc(g.time) : ''}</b>${g.venue ? `<small>${esc(g.venue)}</small>` : ''}</span>
       <span class="td-cd" data-cdbox="${s}" aria-label="Countdown to tip-off">${hmCdBoxes(s - liveNow())}</span></div></a>`;
@@ -211,7 +211,7 @@ function hmRow(g, done) {
   const c = COMP_BY_ID[g.cid], hs = done ? g.hs : null, as = done ? g.as : null;
   const hw = done && +hs > +as, aw = done && +as > +hs;
   const t = (n, sc, w) => `<span class="td-tm${w ? ' w' : ''}${HM_TBD(n) ? ' tbd' : ''}">${hmMark(n, 26)}<span class="nm">${esc(hmTeamName(n))}</span>${done ? `<b>${sc == null ? '' : sc}</b>` : ''}</span>`;
-  const href = done ? (g.box ? `#/c/${g.cid}/box/${g.mid}` : `#/c/${g.cid}`) : `#/c/${g.cid}/schedule`;
+  const href = done ? (g.box ? `#/c/${g.cid}/box/${g.mid}` : `#/c/${g.cid}`) : `#/c/${g.cid}/${hasPreview(g) ? 'preview/' + g.mid : 'schedule'}`;
   return `<a class="td-row" href="${href}" title="${esc(liveCompName(g.cid))}">
     ${done ? '' : `<span class="td-t"><b>${esc((g.time || 'TBC').replace(/\s?(AM|PM)$/i, ''))}</b><small>${esc(((g.time || '').match(/AM|PM/i) || [''])[0])}</small></span>`}
     <span class="td-tms">${t(g.h, hs, hw)}${t(g.a, as, aw)}</span>

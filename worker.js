@@ -8,7 +8,7 @@
 // answer (a typo, a private page) still gets 404.html.
 
 const PLAYER_TABS = { overview: 'Overview', stats: 'Stats', log: 'Game log', adv: 'Advanced', splits: 'Splits', shots: 'Shot map', clips: 'Clips', report: 'Report' };
-const GAME_TABS = { box: 'Box Score', pbp: 'Play-by-play', manalysis: 'Team Analysis', shots: 'Shot Chart', postgame: 'Post Game Report', wp: 'Win Probability' };
+const GAME_TABS = { preview: 'Preview', box: 'Box Score', pbp: 'Play-by-play', manalysis: 'Team Analysis', shots: 'Shot Chart', postgame: 'Post Game Report', wp: 'Win Probability' };
 const TEAM_TABS = { overview: 'Overview', results: 'Results', players: 'Players', roster: 'Roster' };
 const SCHEDULE_TABS = { results: 'Results', upcoming: 'Upcoming' };
 const MBL_TABS = { games: 'Games', standings: 'Standings', leaders: 'Leaders', teams: 'Teams', players: 'Players', records: 'Records', milestones: 'Milestones', analysis: 'Analysis' };
@@ -100,14 +100,20 @@ async function answer(request, env) {
     return own(alias, b) ? moved(url, ['p', alias[b], c]) : null;
   }
   if (a === 'c' && n === 4 && own(GAME_TABS, c)) {
-    const res = c === 'box' ? null : await tab(['c', b, 'box', d], t => subject(t) + ' — ' + GAME_TABS[c]);
+    // a preview whose game has been played has no file any more: on to the box score
+    if (c === 'preview' && await page(env, url, ['c', b, 'box', d])) {
+      return Response.redirect(new URL(path(['c', b, 'box', d]) + url.search, url).href, 302);
+    }
+    // the box score of a game to be played is its preview; the other tabs borrow the box score page
+    const res = c === 'box' ? await tab(['c', b, 'preview', d], t => t) : await tab(['c', b, 'box', d], t => subject(t) + ' — ' + GAME_TABS[c]);
     return res || fixture(b, d, GAME_TABS[c]);
   }
   if ((a === 'watch' || a === 'live') && n === 2) {
     const { games } = await linkMap(env, url);
     if (!own(games, b)) return null;
     const cid = String(games[b][0]), label = a === 'watch' ? 'Watch' : 'Live';
-    return (await tab(['c', cid, 'box', b], t => subject(t) + ' — ' + label)) || fixture(cid, b, label);
+    return (await tab(['c', cid, 'box', b], t => subject(t) + ' — ' + label)) ||
+      (await tab(['c', cid, 'preview', b], t => subject(t) + ' — ' + label)) || fixture(cid, b, label);
   }
   if (a === 'c' && n === 4 && c === 'schedule' && own(SCHEDULE_TABS, d)) {
     return tab(['c', b, 'schedule'], t => subject(t) + ' — ' + SCHEDULE_TABS[d]);

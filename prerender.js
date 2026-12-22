@@ -69,6 +69,7 @@ const routes = vm.runInContext(`(() => {
     ['standings', 'schedule', 'teams', 'players', 'leaders'].forEach(t => r.push('c/' + c.id + '/' + t));
     c.teams.forEach(tid => r.push('c/' + c.id + '/team/' + tid));
     c.games.forEach(g => { if (g.box && BOXES.hasOwnProperty(g.mid)) r.push('c/' + c.id + '/box/' + g.mid); });
+    c.games.forEach(g => { if (hasPreview(g)) r.push('c/' + c.id + '/preview/' + g.mid); });   // games to be played
   });
   teamIndex().forEach(t => r.push('t/' + t.slug));
   cfIndex().forEach(f => r.push('cf/' + f.key));
