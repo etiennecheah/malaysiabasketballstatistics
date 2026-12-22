@@ -379,16 +379,33 @@ function livePid(cid, team, no, mid, name) {
 }
 /* Not on the source's roster page: a signing made during the season (Ray McCallum and Chris Vogt, Johor
    Southern Tigers, MBL 2026/27) is missing there for weeks, so his live line had no profile link and no photo.
-   He is found by name among those who played for the team in this competition, then among the players the
-   site has a portrait for. Two or more name words must agree and the match must be the only one. */
+   He is found by name among those who played for the team in this competition (two name words must agree, a
+   surname and an initial will do), then among everyone in the competition (a move between its teams: two
+   whole words). The match must be the only one. */
 const LIVE_JOINED = {};
-function liveNameBest(name, list) {
+// how far a feed name agrees with a site name: a word counts when equal, when one is the short form of the
+// other ("Chris" / "Christopher") or close in spelling (liveNameScore's rule); an initial ("C.") counts half.
+// Every word of the shorter name must agree, so two shared given names with different surnames ("Wei Hong
+// Liew" / "Wei Hong Choo") are no match.
+function liveWordsMeet(w, x) {
+  if (w.length === 1 || x.length === 1) return w[0] === x[0] ? 0.5 : 0;
+  return w === x || (Math.min(x.length, w.length) >= 3 && (x.startsWith(w) || w.startsWith(x)))
+    || (w.length >= 5 && x.length >= 5 && x.startsWith(w.slice(0, 4)) && x.endsWith(w.slice(-3))) ? 1 : 0;
+}
+function liveNameAgree(a, b) {
+  const A = liveNameWords(a), B = liveNameWords(b);
+  if (!A.length || !B.length) return 0;
+  const [S, L] = A.length <= B.length ? [A, B] : [B, A];
+  const each = S.map(w => Math.max(0, ...L.map(x => liveWordsMeet(w, x))));
+  return each.every(v => v > 0) ? each.reduce((n, v) => n + v, 0) : 0;
+}
+function liveNameBest(name, list, need) {
   let best = null, top = 0, tie = false;
   list.forEach(pid => {
-    const sc = liveNameScore(name, personName(pid));
+    const sc = liveNameAgree(name, personName(pid));
     if (sc > top) { top = sc; best = pid; tie = false; } else if (sc && sc === top && pid !== best) tie = true;
   });
-  return best && !tie && top >= 2 ? best : null;
+  return best && !tie && top >= need ? best : null;
 }
 function liveJoined(cid, T, name) {
   if (!name) return null;
@@ -399,10 +416,12 @@ function liveJoined(cid, T, name) {
     LIVE_JOINED[cid] = m;
   }
   const real = p => (PALIAS && PALIAS[p]) || p;
-  const hit = liveNameBest(name, LIVE_JOINED[cid][T] || []);
+  const hit = liveNameBest(name, [...new Set(LIVE_JOINED[cid][T] || [])], 1.5);
   if (hit) return real(hit);
-  const faces = liveNameBest(name, Object.keys(PHOTOS || {}));
-  return faces ? real(faces) : null;
+  // moved from another team of the same competition during the season: two whole name words, the only match
+  const all = [...new Set([].concat(...Object.values(LIVE_JOINED[cid]), ...Object.values((c && c.roster) || {}).map(rs => rs.map(r => r.pid))))];
+  const moved = liveNameBest(name, all, 2);
+  return moved ? real(moved) : null;
 }
 function livePlayer(cid, team, p, mid) {
   const pid = livePid(cid, team, p.no, mid, p.name);
