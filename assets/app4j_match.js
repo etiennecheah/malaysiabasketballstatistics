@@ -48,6 +48,8 @@ function matchInfo(cid, mid) {
   const hasBox = !!(b && b.p && b.p.length);
   const periods = (b && b.periods && b.periods.length) ? b.periods : (DB.pbpPer && DB.pbpPer[mid]);
   const tabs = [['box', 'Box Score', hasBox], ['pbp', 'Play-by-play', pbpOk], ['manalysis', 'Team Analysis', hasBox]];
+  // the Highlights tab, third, where there is a video of the game (app4jc_highlights.js)
+  if (HL.game(mid)) tabs.splice(2, 0, ['highlights', 'Highlights', true]);
   // the Shot chart tab only where the game has a chart (app4z_gameshots.js)
   if (typeof hasGameShots === 'function' && hasGameShots(cid, mid)) tabs.push(['shots', 'Shot Chart', true]);
   // the Post Game Report wherever the game is final with a play-by-play (app4zc_postgame.js)

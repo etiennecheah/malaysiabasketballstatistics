@@ -9,7 +9,7 @@ D = os.path.join(R, 'data')
 PARTS = ['app0_router.js', 'app1_core.js', 'app2_nav.js', 'app3_comp.js', 'app3b_family.js', 'app4_players.js',
          'app4b_profile.js', 'app4c_impact.js', 'app4d_radar.js', 'app4e_compare.js',
          'app4f_bpm.js', 'app4g_formulas.js', 'app4i_games.js',
-         'app4j_match.js', 'app4jb_playbyplay.js', 'app4k_teams.js', 'app4l_profile2.js', 'app4n_live.js', 'app4o_home.js', 'app4p_account.js', 'app4q_stats.js', 'app4r_news.js', 'app4s_watch.js', 'app4t_meta.js', 'app4u_shots.js', 'app4w_shot3d.js', 'app4x_cmpshots.js', 'app4y_cmplineups.js', 'app4z_gameshots.js', 'app4za_milestones.js', 'app4zb_records.js', 'app4zc_postgame.js', 'app4zr_wp.js', 'app4zs_preview.js', 'app4zd_wowy.js', 'app4ze_shift.js', 'app4zf_companion.js', 'app4v_report.js', 'app4zg_scout.js', 'app4zh_mbl.js', 'app4zi_mhero.js', 'app4zk_sghero.js', 'app4zq_ntxhero.js', 'app4zj_gamebox.js', 'app4zl_pdir.js', 'app4zm_help.js', 'app4zn_teampage.js', 'app4zo_lineups.js', 'app4zp_clutch.js', 'app6_phone.js', 'app6b_search.js', 'app6c_guide.js', 'app5_rest.js']
+         'app4j_match.js', 'app4jb_playbyplay.js', 'app4jc_highlights.js', 'app4k_teams.js', 'app4l_profile2.js', 'app4n_live.js', 'app4o_home.js', 'app4p_account.js', 'app4q_stats.js', 'app4r_news.js', 'app4s_watch.js', 'app4t_meta.js', 'app4u_shots.js', 'app4w_shot3d.js', 'app4x_cmpshots.js', 'app4y_cmplineups.js', 'app4z_gameshots.js', 'app4za_milestones.js', 'app4zb_records.js', 'app4zc_postgame.js', 'app4zr_wp.js', 'app4zs_preview.js', 'app4zd_wowy.js', 'app4ze_shift.js', 'app4zf_companion.js', 'app4v_report.js', 'app4zg_scout.js', 'app4zh_mbl.js', 'app4zi_mhero.js', 'app4zk_sghero.js', 'app4zq_ntxhero.js', 'app4zj_gamebox.js', 'app4zl_pdir.js', 'app4zm_help.js', 'app4zn_teampage.js', 'app4zo_lineups.js', 'app4zp_clutch.js', 'app6_phone.js', 'app6b_search.js', 'app6c_guide.js', 'app5_rest.js']
 
 NEWS_TYPES = ('signing', 'transfer', 'departure', 'injury', 'return', 'retirement', 'national', 'other')
 
@@ -128,6 +128,126 @@ def load_streams(payload):
     return out
 
 
+def load_videos(payload):
+    """data/videos.json: uploads of the SidelineHoopsMY YouTube channel. A video with "game" is shown on
+    that game's Highlights tab, one with "players" on those profiles, one with "skip" nowhere. A new upload
+    (added by autosync/videos.py with none of these) is matched here by its title: a local player's full
+    name, or "A vs B" with the upload date for the game. Anything unsure is left out.
+    Returns {"g": {match id: [[video id, title, date]]}, "p": {player id: [...]}}."""
+    import datetime, re
+    p = os.path.join(D, 'videos.json')
+    if not os.path.exists(p):
+        return {}
+    try:
+        rows = json.load(open(p, encoding='utf-8')).get('videos', [])
+    except ValueError as e:
+        raise SystemExit('data/videos.json is not valid JSON: %s' % e)
+    persons, palias = payload['persons'], payload.get('palias') or {}
+    games = [(g, c) for c in payload['comps'] for g in c['games']]
+    known = {g['mid'] for g, _ in games}
+    words = lambda s: re.sub(r'[^a-z0-9]+', ' ', str(s).lower()).split()
+
+    # local players: on a roster, and not listed with another nationality only (waived imports have no roster)
+    nats, rostered = {}, set()
+    for c in payload['comps']:
+        for roster in (c.get('roster') or {}).values():
+            for r in roster or []:
+                pid = palias.get(r['pid'], r['pid'])
+                rostered.add(pid)
+                if r.get('nat'):
+                    nats.setdefault(pid, set()).add(r['nat'])
+    local = {pid: words(name) for pid, name in persons.items()
+             if pid not in palias and pid in rostered and ('MAS' in nats[pid] if pid in nats else True)}
+    pair_count = {}
+    for n in local.values():
+        for pair in set(zip(n, n[1:])):
+            pair_count[pair] = pair_count.get(pair, 0) + 1
+
+    def players_for(title):
+        t = words(title)
+        pairs = set(zip(t, t[1:]))
+        found = {}
+        for pid, n in local.items():
+            k = len(n)
+            if k < 2:
+                continue
+            if k == 2:
+                hit = tuple(n) in pairs or tuple(n[::-1]) in pairs
+            else:          # all the names side by side, in any order
+                hit = any(sorted(t[i:i + k]) == sorted(n) for i in range(len(t) - k + 1))
+                if not hit and k > 3:      # a long name is often cut to its first two, if nobody else has them
+                    hit = tuple(n[:2]) in pairs and pair_count[tuple(n[:2])] == 1
+            if hit:
+                found.setdefault(tuple(sorted(n)), []).append(pid)
+        return [v[0] for v in found.values() if len(v) == 1]     # two people of one name: not guessed
+
+    def game_for(title, date):
+        sides = None
+        for part in title.split('|'):
+            s = re.split(r'\s+vs\.?\s+', part.strip(), flags=re.I)
+            if len(s) == 2:
+                sides = [' '.join(words(x)) for x in s]
+                break
+        if not sides or not all(sides):
+            return ''
+        try:      # played on the day of the upload or up to 4 days before: a rematch a week on stays apart
+            first = (datetime.date.fromisoformat(date) - datetime.timedelta(days=4)).isoformat()
+        except ValueError:
+            return ''
+        years = re.findall(r'\b20\d\d\b', title)
+        female, said = {'girls', 'women', 'womens'}, set(words(title))
+        women = True if said & (female | {'w'}) else False if said & {'boys', 'men', 'mens'} else None
+
+        def fit(team, side):          # 2 the same name, 1 nearly ("Deer" for "Deers", "Selangor" for "Selangor 1")
+            t = ' '.join(words(team))
+            return 2 if t == side else 1 if ' ' in side and (t.startswith(side) or side.startswith(t)) else 0
+
+        hits = []
+        for g, c in games:
+            when = str(g.get('date') or '')
+            if g.get('st') != 'COMPLETE' or not first <= when <= date:
+                continue
+            score = max(min(fit(g['h'], a), fit(g['a'], b)) for a, b in (sides, sides[::-1]))
+            comp = '%s %s %s' % (c.get('label') or '', c.get('name') or '', when[:4])
+            if score and all(y in comp for y in years) and women in (None, bool(female & set(words(comp)))):
+                hits.append((score, when, g['mid'], c['id']))
+        if len({h[3] for h in hits}) != 1:      # none, or two events with these names (boys and girls): unsure
+            return ''
+        best = max(h[:2] for h in hits)
+        top = [h[2] for h in hits if h[:2] == best]
+        return top[0] if len(top) == 1 else ''
+
+    g_out, p_out, loose = {}, {}, []
+    for r in rows:
+        vid, title, date = str(r.get('id') or ''), str(r.get('title') or ''), str(r.get('date') or '')
+        if r.get('skip') or not re.fullmatch(r'[A-Za-z0-9_-]{11}', vid):
+            continue
+        mid, pids = str(r.get('game') or ''), [str(x) for x in r.get('players') or []]
+        if not mid and not pids:
+            if re.search(r'full\s+(game\s+)?highlights', title, re.I):
+                mid = game_for(title, date)
+                pids = [] if mid else players_for(title)
+            else:
+                pids = players_for(title)
+                mid = '' if pids else game_for(title, date)
+            if not pids and not mid:
+                loose.append(title)
+        if mid in known:
+            g_out.setdefault(mid, []).append([vid, title, date])
+        for pid in pids:
+            pid = palias.get(pid, pid)
+            if pid in persons:
+                p_out.setdefault(pid, []).append([vid, title, date])
+    for v in g_out.values():     # the full game first, then the newest
+        v.sort(key=lambda x: x[2], reverse=True)
+        v.sort(key=lambda x: 'full' not in x[1].lower())
+    for v in p_out.values():
+        v.sort(key=lambda x: x[2], reverse=True)
+    print('videos: %d games, %d players%s' % (len(g_out), len(p_out),
+                                              (' | not matched: ' + '; '.join(loose)) if loose else ''))
+    return {'g': g_out, 'p': p_out}
+
+
 def main():
     css = open(os.path.join(A, 'style.css')).read()
     payload = json.load(open(os.path.join(D, 'site_data.json')))
@@ -222,6 +342,8 @@ def main():
         payload['caps'] = caps
     # the Watch page: which YouTube video shows which game (data/streams.json, hand-kept)
     payload['streams'] = load_streams(payload)
+    # highlight videos on games and profiles (data/videos.json)
+    payload['videos'] = load_videos(payload)
     # the FIBA wordmark doubles as the competition mark for FIBA events
     if payload.get('logos', {}).get('fiba'):
         payload.setdefault('complogos', {})['fiba'] = payload['logos']['fiba']

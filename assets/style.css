@@ -9550,3 +9550,33 @@ html.app .px-up{ left:18px; }
   .px-strip-a .px-btn{ flex:1; }
 }
 .px-player.px-still.on{ animation:none; }
+
+/* ---------- highlights: YouTube videos on a game and on a player's profile (app4jc_highlights.js) ---------- */
+.hl{ width:100%; max-width:1080px; margin:0 auto; padding:14px; box-sizing:border-box; }
+.hl-screen{ position:relative; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#000; }
+.hl-screen iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.hl-bar{ display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:14px 2px 2px; }
+.hl-now{ min-width:0; }
+.hl-title{ margin:0; font-size:16px; line-height:1.4; font-weight:700; letter-spacing:0; text-transform:none; color:var(--text); overflow-wrap:anywhere; }
+.hl-sub{ margin:6px 0 0; font-size:13px; line-height:1.5; color:var(--text-muted); }
+.hl-yt{ flex:none; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--border); border-radius:100px; font-size:13px; font-weight:600; color:var(--text); white-space:nowrap; }
+.hl-yt:hover{ border-color:var(--text-faint); text-decoration:none; }
+.hl-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:18px 14px; margin-top:16px; padding-top:16px; border-top:1px solid var(--hair); }
+.hl-card{ display:flex; flex-direction:column; gap:9px; padding:0; border:0; background:none; font:inherit; color:var(--text); text-align:left; cursor:pointer; min-width:0; }
+.hl-thumb{ display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:var(--surface-alt); outline:2px solid transparent; outline-offset:2px; }
+.hl-thumb img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s ease; }
+.hl-card:hover .hl-thumb img{ transform:scale(1.04); }
+.hl-card.on .hl-thumb{ outline-color:var(--accent-2); }
+.hl-card-text{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.hl-card b{ font-size:13px; line-height:1.4; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.hl-card small{ font-size:12px; color:var(--text-muted); }
+@media (max-width:600px){
+  .hl{ padding:8px; }
+  .hl-screen{ border-radius:8px; }
+  .hl-bar{ flex-direction:column; gap:12px; padding:12px 4px 4px; }
+  .hl-title{ font-size:15px; }
+  .hl-list{ grid-template-columns:minmax(0, 1fr); gap:12px; margin-top:12px; padding-top:12px; }
+  .hl-card{ flex-direction:row; align-items:center; gap:12px; }
+  .hl-thumb{ width:124px; flex:none; border-radius:8px; }
+}
+@media (prefers-reduced-motion:reduce){ .hl-thumb img{ transition:none; } }

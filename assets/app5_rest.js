@@ -96,6 +96,7 @@ function renderBox(cid, mid) {
 // In-page state changes (expanding a tier, switching stat mode) re-render
 // through the router but must not throw the reader back to the top.
 function softRoute() {
+  if (typeof HL !== 'undefined' && HL.watching()) return;   // not under a video being watched (app4jc_highlights.js)
   const y = window.scrollY;
   route();
   window.scrollTo(0, y);

@@ -628,10 +628,13 @@ function renderPlayer(pid, tab) {
   if (pvcHas(pid) || (tab === 'clips' && PVC.state !== 'done')) tabs = tabs.concat([['clips', 'Clips']]);
   // the Report tab, for every player with a line that has minutes
   if (typeof rpHas === 'function' && rpHas(pid)) tabs = tabs.concat([['report', 'Report']]);
+  // the Highlights tab, second, for players with a video of their own (app4jc_highlights.js)
+  const vids = HL.player(pid);
+  if (vids) tabs = [tabs[0], ['highlights', 'Highlights'], ...tabs.slice(1)];
   if (!tabs.some(x => x[0] === tab)) tab = 'overview';
   const d = pvData(pid);
   const t = d.tiers.find(x => x.key === heroTierFor(pid, d.tiers)) || null;
-  const body = tab === 'report' ? rpTab(pid) : tab === 'clips' ? pvcTab(pid, d) : tab === 'shots' ? smTab(pid) : tab === 'stats' ? pvStats(pid, d, t) : tab === 'log' ? pvLog(pid, d) : tab === 'adv' ? pvAdv(pid, d, t) : tab === 'splits' ? pvSplits(pid, d) : pvOverview(pid, d);
+  const body = tab === 'highlights' ? HL.view(vids) : tab === 'report' ? rpTab(pid) : tab === 'clips' ? pvcTab(pid, d) : tab === 'shots' ? smTab(pid) : tab === 'stats' ? pvStats(pid, d, t) : tab === 'log' ? pvLog(pid, d) : tab === 'adv' ? pvAdv(pid, d, t) : tab === 'splits' ? pvSplits(pid, d) : pvOverview(pid, d);
   // Advanced, Splits, Shot map and Report need a free account (update-152, accWall in app4p_account.js)
   const PV_WALL = { adv: 'Advanced stats', splits: 'Splits', shots: 'the Shot map', report: 'the Report' };
   const shown = PV_WALL[tab] && typeof accWall === 'function' ? accWall(body, PV_WALL[tab]) : body;

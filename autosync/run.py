@@ -380,6 +380,12 @@ def main():
         for key, f in state['fail'].items():
             if key != 'build':
                 f['next'] = 0
+    # new uploads on the YouTube channel go into data/videos.json first, so that the fingerprint sees them
+    try:
+        import videos
+        videos.refresh(log)
+    except Exception as e:           # never a reason to stop the sync
+        log('videos: %s' % e)
     fp = fingerprint()
     force = os.environ.get('FORCE') == 'true'
     built = os.environ.get('BUILT') or ''

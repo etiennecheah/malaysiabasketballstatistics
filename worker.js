@@ -7,8 +7,8 @@
 // the tab's own title and address, and the app then draws the tab from the address. What it cannot
 // answer (a typo, a private page) still gets 404.html.
 
-const PLAYER_TABS = { overview: 'Overview', stats: 'Stats', log: 'Game log', adv: 'Advanced', splits: 'Splits', shots: 'Shot map', clips: 'Clips', report: 'Report' };
-const GAME_TABS = { preview: 'Preview', box: 'Box Score', pbp: 'Play-by-play', manalysis: 'Team Analysis', shots: 'Shot Chart', postgame: 'Post Game Report', wp: 'Win Probability' };
+const PLAYER_TABS = { overview: 'Overview', stats: 'Stats', log: 'Game log', adv: 'Advanced', splits: 'Splits', shots: 'Shot map', clips: 'Clips', report: 'Report', highlights: 'Highlights' };
+const GAME_TABS = { preview: 'Preview', box: 'Box Score', pbp: 'Play-by-play', manalysis: 'Team Analysis', shots: 'Shot Chart', postgame: 'Post Game Report', wp: 'Win Probability', highlights: 'Highlights' };
 const TEAM_TABS = { overview: 'Overview', results: 'Results', players: 'Players', roster: 'Roster' };
 const SCHEDULE_TABS = { results: 'Results', upcoming: 'Upcoming' };
 const MBL_TABS = { games: 'Games', standings: 'Standings', leaders: 'Leaders', teams: 'Teams', players: 'Players', records: 'Records', milestones: 'Milestones', analysis: 'Analysis' };

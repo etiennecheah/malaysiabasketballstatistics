@@ -84,6 +84,12 @@ function hsMeta(hash) {
       return page(g.h + sc + g.a + ' — Post Game Report', 'Post game report of ' + g.h + sc + g.a + ', ' + label + (g.date ? ', ' + hsMetaDate(g) : '') +
         ': key insights, game flow and runs, four factors, shot zones, box scores, advanced numbers and lineups. Download it as a PDF.', { index: false });
     }
+    if (sub === 'highlights' && parts[3]) {
+      const g = GAME_BY_MID[parts[3]];
+      if (!g || g.cid !== c.id) return page('Highlights', label, { index: false });
+      const sc = (g.hs !== undefined && g.hs !== null && g.hs !== '') ? ' ' + g.hs + '–' + g.as + ' ' : ' v ';
+      return page(g.h + sc + g.a + ' — Highlights', 'Video highlights of ' + g.h + sc + g.a + ', ' + label + (g.date ? ', ' + hsMetaDate(g) : '') + '.', { index: false });
+    }
     if (sub === 'pbp' && parts[3]) {
       const g = GAME_BY_MID[parts[3]];
       if (!g || g.cid !== c.id) return page('Play-by-play', label, { index: false });
