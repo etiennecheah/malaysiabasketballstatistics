@@ -124,7 +124,7 @@ function accInit() { return ACC_INIT || (ACC_INIT = accB().init(accOnAuth).catch
 
 async function accOnAuth(u) {
   if (!u) {
-    Object.assign(ACC, { state: 'out', user: null, me: null, claim: null, edit: null, admin: false, adm: null, form: null });
+    Object.assign(ACC, { state: 'out', user: null, me: null, claim: null, edit: null, admin: false, adm: null, form: null, tab: '', reports: undefined });
     accFlag(false); accRedraw(); return;
   }
   ACC.user = u; ACC.state = 'loading'; ACC.mineAt = Date.now(); accFlag(true);
@@ -289,7 +289,7 @@ function accDrawModal() {
   let el = document.getElementById('acc-modal');
   if (!ACC.modal) { if (el) el.remove(); document.documentElement.classList.remove('acc-lock'); return; }
   if (!el) { el = document.createElement('div'); el.id = 'acc-modal'; el.className = 'acc-ov'; document.body.appendChild(el); }
-  el.innerHTML = `<div class="acc-dlg ${ACC.modal.kind === 'claim' ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="acc-dt">${accModalBody(ACC.modal)}</div>`;
+  el.innerHTML = `<div class="acc-dlg ${/^(claim|clips)$/.test(ACC.modal.kind) ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="acc-dt">${accModalBody(ACC.modal)}</div>`;
   document.documentElement.classList.add('acc-lock');
   const f = el.querySelector('[data-autofocus]'); if (f) f.focus();
 }
@@ -384,6 +384,25 @@ function accModalBody(m) {
   if (m.kind === 'ask') {
     return `<h2 id="acc-dt">${esc(m.title)}</h2><p>${esc(m.text)}</p>${accErrLine(m)}
       <div class="acc-acts"><button type="button" class="acc-btn big ${m.danger ? 'danger' : ''}" data-acc="ask-yes"${accBusy(m)}>${esc(m.yes)}</button><button type="button" class="acc-link" data-acc="close" data-autofocus>Cancel</button></div>`;
+  }
+  if (m.kind === 'clips') {
+    return `<div class="me-dlg-h"><h2 id="acc-dt">${esc(PERSONS[m.pid])}</h2><button type="button" class="acc-x" data-acc="close" aria-label="Close" data-autofocus>×</button></div>
+      <video id="acc-vid" class="me-vid" controls playsinline preload="metadata"></video>
+      <div class="me-line"><span id="acc-cap"></span><span id="acc-n"></span></div>
+      <div class="me-acts"><button type="button" class="acc-btn line" data-acc="clip-prev">‹ Previous</button><button type="button" class="acc-btn" data-acc="clip-next">Next ›</button></div>`;
+  }
+  if (m.kind === 'report') {
+    return `<h2 id="acc-dt">Report a mistake</h2>
+      <label class="acc-f"><span>Which game?</span><select data-accf="m.mid">${m.games.map(([v, t]) => `<option value="${esc(v)}" ${v === m.mid ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+      <label class="acc-f"><span>What is wrong?</span><select data-accf="m.what">${ACC_WRONG.map(w => `<option ${w === m.what ? 'selected' : ''}>${esc(w)}</option>`).join('')}</select></label>
+      <label class="acc-f"><span>Tell us more</span><textarea rows="4" maxlength="600" data-accf="m.text" placeholder="For example: #3 had 5 rebounds, not 4." data-autofocus>${esc(m.text)}</textarea></label>
+      ${accErrLine(m)}
+      <div class="acc-acts"><button type="button" class="acc-btn big" data-acc="report-send"${accBusy(m)}>${m.busy ? 'Sending…' : 'Send report'}</button><button type="button" class="acc-link" data-acc="close">Cancel</button></div>`;
+  }
+  if (m.kind === 'card') {
+    return `<h2 id="acc-dt">Your stat card</h2>
+      ${m.url ? `<img class="me-cardimg" src="${m.url}" alt="Your stat card">` : m.err ? '' : '<p>Drawing your card…</p>'}${accErrLine(m)}
+      <div class="acc-acts">${m.url ? `<a class="acc-btn big" href="${m.url}" download="hoopstats-card.png">Save image</a>` : ''}${m.share ? '<button type="button" class="acc-btn line" data-acc="card-share">Share</button>' : ''}<button type="button" class="acc-link" data-acc="close">Close</button></div>`;
   }
   return '';
 }
@@ -488,6 +507,298 @@ function accTeamGames(t) {
 }
 const accWL = x => `<b class="${x.own > x.opp ? 'w' : 'l'}">${x.own > x.opp ? 'W' : 'L'} ${x.own}–${x.opp}</b>`;
 function accShell(head, body) { return `<div class="acc-pg">${head}<div class="page acc-page">${body}</div></div>`; }
+
+/* ---- what the cards are made of ------------------------------------------ */
+// the MBL clubs' colours as the MBL page draws them; any other team gets its badge's colour
+const ACC_HUE = { 'ns matrix deers': 45, 'kl titans': 122, 'penang sunrise youngsters': 4, 'johor southern tigers': 216, 'selangor hornbills': 16, 'sarawak cola warriors': 30, 'putrajaya parkcity heat': 20 };
+const accLow = s => String(s || '').toLowerCase();
+const accTint = team => { const h = ACC_HUE[accLow(team)]; return h != null ? `oklch(45% 0.13 ${h})` : team ? teamColor(team) : 'oklch(45% 0.13 262)'; };
+const accFace = (pid, cls) => PHOTOS[pid] ? `<img class="${cls}" src="${PHOTOS[pid]}" alt="">` : `<span class="${cls} me-ini">${esc(initials(PERSONS[pid] || ''))}</span>`;
+// a player's season lines, newest first
+const accRows = pid => (CAREER[pid] || []).filter(r => hasStats(r.p) && r.p.g).sort((a, b) => (b.c.year || 0) - (a.c.year || 0) || (b.c.start || '').localeCompare(a.c.start || ''));
+function accAvg(p) {
+  const g = +p.g || 0, per = v => g && has(v) ? +v / g : null;
+  const reb = has(p.reb) ? p.reb : has(p.oreb) || has(p.dreb) ? (+p.oreb || 0) + (+p.dreb || 0) : null;
+  return { g, ppg: per(p.pts), rpg: per(reb), apg: per(p.ast) };
+}
+const accNum = v => v == null ? '—' : v.toFixed(1);
+const accVal = v => has(v) ? v : '—';
+function accTeamOf(pid) { const x = accLatest(pid); if (x) return x.l.team; const r = accRows(pid)[0]; return (r && r.p.team) || ''; }
+// a player's last n box score lines, oldest first
+function accLog(pid, n) {
+  return (BOX_BY_PID[pid] || []).map(m => GAME_BY_MID[m]).filter(g => g && g.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, n)
+    .map(g => { const b = getBox(g.mid), l = b && b.p.find(x => x.pid === pid); return l ? { g, l } : null; }).filter(Boolean).reverse();
+}
+function accSpark(log) {
+  const v = log.map(o => +o.l.pts || 0), hi = Math.max(1, ...v), X = i => (i * 96 / (v.length - 1)).toFixed(1), Y = y => (30 - y / hi * 26).toFixed(1);
+  return `<svg viewBox="0 0 96 34" role="img" aria-label="Points in the last ${v.length} games: ${v.join(', ')}"><title>${v.join(' · ')}</title><polyline points="${v.map((y, i) => X(i) + ',' + Y(y)).join(' ')}"/><circle cx="96" cy="${Y(v[v.length - 1])}" r="4"/></svg>`;
+}
+function accPlayerCard(pid) {
+  const x = accLatest(pid), team = x ? x.l.team : accTeamOf(pid), log = x ? accLog(pid, 6) : [];
+  return `<article class="acc-card me-p" style="--tint:${accTint(team)}">
+    <div class="me-p-h">${accFace(pid, 'me-ph')}<div><a href="#/p/${pid}">${esc(PERSONS[pid])}</a><span>${esc(pvCase(team) || '')}</span></div></div>
+    ${x ? `<div class="me-line"><a href="#/c/${x.g.cid}/box/${x.g.mid}">${accWL(x)} vs ${esc(x.oppName)}</a><span>${pvDay(x.g.date, false)}</span></div>
+    <div class="me-big"><div><b>${accVal(x.l.pts)}</b><span>PTS</span></div><div><b>${accVal(pvReb(x.l))}</b><span>REB</span></div><div><b>${accVal(x.l.ast)}</b><span>AST</span></div>
+      ${log.length > 1 ? `<div class="me-spark">${accSpark(log)}<span>Points, last ${log.length}</span></div>` : ''}</div>`
+      : '<div class="me-line"><span>No box score yet</span></div>'}
+    <div class="me-acts">${pvcHas(pid) ? `<button type="button" class="acc-btn" data-acc="clips" data-pid="${pid}">▶ Watch clips</button>` : ''}
+      ${x ? `<a class="acc-btn line" href="#/c/${x.g.cid}/box/${x.g.mid}">Box score</a>` : `<a class="acc-btn line" href="#/p/${pid}">View profile</a>`}</div></article>`;
+}
+// the next game of a followed team, or of a followed player's team in the competition that player is in
+function accNextGame(teams, players) {
+  const any = new Set(); teams.forEach(t => t.names.forEach(n => any.add(accLow(n))));
+  const own = new Set(); players.forEach(pid => { const x = accLatest(pid); if (x) own.add(x.g.cid + '|' + accLow(x.l.team)); });
+  if (!any.size && !own.size) return null;
+  return hmUpcoming().find(g => [g.h, g.a].some(n => any.has(accLow(n)) || own.has(g.cid + '|' + accLow(n)))) || null;
+}
+function accCountHtml(at) {
+  let s = Math.max(0, Math.floor((at - liveNow()) / 1000));
+  const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600;
+  return [[d, 'DAYS'], [h, 'HRS'], [Math.floor(s / 60), 'MIN'], [s % 60, 'SEC']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><span>${l}</span></div>`).join('');
+}
+function accCountTick() {
+  const els = document.querySelectorAll('[data-acccount]');
+  if (!els.length) { clearInterval(ACC.countT); ACC.countT = 0; return; }
+  els.forEach(el => { el.innerHTML = accCountHtml(+el.dataset.acccount); });
+}
+function accNextCard(g) {
+  const at = liveStart(g), side = n => `<div>${crest(n, 56)}<span>${esc(pvCase(n))}</span></div>`;
+  return `<section class="acc-card me-next"><div class="me-k"><span>Your next game</span><span>${esc(pvcTname(g.cid))}</span></div>
+    <div class="me-vs">${side(g.h)}<em>VS</em>${side(g.a)}</div>
+    <div class="me-when"><b>${esc(hmDate(g, true))}${g.time ? ' · ' + esc(g.time) : ''}</b>${g.venue ? `<span>${esc(g.venue)}</span>` : ''}</div>
+    ${at && at > liveNow() ? `<div class="me-count" data-acccount="${at}" aria-label="Time to tip-off">${accCountHtml(at)}</div>` : ''}
+    <a class="acc-btn line" href="#/c/${g.cid}/preview/${g.mid}">Game preview</a></section>`;
+}
+// a team's results in the competition of its latest game: won, lost and the last five
+function accRecord(t, last) {
+  if (!last) return null;
+  const N = new Set([...t.names].map(accLow)), cid = last.g.cid;
+  const res = hmCompleted().filter(g => g.cid === cid && (N.has(accLow(g.h)) || N.has(accLow(g.a))) && has(g.hs) && has(g.as))
+    .map(g => (N.has(accLow(g.h)) ? +g.hs > +g.as : +g.as > +g.hs) ? 'W' : 'L');
+  return res.length ? { w: res.filter(r => r === 'W').length, l: res.filter(r => r === 'L').length, form: res.slice(0, 5).reverse(), comp: pvcTname(cid) } : null;
+}
+function accTeamRow(t, remove) {
+  const x = accTeamGames(t), r = remove ? null : accRecord(t, x.last), n = x.next;
+  return `<div class="me-team">${crest(t.name, 44)}<div><a href="#/t/${encodeURIComponent(t.slug)}">${esc(t.name)}</a>
+      <span>${n ? `Next: ${esc(hmDate(n.g, true))} vs ${esc(n.oppName)}` : x.last ? `Last: ${accWL(x.last)} vs ${esc(x.last.oppName)}` : 'No games yet'}</span></div>
+    ${remove ? `<button type="button" class="acc-x" data-acc="fav" data-kind="t" data-id="${esc(t.slug)}" aria-label="Remove ${esc(t.name)} from my teams">×</button>`
+      : r ? `<div class="me-rec" title="${esc(r.comp)}"><b>${r.w}–${r.l}</b><div class="me-form" aria-label="Last ${r.form.length}: ${r.form.join(' ')}">${r.form.map(f => `<i class="${f}"></i>`).join('')}</div></div>` : '<div></div>'}</div>`;
+}
+function accClaimCard(c) {
+  const nm = esc(PERSONS[c.pid] || c.name || ''), link = `<a href="#/p/${esc(c.pid)}">${nm}</a>`;
+  const e = ACC.edit && ACC.edit.pid === c.pid ? ACC.edit : null;
+  return c.status === 'approved' ? `<section class="acc-card acc-mine"><div class="acc-mine-h">${PHOTOS[c.pid] ? `<img src="${PHOTOS[c.pid]}" alt="">` : `<span class="acc-av lg">${esc(initials(c.name || ''))}</span>`}
+        <div><span class="acc-ver">${accTick}Verified player</span><h2>${link}</h2></div></div>
+      ${e ? `<p class="acc-state ${e.status}">${e.status === 'pending' ? 'Your changes sent on ' + accDay(e.createdAt) + ' are waiting for approval.'
+        : e.status === 'approved' ? 'Your last changes were approved' + (e.of && e.applied < e.of ? ' in part (' + e.applied + ' of ' + e.of + ')' : '') + '.'
+        : 'Your last changes were not approved.'}${e.note ? ' Note from HoopStatsMY: “' + esc(e.note) + '”' : ''}</p>` : ''}
+      <div class="acc-acts"><a class="acc-btn" href="#/me/edit">Edit my profile</a><a class="acc-btn line" href="#/p/${esc(c.pid)}">View public profile</a></div></section>`
+    : c.status === 'pending' ? `<section class="acc-card acc-mine"><span class="acc-pill wait">Claim pending</span><h2>${link}</h2>
+      <p>Send the code <b class="acc-mono">${esc(c.code)}</b> to <b>@${ACC_IG}</b> on Instagram from <b>@${esc(c.igId)}</b>. We check every claim by hand.</p>
+      <div class="acc-acts"><button type="button" class="acc-btn" data-acc="pending">Show the steps</button></div></section>`
+    : `<section class="acc-card acc-mine"><span class="acc-pill no">${c.status === 'revoked' ? 'Verification removed' : 'Claim not approved'}</span><h2>${link}</h2>
+      <p>${c.note ? 'Note from HoopStatsMY: “' + esc(c.note) + '”' : 'HoopStatsMY could not confirm this claim.'} You can clear it and claim again.</p>
+      <div class="acc-acts"><button type="button" class="acc-btn line" data-acc="claim-clear">Clear this claim</button></div></section>`;
+}
+const accAdminCard = () => ACC.admin ? `<section class="acc-card acc-adm"><h2>Admin</h2><p>Accounts, claims, profile changes and mistake reports.</p><a class="acc-btn" href="#/admin">Open the admin page</a></section>` : '';
+const accCtaCard = () => `<section class="acc-card acc-cta"><h2>Are you a player?</h2><ol class="me-steps"><li>Open your profile and claim it</li><li>Send your code on Instagram</li><li>Add your bio, links and stat card</li></ol><a class="acc-btn" href="#/players">Find my profile</a></section>`;
+const accReportCard = () => `<section class="acc-card"><h2>Spot a wrong number?</h2>${ACC.reports
+  ? '<p>Tell us which game. We check it within 48 hours.</p><button type="button" class="acc-btn line" data-acc="report">Report a mistake</button>'
+  : `<p>Message us the game and what is wrong. We check it within 48 hours.</p><a class="acc-btn line" href="https://www.instagram.com/${ACC_IG}/" target="_blank" rel="noopener">Message @${ACC_IG} ↗</a>`}</section>`;
+// Mistake reports and the news switch need the newer database rules (the reports collection, users.news):
+// both show once the database lets this account read its own reports, and stay away until then
+function accProbeReports() {
+  if (ACC.reports !== undefined || !ACC.user) return;
+  ACC.reports = null;
+  const uid = ACC.user.uid, mine = () => ACC.user && ACC.user.uid === uid;
+  accB().list('reports', { where: ['uid', uid], limit: 1 }).then(() => { if (mine()) { ACC.reports = true; if (accOnPage(/^#\/me\b/)) accRedraw(); } }, () => { if (mine()) ACC.reports = false; });
+}
+const accNewRules = () => !!(ACC.reports || (ACC.adm && ACC.adm.reports));
+
+/* ---- the tabs ------------------------------------------------------------ */
+function accHomeTab(players, teams, c) {
+  const next = accNextGame(teams, players);
+  return `<div class="acc-cols"><div class="acc-main">${c && c.status !== 'approved' ? accClaimCard(c) : ''}
+      <section class="acc-sec"><div class="acc-sec-h"><h2>Your players</h2>${players.length ? '<button type="button" class="acc-link" data-acc="me-tab" data-tab="follow">Manage</button>' : '<a href="#/players">Add a player</a>'}</div>
+      ${players.length ? `<div class="me-players">${players.map(accPlayerCard).join('')}</div>` : '<div class="acc-empty">No players yet. Open any <a href="#/players">player</a> and press “☆ Add to my players”.</div>'}</section></div>
+    <aside class="acc-side">${accAdminCard()}${next ? accNextCard(next) : ''}
+      <section class="acc-card"><div class="acc-sec-h"><h2>Your teams</h2><a href="#/teams">Add a team</a></div>${teams.length ? teams.map(t => accTeamRow(t)).join('') : '<div class="acc-empty">Open any <a href="#/teams">team</a> and press “☆ Add to my teams”.</div>'}</section>
+      ${c ? '' : accCtaCard()}${accReportCard()}</aside></div>`;
+}
+// two saved players, in the newest competition they both played
+function accCmpCard(a, b) {
+  const rb = accRows(b), ids = new Set(rb.map(r => r.c.id)), ra = accRows(a).find(r => ids.has(r.c.id));
+  const A = ra && accAvg(ra.p), B = ra && accAvg(rb.find(r => r.c.id === ra.c.id).p);
+  const row = (l, x, y) => { const hi = Math.max(x || 0, y || 0, 1);
+    return `<div class="me-row"><b>${accNum(x)}</b><span class="me-bar l"><i class="${(x || 0) >= (y || 0) ? 'best' : ''}" style="width:${(x || 0) / hi * 100}%"></i></span><span>${l}</span><span class="me-bar"><i class="${(y || 0) >= (x || 0) ? 'best' : ''}" style="width:${(y || 0) / hi * 100}%"></i></span><b>${accNum(y)}</b></div>`; };
+  return `<article class="acc-card me-cmp"><div class="me-cmp-h"><a href="#/p/${a}">${esc(PERSONS[a])}</a><em>VS</em><a href="#/p/${b}">${esc(PERSONS[b])}</a></div>
+    ${ra ? `<p class="acc-fine">${esc(pvcTname(ra.c.id))} · per game</p>${row('PTS', A.ppg, B.ppg)}${row('REB', A.rpg, B.rpg)}${row('AST', A.apg, B.apg)}` : '<p class="acc-fine">They have no competition in common.</p>'}
+    <div class="acc-foot"><a href="#/compare/${a}/${b}">Open comparison</a><button type="button" class="acc-link danger" data-acc="cmp" data-a="${a}" data-b="${b}">Remove</button></div></article>`;
+}
+function accFollowTab(players, teams, cmps) {
+  const card = pid => { const r = accRows(pid)[0], v = r && accAvg(r.p), team = accTeamOf(pid);
+    return `<article class="acc-card me-p" style="--tint:${accTint(team)}"><div class="me-p-h">${accFace(pid, 'me-ph')}<div><a href="#/p/${pid}">${esc(PERSONS[pid])}</a><span>${esc(pvCase(team) || '')}</span></div>
+      <button type="button" class="acc-x" data-acc="fav" data-kind="p" data-id="${pid}" aria-label="Remove ${esc(PERSONS[pid])} from my players">×</button></div>
+      ${v ? `<div class="me-line"><span>${esc(pvcTname(r.c.id))} · ${v.g} game${v.g === 1 ? '' : 's'}</span></div><div class="me-big"><div><b>${accNum(v.ppg)}</b><span>PPG</span></div><div><b>${accNum(v.rpg)}</b><span>RPG</span></div><div><b>${accNum(v.apg)}</b><span>APG</span></div></div>` : ''}</article>`; };
+  return `<section class="acc-sec"><div class="acc-sec-h"><h2>Players you follow</h2><a href="#/players">Add a player</a></div>${players.length ? `<div class="me-players three">${players.map(card).join('')}</div>` : '<div class="acc-empty">You follow no players yet.</div>'}</section>
+    <section class="acc-sec"><div class="acc-sec-h"><h2>Teams</h2><a href="#/teams">Add a team</a></div>${teams.length ? `<div class="acc-card me-teams">${teams.map(t => accTeamRow(t, true)).join('')}</div>` : '<div class="acc-empty">You follow no teams yet.</div>'}</section>
+    <section class="acc-sec"><div class="acc-sec-h"><h2>Saved comparisons</h2><a href="#/compare">New comparison</a></div>${cmps.length ? `<div class="me-players">${cmps.map(([a, b]) => accCmpCard(a, b)).join('')}</div>` : '<div class="acc-empty">Nothing saved yet. On the <a href="#/compare">Compare</a> page, press “☆ Save comparison”.</div>'}</section>`;
+}
+
+/* ---- clips on My page (the profile's own index, app4l_profile2.js) -------- */
+// a player's games with clips, newest first, each with its baskets in the order they were scored
+function accClipGames(pid) {
+  const mine = pvcOf(pid), m = (PVC.idx && PVC.idx.games) || {};
+  return Object.keys(mine).map(mid => ({ mid, date: (GAME_BY_MID[mid] || {}).date || (m[mid] || {}).date || '',
+    list: mine[mid].slice().sort((x, y) => x.q - y.q || pvcSecs(y.clk) - pvcSecs(x.clk)) })).sort((a, b) => b.date.localeCompare(a.date));
+}
+function accClipVs(pid, mid) {
+  const g = GAME_BY_MID[mid]; if (!g) return '';
+  const b = getBox(mid), l = b && b.p.find(x => x.pid === pid);
+  return l ? 'vs ' + pvCase(l.team === g.h ? g.a : g.h) : pvCase(g.h) + ' v ' + pvCase(g.a);
+}
+function accClipTiles(pid, game, k) {
+  return `<div class="me-clips">${game.list.slice(0, k).map((c, i) => `<button type="button" class="me-clip" data-acc="clips" data-pid="${pid}" data-mid="${esc(game.mid)}" data-at="${i}">
+    <span class="me-thumb"><img src="${PVC_HOME}${esc(game.mid + '/' + c.f)}.jpg" alt="" loading="lazy" decoding="async"><span class="me-pts">+${esc(c.pts)}</span></span>
+    <b>${esc(c.shot)}</b><span class="s">${esc(pvcWhen(c))}</span></button>`).join('')}</div>`;
+}
+function accClipBlock(pid) {
+  const top = accClipGames(pid)[0];
+  return `<section class="acc-sec"><div class="acc-sec-h"><h2>${esc(PERSONS[pid])}</h2><a href="#/p/${pid}/clips">All ${pvcCount(pid)} clips</a></div>
+    <p class="acc-fine">${esc(accClipVs(pid, top.mid))}${top.date ? ' · ' + pvDay(top.date, false) : ''}</p>${accClipTiles(pid, top, 4)}</section>`;
+}
+function accClipsTab(players) {
+  if (PVC.state === 'idle' || PVC.state === 'loading') return '<div class="acc-empty">Loading the clips…</div>';
+  if (!PVC.idx || !Object.keys(PVC.idx.players || {}).length) return '<div class="acc-empty">The clips could not be loaded. Refresh the page to try again.</div>';
+  const list = players.filter(pvcHas);
+  return list.length ? list.map(accClipBlock).join('') : '<div class="acc-empty">No clips yet for the players you follow. Clips come from games that have video.</div>';
+}
+function accClipsOpen(pid, mid, at) {
+  const games = accClipGames(pid), game = games.find(g => g.mid === mid) || games[0];
+  if (!game) return;
+  accModal('clips', { pid, mid: game.mid, list: game.list, i: 0 });
+  const v = document.getElementById('acc-vid');
+  if (v) v.onended = () => { const m = ACC.modal; if (m && m.kind === 'clips' && m.i < m.list.length - 1) accClipShow(m.i + 1); };
+  accClipShow(at || 0);
+}
+function accClipShow(i) {
+  const m = ACC.modal, v = document.getElementById('acc-vid'); if (!m || m.kind !== 'clips' || !v) return;
+  m.i = (i + m.list.length) % m.list.length;
+  const c = m.list[m.i], src = PVC_HOME + m.mid + '/' + c.f, vs = accClipVs(m.pid, m.mid);
+  v.poster = src + '.jpg'; v.src = src + '.mp4';
+  const p = v.play(); if (p) p.catch(() => {});
+  document.getElementById('acc-cap').textContent = c.shot + ' · ' + pvcWhen(c) + (vs ? ' · ' + vs : '');
+  document.getElementById('acc-n').textContent = (m.i + 1) + ' of ' + m.list.length;
+}
+
+/* ---- account and verified player ----------------------------------------- */
+function accAccountTab() {
+  const me = ACC.me;
+  return `<section class="acc-card me-acct"><h2>Account</h2><dl class="me-dl">
+      <dt>Display name</dt><dd><b>${esc(me.displayName)}</b></dd><dd><button type="button" class="acc-link" data-acc="name">Edit</button></dd>
+      <dt>Google account</dt><dd>${esc(ACC.user.email)}<span class="acc-fine">Never shown on the site</span></dd><dd></dd>
+      <dt>Member since</dt><dd>${accDay(me.createdAt)}</dd><dd></dd>
+      ${ACC.reports ? `<dt>Site news</dt><dd>Email me news from HoopStatsMY</dd><dd><button type="button" class="me-sw" role="switch" aria-checked="${!!me.news}" aria-label="Email me news from HoopStatsMY" data-acc="news"></button></dd>` : ''}</dl>
+    <div class="me-acts"><button type="button" class="acc-btn line" data-acc="signout">Sign out</button><button type="button" class="acc-link danger" data-acc="ask" data-ask="account">Delete my account</button></div>
+    <a class="acc-fine" href="#/privacy">Site rules and privacy notice</a></section>`;
+}
+function accProfileTab(c) {
+  const pid = c.pid; accWantPub(pid, true);
+  const r = accRows(pid)[0], v = r && accAvg(r.p), games = pvcHas(pid) ? accClipGames(pid) : [];
+  const cur = accCurrent(pid), p = accPubOf(pid);
+  const todo = [['Photo', !!PHOTOS[pid]], ['Height and weight', !!(cur.ht && cur.wt)], ['Short bio', !!(p && p.bio)], ['Instagram link', !!(p && p.links && p.links.ig)]];
+  const pct = Math.round(todo.filter(t => t[1]).length / todo.length * 100);
+  return `<div class="acc-cols"><div class="acc-main">${accClaimCard(c)}
+      ${v ? `<section class="acc-card"><h2>Your season</h2><p class="acc-fine">${esc(pvcTname(r.c.id))}</p><div class="me-season"><div><b>${v.g}</b><span>GAMES</span></div><div><b>${accNum(v.ppg)}</b><span>PPG</span></div><div><b>${accNum(v.rpg)}</b><span>RPG</span></div><div><b>${accNum(v.apg)}</b><span>APG</span></div></div></section>` : ''}
+      ${games.length ? `<section class="acc-sec"><div class="acc-sec-h"><h2>Your latest clips</h2><a href="#/p/${pid}/clips">All ${pvcCount(pid)} clips</a></div>${accClipTiles(pid, games[0], 4)}</section>` : ''}
+    </div><aside class="acc-side">${accAdminCard()}
+      ${v ? `<section class="acc-card"><h2>Share your stat card</h2><p>A picture for Instagram with your season numbers.</p><button type="button" class="acc-btn" data-acc="card" data-pid="${pid}">Make my card</button></section>` : ''}
+      ${pid in ACC.pub ? `<section class="acc-card"><h2>Profile ${pct}% complete</h2><div class="me-meter"><i style="width:${pct}%"></i></div><ul class="me-todo">${todo.map(([t, ok]) => `<li class="${ok ? 'done' : ''}">${t}</li>`).join('')}</ul><a class="acc-btn line" href="#/me/edit">Edit my profile</a></section>` : ''}
+      ${accReportCard()}</aside></div>`;
+}
+
+/* ---- the stat card: drawn on a canvas, saved or shared as a picture ------- */
+const accImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+function accWrap(x, text, max) {
+  const lines = [''];
+  String(text).split(/\s+/).forEach(w => { const t = (lines[lines.length - 1] + ' ' + w).trim(); if (!lines[lines.length - 1] || x.measureText(t).width <= max) lines[lines.length - 1] = t; else lines.push(w); });
+  return lines;
+}
+async function accCardBlob(pid) {
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), r = accRows(pid)[0], v = accAvg(r.p), team = pvCase(accTeamOf(pid));
+  const D = '"Big Shoulders Display", sans-serif', B = '"Instrument Sans", sans-serif';
+  if (document.fonts) await Promise.all([document.fonts.load('800 100px ' + D), document.fonts.load('600 36px ' + B)]).catch(() => {});
+  const bg = x.createLinearGradient(0, 0, W * 0.35, H);
+  try { bg.addColorStop(0, accTint(team)); } catch (e) { bg.addColorStop(0, '#1d3a73'); }
+  bg.addColorStop(0.72, '#07080b'); bg.addColorStop(1, '#07080b');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.textBaseline = 'alphabetic';
+  x.fillStyle = '#fff'; x.font = '800 52px ' + D; x.fillText('HOOPSTATS', 64, 98);
+  const mw = x.measureText('HOOPSTATS').width;
+  x.fillStyle = '#ffc629'; x.fillRect(64 + mw + 12, 56, 62, 50);
+  x.fillStyle = '#111316'; x.font = '800 38px ' + D; x.fillText('MY', 64 + mw + 21, 95);
+  x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 28px ' + B; x.fillText(pvcTname(r.c.id), W - 64, 92, 480);
+  x.textAlign = 'center';
+  const cx = W / 2, cy = 420, R = 250;
+  let photo = null;
+  if (PHOTOS[pid]) photo = await accImg(PHOTOS[pid]).catch(() => null);
+  x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.closePath(); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.clip();
+  if (photo) { const s = Math.max(2 * R / photo.width, 2 * R / photo.height); x.drawImage(photo, cx - photo.width * s / 2, cy - R, photo.width * s, photo.height * s); }
+  else { x.fillStyle = '#fff'; x.font = '800 190px ' + D; x.fillText(initials(PERSONS[pid] || ''), cx, cy + 68); }
+  x.restore();
+  x.lineWidth = 8; x.strokeStyle = '#ffc629'; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.stroke();
+  const name = String(PERSONS[pid] || '').toUpperCase();
+  let size = 120, lines = [];
+  do { size -= 8; x.font = '800 ' + size + 'px ' + D; lines = accWrap(x, name, 952); } while (size > 64 && (lines.length > 2 || lines.some(l => x.measureText(l).width > 952)));
+  x.fillStyle = '#fff';
+  const top = lines.length > 1 ? 790 : 830;
+  lines.slice(0, 2).forEach((l, i) => x.fillText(l, cx, top + i * size * 0.98, 952));
+  x.fillStyle = '#ffc629'; x.font = '600 38px ' + B; x.fillText(team, cx, top + (Math.min(lines.length, 2) - 1) * size * 0.98 + 66, 952);
+  [['PPG', v.ppg], ['RPG', v.rpg], ['APG', v.apg]].forEach(([k, n], i) => {
+    const bx = 64 + i * (300 + 26), by = 1030;
+    x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); if (x.roundRect) x.roundRect(bx, by, 300, 180, 24); else x.rect(bx, by, 300, 180); x.fill();
+    x.fillStyle = '#fff'; x.font = '800 104px ' + D; x.fillText(accNum(n), bx + 150, by + 112);
+    x.fillStyle = 'rgba(255,255,255,.65)'; x.font = '700 28px ' + B; x.fillText(k, bx + 150, by + 156);
+  });
+  x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '700 32px ' + B; x.fillText('hoopstats.my', cx, H - 52);
+  return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('card')), 'image/png'));
+}
+async function accCardMake(pid) {
+  accModal('card', { pid, url: '' });
+  const m = ACC.modal;
+  try {
+    const blob = await accCardBlob(pid);
+    if (ACC.modal !== m) return;
+    m.url = URL.createObjectURL(blob);
+    m.file = typeof File === 'function' ? new File([blob], 'hoopstats-card.png', { type: 'image/png' }) : null;
+    m.share = !!(m.file && navigator.canShare && navigator.canShare({ files: [m.file] }));
+  } catch (e) { if (ACC.modal !== m) return; m.err = 'The card could not be drawn on this browser.'; }
+  accDrawModal();
+}
+
+/* ---- report a mistake ----------------------------------------------------- */
+const ACC_WRONG = ['A number in the box score', 'A player’s name or profile', 'A video clip', 'Something else'];
+function accReportOpen() {
+  const games = new Map();
+  (ACC.me.favPlayers || []).forEach(pid => accLog(pid, 3).forEach(o => games.set(o.g.mid, o.g)));
+  (ACC.me.favTeams || []).map(s => teamBySlug(s)).filter(Boolean).forEach(t => { const x = accTeamGames(t); if (x.last) games.set(x.last.g.mid, x.last.g); });
+  const list = [...games.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 8)
+    .map(g => [g.mid, pvDay(g.date, false) + ' · ' + pvCase(g.h) + ' v ' + pvCase(g.a)]);
+  accModal('report', { games: list.concat([['', 'Another game, or not about a game']]), mid: list.length ? list[0][0] : '', what: ACC_WRONG[0], text: '' });
+}
+async function accReportSend() {
+  const m = ACC.modal, text = String(m.text || '').trim().slice(0, 600);
+  if (text.length < 5) { m.err = 'Tell us what is wrong.'; accDrawModal(); return; }
+  m.busy = true; m.err = ''; accDrawModal();
+  const game = m.mid ? (m.games.find(g => g[0] === m.mid) || ['', ''])[1] : '';
+  try {
+    await accB().set('reports', ACC.user.uid + '_' + Date.now(), { uid: ACC.user.uid, name: ACC.me.displayName, email: ACC.user.email, mid: m.mid || '', game, what: m.what, text, status: 'open', createdAt: Date.now() });
+    if (ACC.modal === m) accModal(null);
+    accToast('Sent. We will check it within 48 hours.');
+  } catch (e) { if (ACC.modal === m) { m.busy = false; m.err = 'That did not send. Please message @' + ACC_IG + ' on Instagram instead.'; accDrawModal(); } }
+}
+
 /* ---- the sign-up wall (update-152) --------------------------------------
    The Tools (Lineups, Clutch, WOWY, Stat Line Shift, Milestones), Compare, and a player's Advanced, Splits,
    Shot map and Report tabs need a free account. A signed-out visitor sees the page blurred under a card
@@ -520,69 +831,35 @@ function renderMe() {
   if (ACC.state !== 'in') return accGate('My page', 'Sign in to keep your favourite players and teams on one page, save comparisons, or claim your own player profile.', `<button type="button" class="acc-btn big" data-acc="signin">Sign in or sign up</button>`);
   if (!ACC.me) return accGate('My page', 'Finish setting up your account to open My page.', `<button type="button" class="acc-btn big" data-acc="welcome">Finish sign-up</button>`);
   accRefreshMine();
-  const me = ACC.me, c = ACC.claim, isPlayer = c && c.status === 'approved';
-  const head = `<section class="acc-hero"><div class="acc-hero-in">${accAvatar('xl')}
-      <div class="acc-hero-id"><h1 class="page-title">${esc(me.displayName)}</h1><span>${isPlayer ? 'Player account' : 'Fan account'} · only you can see this page</span></div>
-      <button type="button" class="acc-btn ghost" data-acc="name">Edit display name</button></div></section>`;
-
-  let claim = '';
-  if (c) {
-    const nm = esc(PERSONS[c.pid] || c.name || ''), link = `<a href="#/p/${esc(c.pid)}">${nm}</a>`;
-    const e = ACC.edit && ACC.edit.pid === c.pid ? ACC.edit : null;
-    claim = c.status === 'approved' ? `<section class="acc-card acc-mine"><div class="acc-mine-h">${PHOTOS[c.pid] ? `<img src="${PHOTOS[c.pid]}" alt="">` : `<span class="acc-av lg">${esc(initials(c.name || ''))}</span>`}
-          <div><span class="acc-ver">${accTick}Verified player</span><h2>${link}</h2></div></div>
-        ${e ? `<p class="acc-state ${e.status}">${e.status === 'pending' ? 'Your changes sent on ' + accDay(e.createdAt) + ' are waiting for approval.'
-          : e.status === 'approved' ? 'Your last changes were approved' + (e.of && e.applied < e.of ? ' in part (' + e.applied + ' of ' + e.of + ')' : '') + '.'
-          : 'Your last changes were not approved.'}${e.note ? ' Note from HoopStatsMY: “' + esc(e.note) + '”' : ''}</p>` : ''}
-        <div class="acc-acts"><a class="acc-btn" href="#/me/edit">Edit my profile</a><a class="acc-btn line" href="#/p/${esc(c.pid)}">View public profile</a></div></section>`
-      : c.status === 'pending' ? `<section class="acc-card acc-mine"><span class="acc-pill wait">Claim pending</span><h2>${link}</h2>
-        <p>Send the code <b class="acc-mono">${esc(c.code)}</b> to <b>@${ACC_IG}</b> on Instagram from <b>@${esc(c.igId)}</b>. We check every claim by hand.</p>
-        <div class="acc-acts"><button type="button" class="acc-btn" data-acc="pending">Show the steps</button></div></section>`
-      : `<section class="acc-card acc-mine"><span class="acc-pill no">${c.status === 'revoked' ? 'Verification removed' : 'Claim not approved'}</span><h2>${link}</h2>
-        <p>${c.note ? 'Note from HoopStatsMY: “' + esc(c.note) + '”' : 'HoopStatsMY could not confirm this claim.'} You can clear it and claim again.</p>
-        <div class="acc-acts"><button type="button" class="acc-btn line" data-acc="claim-clear">Clear this claim</button></div></section>`;
-  }
-
+  accProbeReports();
+  if (typeof pvcLoad === 'function') pvcLoad();
+  const me = ACC.me, c = ACC.claim, isPlayer = !!(c && c.status === 'approved');
   const players = (me.favPlayers || []).filter(p => PERSONS[p]);
-  const pl = players.length ? `<div class="acc-grid g3">${players.map(pid => {
-      const x = accLatest(pid), team = x ? x.l.team : '';
-      return `<article class="acc-card acc-p"><div class="acc-p-h">${PHOTOS[pid] ? `<img src="${PHOTOS[pid]}" alt="">` : `<span class="acc-av lg">${esc(initials(PERSONS[pid]))}</span>`}
-          <div><a href="#/p/${pid}">${esc(PERSONS[pid])}</a><span>${esc(pvCase(team) || '')}</span></div>
-          <button type="button" class="acc-x" data-acc="fav" data-kind="p" data-id="${pid}" aria-label="Remove ${esc(PERSONS[pid])} from my players">×</button></div>
-        ${x ? `<div class="acc-p-g"><span class="k">Latest game · ${pvDay(x.g.date, false)}</span><a href="#/c/${x.g.cid}/box/${x.g.mid}">${accWL(x)} vs ${esc(x.oppName)}</a>
-          <div class="acc-p-s"><span><b>${x.l.pts}</b>PTS</span><span><b>${pvReb(x.l)}</b>REB</span><span><b>${x.l.ast}</b>AST</span></div></div>`
-          : `<div class="acc-p-g"><span class="k">No box score yet</span></div>`}</article>`; }).join('')}</div>`
-    : `<div class="acc-empty">No players yet. Open any <a href="#/players">player</a> and press “☆ Add to my players”.</div>`;
-
   const teams = (me.favTeams || []).map(s => teamBySlug(s)).filter(Boolean);
-  const tm = teams.length ? `<div class="acc-grid g2">${teams.map(t => {
-      const x = accTeamGames(t);
-      return `<article class="acc-card acc-t"><div class="acc-p-h">${crest(t.name, 44)}<div><a href="#/t/${encodeURIComponent(t.slug)}">${esc(t.name)}</a></div>
-          <button type="button" class="acc-x" data-acc="fav" data-kind="t" data-id="${esc(t.slug)}" aria-label="Remove ${esc(t.name)} from my teams">×</button></div>
-        <dl class="acc-t-g"><dt>Last</dt><dd>${x.last ? `<a href="#/c/${x.last.g.cid}/box/${x.last.g.mid}">${accWL(x.last)}</a> vs ${esc(x.last.oppName)} · ${pvDay(x.last.g.date, false)}` : '<span class="dim">No result yet</span>'}</dd>
-          <dt>Next</dt><dd>${x.next ? `<b>${esc(hmDate(x.next.g, true))}, ${esc(x.next.g.time || '')}</b> vs ${esc(x.next.oppName)}` : '<span class="dim">No game scheduled</span>'}</dd></dl></article>`; }).join('')}</div>`
-    : `<div class="acc-empty">No teams yet. Open any <a href="#/teams">team</a> and press “☆ Add to my teams”.</div>`;
-
   const cmps = (me.compares || []).map(s => s.split('|')).filter(([a, b]) => PERSONS[a] && PERSONS[b]);
-  const cm = cmps.length ? `<div class="acc-card acc-list">${cmps.map(([a, b]) => `<div><a href="#/compare/${a}/${b}"><b class="a">${esc(PERSONS[a])}</b><em>vs</em><b class="b">${esc(PERSONS[b])}</b></a>
-        <button type="button" class="acc-x" data-acc="cmp" data-a="${a}" data-b="${b}" aria-label="Remove this comparison">×</button></div>`).join('')}</div>`
-    : `<div class="acc-empty">Nothing saved yet. On the <a href="#/compare">Compare</a> page, press “☆ Save comparison”.</div>`;
-
-  const side = `${ACC.admin ? `<section class="acc-card acc-adm"><h2>Admin</h2><p>Claims and profile changes wait here for your approval.</p><a class="acc-btn" href="#/admin">Open the review queue</a></section>` : ''}
-    ${!c ? `<section class="acc-card acc-cta"><h2>Are you a player?</h2><p>Claim your profile to add a bio and your social links, and to correct your birthday, height, weight and honours.</p>
-      <a class="acc-btn" href="#/players">Find my profile</a><span class="acc-fine">Open your profile, then press “Claim this profile”.</span></section>` : ''}
-    <section class="acc-card"><h2>Account</h2>
-      <dl class="acc-dl"><dt>Display name</dt><dd><b>${esc(me.displayName)}</b></dd>
-        <dt>Google account</dt><dd>${esc(ACC.user.email)}<span class="acc-fine">Never shown on the site</span></dd>
-        <dt>Member since</dt><dd>${accDay(me.createdAt)}</dd></dl>
-      <div class="acc-foot"><button type="button" class="acc-btn line" data-acc="signout">Sign out</button><button type="button" class="acc-link danger" data-acc="ask" data-ask="account">Delete my account</button></div>
-      <a class="acc-fine" href="#/privacy">Site rules and privacy notice</a></section>`;
-
-  return accShell(head, `<div class="acc-cols"><div class="acc-main">${claim}
-      <section class="acc-sec"><div class="acc-sec-h"><h2>Your players</h2><a href="#/players">Add a player</a></div>${pl}</section>
-      <section class="acc-sec"><div class="acc-sec-h"><h2>Your teams</h2><a href="#/teams">Add a team</a></div>${tm}</section>
-      <section class="acc-sec"><div class="acc-sec-h"><h2>Saved comparisons</h2><a href="#/compare">New comparison</a></div>${cm}</section>
-    </div><aside class="acc-side">${side}</aside></div>`);
+  const tabs = [['home', 'Home'], ['follow', 'Following', players.length + teams.length], ['clips', 'Clips'], ['account', 'Account']];
+  if (isPlayer) tabs.unshift(['profile', 'My profile']);
+  const tab = tabs.some(t => t[0] === ACC.tab) ? ACC.tab : tabs[0][0];
+  const team = isPlayer ? accTeamOf(c.pid) : teams[0] ? teams[0].name : '';
+  const r = isPlayer && accRows(c.pid)[0], v = r && accAvg(r.p);
+  const nums = isPlayer ? [[v ? accNum(v.ppg) : '—', 'Points'], [v ? accNum(v.rpg) : '—', 'Rebounds'], [PVC.idx ? pvcCount(c.pid) : '…', 'Clips']]
+    : [[players.length, 'Players'], [teams.length, 'Teams'], [cmps.length, 'Compares']];
+  const face = isPlayer && PHOTOS[c.pid] ? `<img class="me-face" src="${PHOTOS[c.pid]}" alt="">` : accAvatar('xl');
+  const head = `<section class="acc-hero me-hero" style="--tint:${accTint(team)}"><div class="acc-hero-in">${face}
+      <div class="acc-hero-id"><h1 class="page-title">${esc(me.displayName)}</h1>
+        <p class="me-who"><span class="me-badge ${isPlayer ? 'ver' : ''}">${isPlayer ? '✓ Verified player' : me.role === 'player' ? 'Player' : 'Fan'}</span>
+          <span>${isPlayer && team ? esc(pvCase(team)) : 'Member since ' + accDay(me.createdAt)}</span><span class="me-priv">Only you can see this page</span></p></div>
+      <div class="me-nums">${nums.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div></section>`;
+  const bar = `<div class="acc-tabs me-tabs" role="tablist">${tabs.map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-acc="me-tab" data-tab="${k}">${l}${n != null ? `<span>${n}</span>` : ''}</button>`).join('')}</div>`;
+  const body = tab === 'profile' ? accProfileTab(c) : tab === 'follow' ? accFollowTab(players, teams, cmps) : tab === 'clips' ? accClipsTab(players) : tab === 'account' ? accAccountTab() : accHomeTab(players, teams, c);
+  return accShell(head, bar + body);
+}
+// the clips index arrives after the page is drawn: draw it again so its buttons and pictures appear
+function accClipsArrived() { if (accOnPage(/^#\/me\b/)) accRedraw(); }
+function accAfterRender() {
+  if (!ACC.countT && document.querySelector('[data-acccount]')) ACC.countT = setInterval(accCountTick, 1000);
+  const a = ACC.adm, q = document.getElementById('adm-q');
+  if (q && a && Date.now() - (a.typed || 0) < 5000 && document.activeElement !== q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 
 /* ---- the player's edit page --------------------------------------------- */
@@ -705,15 +982,20 @@ function accEditLive() {
   if (n) n.textContent = String(ACC.form.bio).length + ' / 280';
 }
 
-/* ---- the admin's review queue -------------------------------------------- */
-async function accAdminLoad() {
-  const a = ACC.adm || (ACC.adm = { tab: 'wait', got: {}, sel: {}, note: {} });
+/* ---- the admin page: accounts, the review queue, reports ------------------ */
+const accAdm = () => ACC.adm || (ACC.adm = { tab: 'users', got: {}, sel: {}, note: {}, q: '', filter: 'all', sort: 'new', open: '' });
+async function accAdminLoad(force) {
+  const a = accAdm();
   a.loading = true; a.err = '';
   try {
     const B = accB();
-    const [claims, edits, profiles, owners, nUsers, users] = await Promise.all([B.list('claims', { where: ['status', 'pending'] }), B.list('edits', { where: ['status', 'pending'] }),
-      B.list('profiles'), B.list('owners'), B.count('users'), B.list('users', { orderBy: 'createdAt', limit: 20 })]);
-    Object.assign(a, { claims: claims.sort((x, y) => x.createdAt - y.createdAt), edits: edits.sort((x, y) => x.createdAt - y.createdAt), profiles, owners, nUsers, users, loaded: true });
+    // every account is one read, so the whole list is read again only every five minutes, or on Refresh
+    const fresh = force || !a.users || Date.now() - (a.usersAt || 0) > 5 * 60e3;
+    const [claims, edits, profiles, owners, nUsers, users, reports] = await Promise.all([B.list('claims', { where: ['status', 'pending'] }), B.list('edits', { where: ['status', 'pending'] }),
+      B.list('profiles'), B.list('owners'), B.count('users'), fresh ? B.list('users', { orderBy: 'createdAt' }) : a.users,
+      B.list('reports', { orderBy: 'createdAt', limit: 100 }).catch(() => null)]);
+    Object.assign(a, { claims: claims.sort((x, y) => x.createdAt - y.createdAt), edits: edits.sort((x, y) => x.createdAt - y.createdAt), profiles, owners, nUsers, users, reports, loaded: true });
+    if (fresh) a.usersAt = Date.now();
     profiles.forEach(p => { ACC.pub[p.id] = p; });
   } catch (e) { a.err = accErr(e); }
   a.loading = false; a.at = Date.now();
@@ -725,11 +1007,110 @@ function accAdmLines(e) {
   L.forEach(l => { if (l.k === 'dob') l.req = e.dob || ''; if (l.k === 'ht') l.req = +e.ht || 0; if (l.k === 'wt') l.req = +e.wt || 0; });
   return { cur, L };
 }
+
+/* ---- the accounts --------------------------------------------------------- */
+const accAdmWhen = u => +u.createdAt || 0;
+const accDayKey = ms => new Date(ms + 8 * 3600e3).toISOString().slice(0, 10);   // a day in Malaysia
+function accAdmStatus(u) {
+  const a = ACC.adm;
+  return (a.claims || []).some(c => c.id === u.id) ? 'claim'
+    : (a.owners || []).some(o => o.uid === u.id && (a.profiles || []).some(p => p.id === o.id)) ? 'verified' : '';
+}
+const accAdmPill = s => s === 'claim' ? '<span class="acc-pill wait sm">Claim waiting</span>' : s === 'verified' ? '<span class="acc-pill ok sm">Verified</span>' : '';
+const accFollows = u => [[(u.favPlayers || []).length, 'player'], [(u.favTeams || []).length, 'team']].filter(([n]) => n).map(([n, w]) => n + ' ' + w + (n > 1 ? 's' : '')).join(' · ') || '–';
+function accAdmShown() {
+  const a = ACC.adm, q = accLow(a.q).trim();
+  const keep = { fan: u => u.role !== 'player', player: u => u.role === 'player', verified: u => accAdmStatus(u) === 'verified', claim: u => accAdmStatus(u) === 'claim', news: u => u.news === true }[a.filter] || (() => true);
+  const by = { new: (x, y) => accAdmWhen(y) - accAdmWhen(x), old: (x, y) => accAdmWhen(x) - accAdmWhen(y), name: (x, y) => String(x.displayName || '').localeCompare(String(y.displayName || '')) };
+  return (a.users || []).filter(u => keep(u) && (!q || accLow(u.displayName).includes(q) || accLow(u.email).includes(q))).sort(by[a.sort] || by.new);
+}
+const accMail = e => esc(e || '').replace('@', '<wbr>@');
+function accAdmRows() {
+  return accAdmShown().map(u => `<tr tabindex="0" data-acc="adm-open" data-id="${esc(u.id)}"><td class="c-name"><span class="adm-user"><span class="acc-av">${esc(initials(u.displayName || ''))}</span><span>${esc(u.displayName || '')}</span></span></td>
+    <td class="c-mail"><span class="adm-mail"><span>${accMail(u.email)}</span><button type="button" class="adm-cp" data-acc="adm-mail" data-mail="${esc(u.email || '')}">Copy</button></span></td>
+    <td class="c-role">${u.role === 'player' ? 'Player' : 'Fan'}</td><td class="c-when">${accDay(accAdmWhen(u))}</td><td class="c-follow">${accFollows(u)}</td><td class="c-st">${accAdmPill(accAdmStatus(u))}</td></tr>`).join('')
+    || '<tr><td colspan="6">Nobody matches.</td></tr>';
+}
+const accAdmCount = () => `<span>Showing <b>${accAdmShown().length}</b> of ${(ACC.adm.users || []).length} accounts</span><span>Tap a row for details</span>`;
+function accAdmUsers() {
+  const a = ACC.adm, chips = [['all', 'All'], ['fan', 'Fans'], ['player', 'Players'], ['verified', 'Verified'], ['claim', 'Claim waiting']].concat(accNewRules() ? [['news', 'Said yes to news']] : []);
+  if (!a.loaded) return '<div class="acc-empty">Loading the accounts…</div>';
+  return `<div class="adm-tools"><input type="search" id="adm-q" placeholder="Search name or email" aria-label="Search accounts" value="${esc(a.q)}" data-accq autocomplete="off">
+      <select aria-label="Sort" data-accsort>${[['new', 'Newest first'], ['old', 'Oldest first'], ['name', 'Name A–Z']].map(([k, l]) => `<option value="${k}" ${a.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <button type="button" class="acc-btn line" data-acc="adm-copy">Copy emails</button><button type="button" class="acc-btn" data-acc="adm-csv">Download list</button></div>
+    <div class="adm-chips" role="group" aria-label="Show">${chips.map(([k, l]) => `<button type="button" class="${a.filter === k ? 'on' : ''}" aria-pressed="${a.filter === k}" data-acc="adm-filter" data-f="${k}">${l}</button>`).join('')}</div>
+    <p class="adm-count" id="adm-count">${accAdmCount()}</p>
+    <div class="adm-scroll"><table class="adm-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Follows</th><th>Status</th></tr></thead><tbody id="adm-rows">${accAdmRows()}</tbody></table></div>
+    <p class="acc-fine">Use these emails for account matters. ${accNewRules() ? 'Send news only to the people who said yes to it.' : 'Ask people before you send them news.'}</p>`;
+}
+function accAdmDrawer() {
+  const a = ACC.adm, u = a.open && (a.users || []).find(x => x.id === a.open);
+  if (!u) return '';
+  const names = (u.favPlayers || []).map(p => PERSONS[p]).filter(Boolean), teams = (u.favTeams || []).map(s => (teamBySlug(s) || {}).name).filter(Boolean), st = accAdmStatus(u);
+  return `<div class="adm-veil" data-acc="adm-close"></div><aside class="adm-drawer" role="dialog" aria-label="${esc(u.displayName || '')}">
+    <div class="me-dlg-h"><span class="acc-av lg">${esc(initials(u.displayName || ''))}</span><button type="button" class="acc-x" data-acc="adm-close" aria-label="Close">×</button></div>
+    <h2>${esc(u.displayName || '')}</h2>${accAdmPill(st)}
+    <div class="adm-mail"><span>${accMail(u.email)}</span><button type="button" class="adm-cp" data-acc="adm-mail" data-mail="${esc(u.email || '')}">Copy</button></div>
+    <dl class="acc-dl"><dt>Role</dt><dd>${u.role === 'player' ? 'Player' : 'Fan'}</dd><dt>Joined</dt><dd>${accDay(accAdmWhen(u))}</dd>
+      <dt>Players followed</dt><dd>${esc(names.join(' · ') || 'None')}</dd><dt>Teams followed</dt><dd>${esc(teams.join(' · ') || 'None')}</dd>
+      <dt>Saved comparisons</dt><dd>${(u.compares || []).length}</dd>${accNewRules() ? `<dt>News by email</dt><dd>${u.news ? 'Yes' : 'No'}</dd>` : ''}</dl>
+    ${st === 'claim' ? '<button type="button" class="acc-btn" data-acc="adm-tab" data-tab="review">Open their claim</button>' : ''}</aside>`;
+}
+function accCsv(list) {
+  const cell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const news = accNewRules();
+  const rows = [['Name', 'Email', 'Role', 'Joined', 'Players followed', 'Teams followed', 'Status'].concat(news ? ['News by email'] : [])].concat(list.map(u =>
+    [u.displayName, u.email, u.role === 'player' ? 'Player' : 'Fan', accDayKey(accAdmWhen(u)), (u.favPlayers || []).length, (u.favTeams || []).length, accAdmStatus(u)].concat(news ? [u.news ? 'yes' : 'no'] : [])));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'hoopstats-accounts-' + accDayKey(Date.now()) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function accCopy(text, done) {
+  const old = () => { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); accToast(ok ? done : 'Copying did not work on this browser.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => accToast(done), old); else old();
+}
+
+/* ---- the top of the page -------------------------------------------------- */
+function accAdmTiles() {
+  const a = ACC.adm, n = a.loaded, week = (a.users || []).filter(u => accAdmWhen(u) > Date.now() - 7 * 864e5).length;
+  const claims = (a.claims || []).length, edits = (a.edits || []).length, open = (a.reports || []).filter(r => r.status !== 'fixed');
+  const oldest = open.length ? Math.floor((Date.now() - Math.min(...open.map(r => r.createdAt))) / 3600e3) : 0;
+  const k = (tab, label, val, sub, hot) => `<button type="button" class="adm-kpi ${n && hot ? 'hot' : ''}" data-acc="adm-tab" data-tab="${tab}"><span>${label}</span><b>${n ? val : '–'}</b><small>${n ? sub : 'Loading…'}</small></button>`;
+  return `<div class="adm-kpis">${k('users', 'Accounts', a.nUsers, '+' + week + ' in the last 7 days')}
+    ${k('review', 'Waiting for you', claims + edits, claims + (claims === 1 ? ' claim · ' : ' claims · ') + edits + (edits === 1 ? ' profile change' : ' profile changes'), claims + edits)}
+    ${k('reports', 'Open reports', a.reports ? open.length : '–', !a.reports ? 'Not switched on yet' : open.length ? 'Oldest: ' + oldest + ' h of 48' : 'All answered', open.length)}
+    ${k('ver', 'Verified players', (a.profiles || []).length, 'of ' + (a.users || []).filter(u => u.role === 'player').length + ' player accounts')}</div>`;
+}
+// new accounts per day, up to the last 30
+function accAdmChart() {
+  const a = ACC.adm, times = (a.users || []).map(accAdmWhen).filter(Boolean);
+  if (!a.loaded || !times.length) return '';
+  const span = Math.max(7, Math.min(30, Math.round((Date.parse(accDayKey(Date.now())) - Date.parse(accDayKey(Math.min(...times)))) / 864e5) + 1));
+  const days = Array.from({ length: span }, (_, i) => accDayKey(Date.now() - (span - 1 - i) * 864e5));
+  const by = {}; times.forEach(t => { const d = accDayKey(t); by[d] = (by[d] || 0) + 1; });
+  const n = days.map(d => by[d] || 0), max = Math.max(1, ...n), peak = n.indexOf(max), name = d => +d.slice(8) + ' ' + PV_M[+d.slice(5, 7) - 1];
+  return `<section class="acc-card adm-chart"><div class="adm-chart-h"><h2>New accounts per day</h2><span>Last ${span} days</span></div>
+    <div class="adm-bars">${days.map((d, i) => `<span class="adm-col" tabindex="0" data-tip="${name(d)}: ${n[i]} new" aria-label="${name(d)}: ${n[i]} new accounts"><i style="height:${(n[i] / max * 100).toFixed(1)}%">${i === peak && n[i] ? `<b>${n[i]}</b>` : ''}</i></span>`).join('')}</div>
+    <div class="adm-x"><span>${name(days[0])}</span><span>${name(days[Math.floor((span - 1) / 2)])}</span><span>${name(days[span - 1])}</span></div></section>`;
+}
+function accAdmReports() {
+  const a = ACC.adm;
+  if (!a.loaded) return '<div class="acc-empty">Loading…</div>';
+  if (!a.reports) return '<div class="acc-empty">Reports cannot be read yet: the database needs the new rule for them.</div>';
+  const list = a.reports.slice().sort((x, y) => (x.status === 'fixed') - (y.status === 'fixed') || x.createdAt - y.createdAt);
+  return list.length ? `<div class="adm-list">${list.map(r => { const h = Math.floor((Date.now() - r.createdAt) / 3600e3), done = r.status === 'fixed', g = r.mid && GAME_BY_MID[r.mid];
+    return `<article class="acc-card adm-item ${done ? 'done' : ''}"><div><span class="acc-pill ${done ? 'ok' : h >= 48 ? 'no' : 'wait'}">${done ? 'Fixed' : h >= 48 ? 'Over 48 hours' : (48 - h) + ' h left to answer'}</span>
+      <p><b>${esc(r.what || '')}</b>${r.game ? ' · ' + (g ? `<a href="#/c/${esc(g.cid)}/box/${esc(r.mid)}">${esc(r.game)}</a>` : esc(r.game)) : ''}</p>
+      <p>“${esc(r.text || '')}”</p><p class="acc-fine">${esc(r.name || '')} · ${esc(r.email || '')} · ${accDay(r.createdAt)}</p></div>
+      <div class="adm-btns">${done ? '' : `<button type="button" class="acc-btn ok" data-acc="adm-fixed" data-id="${esc(r.id)}">Mark fixed</button>`}<button type="button" class="acc-btn line" data-acc="adm-mail" data-mail="${esc(r.email || '')}">Copy email</button></div></article>`; }).join('')}</div>`
+    : '<div class="acc-empty">No reports. When someone reports a mistake, it shows here.</div>';
+}
 function renderAdmin() {
-  if (!ACC.on || ACC.state === 'loading') return accGate('Review queue', ACC.on ? 'Loading…' : 'Not available on this copy of the site.');
-  if (ACC.state !== 'in' || !ACC.admin) return accGate('Review queue', 'This page is for the HoopStatsMY admin only.', ACC.state === 'in' ? '' : `<button type="button" class="acc-btn big" data-acc="signin">Sign in</button>`);
-  const a = ACC.adm || (ACC.adm = { tab: 'wait', got: {}, sel: {}, note: {} });
-  // the queue is read again whenever the page is opened, not only on Refresh: a claim may have arrived since
+  if (!ACC.on || ACC.state === 'loading') return accGate('Admin', ACC.on ? 'Loading…' : 'Not available on this copy of the site.');
+  if (ACC.state !== 'in' || !ACC.admin) return accGate('Admin', 'This page is for the HoopStatsMY admin only.', ACC.state === 'in' ? '' : `<button type="button" class="acc-btn big" data-acc="signin">Sign in</button>`);
+  const a = accAdm();
+  // read again whenever the page is opened, not only on Refresh: a claim may have arrived since
   if (!a.loading && Date.now() - (a.at || 0) > 15e3) accAdminLoad();
   const claims = a.claims || [], edits = a.edits || [], profs = a.profiles || [];
   const who = x => `Sent by <b>${esc(x.displayName || '')}</b>${x.email ? ', ' + esc(x.email) : ''} · ${accDay(x.createdAt)}`;
@@ -759,26 +1140,23 @@ function renderAdmin() {
       <div class="acc-q-a"><button type="button" class="acc-btn ok" data-acc="adm-edit-ok" data-id="${esc(e.id)}"${nOn ? '' : ' disabled'}>Approve ${nOn === L.length ? 'all' : nOn + ' of ' + L.length}</button>
         <button type="button" class="acc-btn line danger" data-acc="adm-edit-no" data-id="${esc(e.id)}">Reject all</button></div></article>`; }).join('');
 
-  const wait = `<section class="acc-sec"><div class="acc-sec-h"><h2>Claims</h2></div>${claimRows || '<div class="acc-empty">No claims are waiting.</div>'}</section>
+  const review = `<section class="acc-sec"><div class="acc-sec-h"><h2>Claims</h2></div>${claimRows || '<div class="acc-empty">No claims are waiting.</div>'}</section>
     <section class="acc-sec"><div class="acc-sec-h"><h2>Profile changes from verified players</h2></div>${editRows || '<div class="acc-empty">No changes are waiting.</div>'}
       <p class="acc-fine">Nothing changes on a profile until you approve it. Untick a line to leave it out.</p></section>`;
   const ver = `<section class="acc-sec">${profs.length ? profs.map(p => `<article class="acc-q"><div class="acc-q-p">${face(p.id)}<div>${plink(p.id, p.name)}<span class="acc-ver sm">${accTick}Verified ${p.verifiedAt ? accDay(p.verifiedAt) : ''}</span></div></div>
       <div class="acc-q-b"><span>${p.bio ? esc(p.bio) : '<span class="dim">No bio</span>'}</span>
         <span>${ACC_SITES.filter(([k]) => p.links && p.links[k]).map(([k, label, base]) => esc(base + p.links[k])).join(' · ') || '<span class="dim">No links</span>'}</span></div>
-      <div class="acc-q-a"><button type="button" class="acc-btn line" data-acc="adm-clear" data-id="${esc(p.id)}">Clear bio and links</button>
-        <button type="button" class="acc-btn line danger" data-acc="adm-revoke" data-id="${esc(p.id)}">Remove verification</button></div></article>`).join('') : '<div class="acc-empty">No verified players yet.</div>'}</section>`;
-  const accs = `<section class="acc-sec"><div class="acc-card acc-list">${(a.users || []).map(u => `<div><span><b>${esc(u.displayName || '')}</b> <span class="dim">${esc(u.email || '')}</span></span><span class="dim">${u.role === 'player' ? 'Player' : 'Fan'} · ${accDay(u.createdAt)}</span></div>`).join('') || '<div><span class="dim">No accounts yet.</span></div>'}</div>
-      <p class="acc-fine">The 20 newest accounts. The total is in the tile above.</p></section>`;
-  const tab = (k, label, n) => `<button type="button" class="${a.tab === k ? 'on' : ''}" data-acc="adm-tab" data-tab="${k}">${label}${n != null ? `<span>${n}</span>` : ''}</button>`;
-  return accShell('', `<div class="acc-adm-h"><div><h1 class="page-title">Review queue</h1><p>Only you can open this page. Nothing a player sends goes public until you approve it.</p></div>
+      <div class="acc-q-a"><button type="button" class="acc-btn line" data-acc="adm-sure" data-do="adm-clear" data-id="${esc(p.id)}">Clear bio and links</button>
+        <button type="button" class="acc-btn line danger" data-acc="adm-sure" data-do="adm-revoke" data-id="${esc(p.id)}">Remove verification</button></div></article>`).join('') : '<div class="acc-empty">No verified players yet.</div>'}</section>`;
+  const tabs = [['users', 'Users', a.loaded ? a.nUsers : null], ['review', 'Review', a.loaded ? claims.length + edits.length : null],
+    ['reports', 'Reports', a.loaded && a.reports ? a.reports.filter(r => r.status !== 'fixed').length : null], ['ver', 'Verified', a.loaded ? profs.length : null]];
+  const view = a.tab === 'review' ? review : a.tab === 'reports' ? accAdmReports() : a.tab === 'ver' ? ver : accAdmUsers();
+  return accShell('', `<div class="acc-adm-h"><div><h1 class="page-title">Admin</h1><p>Only you can open this page. Nothing a player sends goes public until you approve it.</p></div>
       <button type="button" class="acc-btn line" data-acc="adm-refresh"${a.loading ? ' disabled' : ''}>${a.loading ? 'Loading…' : 'Refresh'}</button></div>
     ${a.err ? `<p class="acc-err" role="alert">${esc(a.err)}</p>` : ''}
-    <div class="acc-tiles"><div class="${claims.length ? 'hot' : ''}"><b>${a.loaded ? claims.length : '–'}</b><span>Claim${claims.length === 1 ? '' : 's'} waiting</span></div>
-      <div class="${edits.length ? 'hot' : ''}"><b>${a.loaded ? edits.length : '–'}</b><span>Profile change${edits.length === 1 ? '' : 's'} waiting</span></div>
-      <div><b>${a.loaded ? profs.length : '–'}</b><span>Verified players</span></div>
-      <div><b>${a.loaded ? a.nUsers : '–'}</b><span>Accounts signed up</span></div></div>
-    <div class="acc-tabs" role="tablist">${tab('wait', 'Waiting', a.loaded ? claims.length + edits.length : null)}${tab('ver', 'Verified players')}${tab('acc', 'Accounts')}</div>
-    ${a.tab === 'ver' ? ver : a.tab === 'acc' ? accs : wait}`);
+    ${accAdmTiles()}${accAdmChart()}
+    <div class="acc-tabs me-tabs" role="tablist">${tabs.map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${a.tab === k}" class="${a.tab === k ? 'on' : ''}" data-acc="adm-tab" data-tab="${k}">${l}${n != null ? `<span>${n}</span>` : ''}</button>`).join('')}</div>
+    ${view}${accAdmDrawer()}`);
 }
 async function accAdmin(act, id) {
   const a = ACC.adm, B = accB(), now = Date.now();
@@ -813,6 +1191,9 @@ async function accAdmin(act, id) {
       if (o && o.uid) ops.push({ op: 'set', col: 'claims', id: o.uid, data: { status: 'revoked', decidedAt: now }, merge: true });
       await B.batch(ops); delete ACC.pub[id];
       accToast('Verification removed.');
+    } else if (act === 'adm-fixed') {
+      await B.set('reports', id, { status: 'fixed', fixedAt: now }, true);
+      accToast('Marked fixed.');
     }
     try { sessionStorage.removeItem('hsmy_ver'); } catch (e) {}
     if (typeof PV !== 'undefined') PV.data = null;
@@ -827,13 +1208,14 @@ function renderPrivacy() {
     <p class="lede">HoopStatsMY is free. Scores, results, box scores, standings and player stats can be read without an account. A free account is needed for a player's advanced stats, splits, shot map and report, for Compare and the Tools, and to keep favourites, save comparisons, or claim your own player profile.</p>
     <h2>What we keep when you sign in</h2>
     <ul><li><b>From Google:</b> your name, email address and profile picture. We never see your password.</li>
-      <li><b>From you:</b> your display name, your favourite players and teams, and the comparisons you save.</li>
+      <li><b>From you:</b> your display name, your favourite players and teams, the comparisons you save, and, if you choose it, that you want news by email.</li>
+      <li><b>If you report a mistake on My page:</b> the game, what you wrote, your name and your email, so we can answer.</li>
       <li><b>If you claim a profile:</b> the profile you claimed, your Instagram ID and the one-time code.</li>
       <li><b>If you are a verified player:</b> the bio, social links and corrections you send for approval.</li></ul>
     <h2>Who can see it</h2>
-    <ul><li><b>Only you and the HoopStatsMY admin:</b> your email, display name, favourites, saved comparisons, claims and requests.</li>
+    <ul><li><b>Only you and the HoopStatsMY admin:</b> your email, display name, favourites, saved comparisons, claims, requests and mistake reports.</li>
       <li><b>Everyone:</b> a verified player's bio, social links and corrected details, and only after the admin approves them.</li>
-      <li>Your email is never shown on the site and is never sold or passed to anyone else.</li></ul>
+      <li>Your email is never shown on the site and is never sold or passed to anyone else. We send news only if you turn it on.</li></ul>
     <h2>Visitor counts</h2>
     <p>We count visits with Cloudflare Web Analytics: which pages are opened, the site that sent you, and your country, browser and type of device. It sets no cookies, does not follow you to other sites and cannot tell who you are.</p>
     ${accAds() ? `<h2>Advertising</h2>
@@ -849,9 +1231,9 @@ function renderPrivacy() {
       <li>Stats come from official box scores and are not edited on request. If one is wrong, message us.</li></ul>
     <h2>Taking your data down</h2>
     <ul><li><b>Bio and links:</b> remove them yourself on the edit page. They come down straight away.</li>
-      <li><b>Your account:</b> My page → Delete my account. Everything listed above is deleted.</li>
+      <li><b>Your account:</b> My page → Account → Delete my account. Everything listed above is deleted.</li>
       <li><b>Anything else,</b> including a player or parent who wants a profile looked at: message <a href="https://www.instagram.com/${ACC_IG}/" target="_blank" rel="noopener">@${ACC_IG}</a> on Instagram.</li></ul>
-    <p class="acc-fine">Last updated ${accAds() ? '19' : '18'} December 2026.</p></article>`);
+    <p class="acc-fine">Last updated 23 December 2026.</p></article>`);
 }
 
 /* ---- events -------------------------------------------------------------- */
@@ -868,14 +1250,26 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset && t.dataset.accf) accField(t);
   else if (t.dataset && t.dataset.accn && ACC.adm) ACC.adm.note[t.dataset.accn] = t.value;
+  else if (t.dataset && t.dataset.accq !== undefined && ACC.adm) {
+    ACC.adm.q = t.value; ACC.adm.typed = Date.now();
+    const r = document.getElementById('adm-rows'), n = document.getElementById('adm-count');
+    if (r) r.innerHTML = accAdmRows();
+    if (n) n.innerHTML = accAdmCount();
+  }
 });
 document.addEventListener('change', e => {
   const t = e.target; if (!t.dataset) return;
   if (t.dataset.accf) accField(t);
+  else if (t.dataset.accsort !== undefined && ACC.adm) { ACC.adm.sort = t.value; accRedraw(); }
   else if (t.dataset.accgot && ACC.adm) { ACC.adm.got[t.dataset.accgot] = t.checked; accRedraw(); }
   else if (t.dataset.accl && ACC.adm) { (ACC.adm.sel[t.dataset.accl] = ACC.adm.sel[t.dataset.accl] || {})[t.dataset.k] = t.checked; accRedraw(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ACC.modal && ACC.modal.kind !== 'welcome' && !ACC.modal.busy) accModal(null); });
+document.addEventListener('keydown', e => {
+  if (!ACC.adm) return;
+  if (e.key === 'Escape' && !ACC.modal && ACC.adm.open) { ACC.adm.open = ''; accRedraw(); }
+  else if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-acc="adm-open"]')) { ACC.adm.open = e.target.dataset.id; accRedraw(); }
+});
 document.addEventListener('click', async e => {
   if (ACC.modal && e.target.id === 'acc-modal' && ACC.modal.kind !== 'welcome' && !ACC.modal.busy) { accModal(null); return; }
   if (ACC.modal && e.target.closest('#acc-modal a[href^="#/"]:not([target])')) { accModal(null); return; }
@@ -928,7 +1322,8 @@ document.addEventListener('click', async e => {
   else if (act === 'ask') accModal('ask', Object.assign({ ask: b.dataset.ask }, ACC_ASK[b.dataset.ask]));
   else if (act === 'ask-yes') {
     const uid = ACC.user.uid, c = ACC.claim, pid = c && c.pid;
-    if (m.ask === 'withdraw') { if (await accDo(() => B().del('claims', uid), 'Claim withdrawn.')) { ACC.claim = null; accModal(null); accRedraw(); } }
+    if (m.ask === 'adm') { accModal(null); await accAdmin(m.doit, m.id); }
+    else if (m.ask === 'withdraw') { if (await accDo(() => B().del('claims', uid), 'Claim withdrawn.')) { ACC.claim = null; accModal(null); accRedraw(); } }
     else if (m.ask === 'clear') {
       if (await accDo(() => B().set('profiles', pid, { bio: '', links: { ig: '', tt: '', yt: '', fb: '' }, updatedAt: Date.now() }, true), 'Your bio and links are off your profile.')) {
         ACC.form = null; delete ACC.pub[pid]; accWantPub(pid, true); accModal(null); accRedraw(); }
@@ -940,7 +1335,10 @@ document.addEventListener('click', async e => {
     else if (m.ask === 'account') {
       if (await accDo(async () => {
         if (c && c.status === 'approved') await B().del('profiles', pid).catch(() => {});
-        await B().del('edits', uid).catch(() => {}); await B().del('claims', uid).catch(() => {}); await B().del('users', uid);
+        await B().del('edits', uid).catch(() => {}); await B().del('claims', uid).catch(() => {});
+        const mine = await B().list('reports', { where: ['uid', uid] }).catch(() => []);
+        for (const x of mine) await B().del('reports', x.id).catch(() => {});
+        await B().del('users', uid);
         await B().removeUser().catch(() => B().signOut());
       }, 'Your account is deleted.')) { accModal(null); HS.go('#/'); }
     }
@@ -976,8 +1374,25 @@ document.addEventListener('click', async e => {
     catch (x) { f.busy = false; f.err = accErr(x); }
     accRedraw();
   }
-  else if (act === 'adm-tab') { ACC.adm.tab = b.dataset.tab; accRedraw(); }
-  else if (act === 'adm-refresh') { accAdminLoad(); accRedraw(); }
+  else if (act === 'me-tab') { ACC.tab = b.dataset.tab; accRedraw(); const t = document.querySelector('.me-tabs'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView(); }
+  else if (act === 'clips') accClipsOpen(b.dataset.pid, b.dataset.mid, +b.dataset.at || 0);
+  else if (act === 'clip-prev' || act === 'clip-next') { if (m) accClipShow(m.i + (act === 'clip-next' ? 1 : -1)); }
+  else if (act === 'news') { const next = Object.assign({}, ACC.me, { news: !ACC.me.news }); accSaveMe(next, next.news ? 'News by email is on.' : 'News by email is off.'); }
+  else if (act === 'report') accReportOpen();
+  else if (act === 'report-send') { if (m) await accReportSend(); }
+  else if (act === 'card') accCardMake(b.dataset.pid);
+  else if (act === 'card-share') { if (m && m.file) navigator.share({ files: [m.file] }).catch(() => {}); }
+  else if (act === 'adm-tab') { ACC.adm.tab = b.dataset.tab; ACC.adm.open = ''; accRedraw(); }
+  else if (act === 'adm-refresh') { accAdminLoad(true); accRedraw(); }
+  else if (act === 'adm-filter') { ACC.adm.filter = b.dataset.f; accRedraw(); }
+  else if (act === 'adm-open') { ACC.adm.open = b.dataset.id; accRedraw(); }
+  else if (act === 'adm-close') { ACC.adm.open = ''; accRedraw(); }
+  else if (act === 'adm-mail') accCopy(b.dataset.mail, 'Email copied.');
+  else if (act === 'adm-copy') { const l = accAdmShown().map(u => u.email).filter(Boolean); accCopy(l.join(', '), l.length + ' email' + (l.length === 1 ? '' : 's') + ' copied.'); }
+  else if (act === 'adm-csv') accCsv(accAdmShown());
+  else if (act === 'adm-sure') accModal('ask', Object.assign({ ask: 'adm', doit: b.dataset.do, id: b.dataset.id, danger: true }, b.dataset.do === 'adm-clear'
+    ? { title: 'Clear bio and links?', text: 'They come off the public profile. The badge stays.', yes: 'Clear them' }
+    : { title: 'Remove verification?', text: 'The badge, bio, links and approved corrections come off the profile.', yes: 'Remove it' }));
   else if (/^adm-/.test(act)) { b.disabled = true; await accAdmin(act, b.dataset.id); }
 });
 
