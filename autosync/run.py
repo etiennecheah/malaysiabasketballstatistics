@@ -304,7 +304,7 @@ def build(fp, why):
     # public/ (build_site.py): a page per player, competition, team and box score, the app and its data
     shutil.copytree(os.path.join(ROOT, 'public'), OUT)
     shutil.copytree(os.path.join(ROOT, 'pbp'), os.path.join(OUT, 'pbp'))
-    shutil.copytree(os.path.join(ROOT, 'stats'), os.path.join(OUT, 'stats'))      # Lineups and Clutch, one file per competition
+    shutil.copytree(os.path.join(ROOT, 'stats'), os.path.join(OUT, 'stats'), dirs_exist_ok=True)   # data, beside the Stats pages
     json.dump({'inputs': fp, 'built': datetime.datetime.now(MYT).strftime('%Y-%m-%d %H:%M MYT'), 'why': why,
                'commit': sh('git', 'rev-parse', 'HEAD', check=False)},
               open(os.path.join(OUT, 'build.json'), 'w'))
