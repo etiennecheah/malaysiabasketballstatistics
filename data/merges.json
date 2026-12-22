@@ -1659,9 +1659,11 @@
   {
    "canonical": "2615574",
    "aliases": [
-    "2861103"
+    "2861103",
+    "2889582"
    ],
-   "note": "2026-11-05: MBL 2026 roster record (or older duplicate) of the same player - same date of birth, same name in another order/spelling, competitions disjoint"
+   "note": "2026-11-05: MBL 2026 roster record (or older duplicate) of the same player - same date of birth, same name in another order/spelling, competitions disjoint | 2026-12-22, confirmed by the owner: Jun Wei Lim, Selangor Hornbills #6 in MBL 2026/27. The MBL roster page lists 2889582 (box scores of 19-20 Dec) while his earlier MBL games and his Perak / Speed Hunters career (85 box lines) are 2615574; same dob 4/6/02 and 176 cm on both. rebuild: both records are in MBL 2026/27 (50458), so that season line is rebuilt from the box scores",
+   "rebuild": true
   },
   {
    "canonical": "1900639",
