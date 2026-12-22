@@ -84,5 +84,46 @@
     ]
    ]
   ]
+ },
+ "34526": {
+  "note": "The source publishes the tables of Groups GA and GB only, so all four first-round group tables are worked out here from the results, using the groups in the source's schedule: 2 points a win, 1 a loss; teams level on points are separated by the games between them, then by points difference (FIBA rules).",
+  "groups": [
+   [
+    "Normal Season — Group GA",
+    [
+     "Selangor(1)",
+     "Kuala Lumpur(1)",
+     "Pulau Pinang",
+     "Johor(2)"
+    ]
+   ],
+   [
+    "Normal Season — Group GB",
+    [
+     "Johor(1)",
+     "Perak",
+     "Kuala Lumpur(2)",
+     "Kelantan"
+    ]
+   ],
+   [
+    "Normal Season — Group GC",
+    [
+     "Selangor(2)",
+     "Sabah",
+     "Sarawak",
+     "Terengganu"
+    ]
+   ],
+   [
+    "Normal Season — Group GD",
+    [
+     "Negeri Sembilan",
+     "Kedah",
+     "Pahang",
+     "Melaka"
+    ]
+   ]
+  ]
  }
 }
