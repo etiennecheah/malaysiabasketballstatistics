@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797944407.9909554,
-  "fp": "db69861d93385c3c70ed"
+  "at": 1797947468.5492404,
+  "fp": "4e4e9cd27550746dbd8a"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -28,15 +28,7 @@
   "50561": "2026-12-22",
   "50562": "2026-12-22"
  },
- "fail": {
-  "build": {
-   "fp": "73bc48494d748ff37aa8",
-   "last": 1797946973.8108032,
-   "msg": "[Errno 17] File exists: '/home/runner/work/malaysiabasketballstatistics/malaysiabasketballstatistics/_site/stats'",
-   "n": 1,
-   "next": 1797947573.8108032
-  }
- },
+ "fail": {},
  "full": {
   "26279": 1791577474.9493973,
   "34526": 1797925274.0701096,
