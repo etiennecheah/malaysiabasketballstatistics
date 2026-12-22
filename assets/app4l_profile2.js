@@ -735,6 +735,55 @@ function pvcGame(pid, d, mid, clips) {
     oppName: lg ? lg.oppName : g ? pvCase(home ? g.a : g.h) : oppName, oppRaw: lg ? lg.oppRaw : g ? (home ? g.a : g.h) : oppName };
 }
 
+/* one game's card: its result, then the player with its baskets beside it (shut: the header only, nothing loaded);
+   inside a tournament box the competition is left out of the date line */
+function pvcCard(pid, x, open, base, inT) {
+  const c0 = x.clips[0], comp = COMP_BY_ID[x.cid], l = x.lg && x.lg.l, tag = x.lg ? 'a' : 'div';
+  const head = `<div class="pv-games pvc-hd"><${tag} class="gm"${x.lg ? ` href="#/c/${x.cid}/box/${x.mid}"` : ''}>
+    ${x.own != null ? `<span class="res ${x.win ? 'w' : 'l'}">${x.win ? 'W' : 'L'}</span>` : '<span></span>'}
+    <div class="mid"><div class="o">${crest(x.oppRaw, 20)}<span>${x.home ? 'vs' : '@'} ${esc(x.oppName)}</span>${x.own != null ? `<span class="sc">${x.own}–${x.opp}</span>` : ''}</div>
+      <div class="c">${x.date ? pvDay(x.date) : ''}${comp && !inT ? ' · ' + esc(pvShortKey(tierKey(comp))) : ''}${x.lg && x.lg.phase ? ' · ' + esc(x.lg.phase) : ''}</div></div>
+    <div class="line">${l ? `<span><b>${fmt0(l.pts)}</b>pts</span> <span><i>${fmt0(l.fgm)}/${fmt0(l.fga)}</i> FG</span> <span><i>${fmt0(l.tpm)}/${fmt0(l.tpa)}</i> 3P</span>`
+      : `<span><b>${x.clips.length}</b>${x.clips.length === 1 ? 'basket' : 'baskets'}</span>`}</div></${tag}>${pvcToggleBtn(x, open)}</div>`;
+  const items = x.clips.map((c, i) => {
+    const us = c['s' + x.side], them = c['s' + (x.side === 'a' ? 'b' : 'a')], dif = us - them;
+    const st = dif > 0 ? `up ${dif}` : dif < 0 ? `down ${-dif}` : 'tied';
+    const f = esc(x.mid + '/' + c.f);
+    return `<li><button type="button" class="pvc-it${i === 0 ? ' on' : ''}" data-pvc="${i}" data-f="${f}" data-cap="${esc(pvcWhen(c) + ' · ' + c.shot + ' · ' + (i + 1) + ' of ' + x.clips.length)}" aria-current="${i === 0}" aria-label="${esc(pvcWhen(c) + ', ' + c.shot + ', ' + us + '–' + them)}">
+      <span class="th"><img src="${base}${f}.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></span>
+      <span class="tx"><b>${esc(c.shot)}</b><small>${pvcWhen(c)}${(c.tags || []).length ? ' · ' + c.tags.map(esc).join(' · ') : ''}</small></span>
+      <span class="pt p${c.pts}">+${c.pts}</span>
+      <span class="sc"><b>${us}–${them}</b><small>${st}</small></span></button></li>`;
+  }).join('');
+  const f0 = esc(x.mid + '/' + c0.f);
+  // a shut game loads nothing: its first clip and poster are set when it is opened (pvcToggle)
+  const media = `${open ? '' : 'data-'}poster="${base}${f0}.jpg" ${open ? '' : 'data-'}src="${base}${f0}.mp4"`;
+  return `<div class="card pv-card pvc-game${open ? '' : ' shut'}" data-pvc-game="${esc(x.mid)}">${head}
+    <div class="pvc-body" id="${pvcBodyId(x.mid)}"${open ? '' : ' hidden'}>
+      <div class="pvc-stage"><video class="pvc-v" controls playsinline preload="none" data-i="0" ${media} aria-label="${esc(personName(pid))} scoring"></video>
+        <div class="pvc-now">${esc(pvcWhen(c0) + ' · ' + c0.shot + ' · 1 of ' + x.clips.length)}</div></div>
+      <div class="pvc-side"><ol class="pvc-list">${items}</ol></div>
+    </div></div>`;
+}
+
+/* the tournament boxes: a competition's name as the profile's game log writes it, the team he played for in it
+   (his box score line, else his roster entry), and an id for the jump buttons. Games of an event the site does
+   not hold share one box */
+const pvcTid = cid => 'pvct-' + (String(cid || 'other').replace(/[^\w-]/g, '') || 'other');
+// a long sponsor title ("MATRIX 66th MABA Agong Cup National Basketball Championships 2026 - Men") by what it is: "Agong Cup 2026"
+function pvcTname(cid) {
+  const c = COMP_BY_ID[cid]; if (!c) return 'Other games';
+  const n = c.label || c.name;
+  return n.length <= 40 ? n : pvShortKey(tierKey(c)) + (c.year ? ' ' + c.year : '');
+}
+function pvcTteam(pid, d, t) {
+  const lg = t.games.find(x => x.lg && x.lg.l && x.lg.l.team);
+  if (lg) return pvCase(lg.lg.l.team);
+  const reg = (BIO[pid] || {})[t.cid];
+  return reg && typeof TEAMS !== 'undefined' && TEAMS[reg.tid] ? pvCase(TEAMS[reg.tid]) : '';
+}
+const PVC_FLAT = 5, PVC_SHOW = 4;
+
 function pvcTab(pid, d) {
   if (PVC.state === 'loading' || PVC.state === 'idle') {
     PVC.want = true;
@@ -750,35 +799,33 @@ function pvcTab(pid, d) {
   const auto = `<label class="pvc-auto"><input type="checkbox" data-pvc-auto${PVC.next ? ' checked' : ''}> Play the next one</label>`;
   // each game opens and closes on its own (the user, 27 Nov 2026: "otherwise the page will be too long after upload
   // multiple game clips"): the newest game open, the older ones shut until asked for
-  const games = G.map((x, gi) => {
-    const open = gi === 0;
-    const c0 = x.clips[0], comp = COMP_BY_ID[x.cid], l = x.lg && x.lg.l, tag = x.lg ? 'a' : 'div';
-    const head = `<div class="pv-games pvc-hd"><${tag} class="gm"${x.lg ? ` href="#/c/${x.cid}/box/${x.mid}"` : ''}>
-      ${x.own != null ? `<span class="res ${x.win ? 'w' : 'l'}">${x.win ? 'W' : 'L'}</span>` : '<span></span>'}
-      <div class="mid"><div class="o">${crest(x.oppRaw, 20)}<span>${x.home ? 'vs' : '@'} ${esc(x.oppName)}</span>${x.own != null ? `<span class="sc">${x.own}–${x.opp}</span>` : ''}</div>
-        <div class="c">${x.date ? pvDay(x.date) : ''}${comp ? ' · ' + esc(pvShortKey(tierKey(comp))) : ''}${x.lg && x.lg.phase ? ' · ' + esc(x.lg.phase) : ''}</div></div>
-      <div class="line">${l ? `<span><b>${fmt0(l.pts)}</b>pts</span> <span><i>${fmt0(l.fgm)}/${fmt0(l.fga)}</i> FG</span> <span><i>${fmt0(l.tpm)}/${fmt0(l.tpa)}</i> 3P</span>`
-        : `<span><b>${x.clips.length}</b>${x.clips.length === 1 ? 'basket' : 'baskets'}</span>`}</div></${tag}>${pvcToggleBtn(x, open)}</div>`;
-    const items = x.clips.map((c, i) => {
-      const us = c['s' + x.side], them = c['s' + (x.side === 'a' ? 'b' : 'a')], dif = us - them;
-      const st = dif > 0 ? `up ${dif}` : dif < 0 ? `down ${-dif}` : 'tied';
-      const f = esc(x.mid + '/' + c.f);
-      return `<li><button type="button" class="pvc-it${i === 0 ? ' on' : ''}" data-pvc="${i}" data-f="${f}" data-cap="${esc(pvcWhen(c) + ' · ' + c.shot + ' · ' + (i + 1) + ' of ' + x.clips.length)}" aria-current="${i === 0}" aria-label="${esc(pvcWhen(c) + ', ' + c.shot + ', ' + us + '–' + them)}">
-        <span class="th"><img src="${base}${f}.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></span>
-        <span class="tx"><b>${esc(c.shot)}</b><small>${pvcWhen(c)}${(c.tags || []).length ? ' · ' + c.tags.map(esc).join(' · ') : ''}</small></span>
-        <span class="pt p${c.pts}">+${c.pts}</span>
-        <span class="sc"><b>${us}–${them}</b><small>${st}</small></span></button></li>`;
+  const card = (x, open, inT) => pvcCard(pid, x, open, base, inT);
+  // a player with clips in two or more tournaments, or more than PVC_FLAT games, gets them in one box per
+  // tournament (the user, 22 Dec 2026, Ting Chun Hong's 18 games: "separate the games by tournaments ... that allows
+  // user to open and close"): the box is the tournament and the team he played for, nothing more; the newest
+  // tournament open with its newest game, the others shut; a long one shows its PVC_SHOW newest games first
+  const T = [];
+  G.forEach(x => { let t = T.find(y => y.cid === x.cid); if (!t) T.push(t = { cid: x.cid, games: [] }); t.games.push(x); });
+  let games;
+  if (T.length < 2 && G.length <= PVC_FLAT) games = G.map((x, gi) => card(x, gi === 0)).join('');
+  else {
+    const chips = T.length > 1 ? `<div class="pvc-jump" role="group" aria-label="Tournaments">${T.map(t => {
+      const c = COMP_BY_ID[t.cid];
+      return `<button type="button" data-pvc-jump="${esc(pvcTid(t.cid))}">${c ? compCrest(c, 24) : ''}<span>${esc(pvcTname(t.cid))}</span></button>`; }).join('')}</div>` : '';
+    games = chips + T.map((t, ti) => {
+      const open = ti === 0, c = COMP_BY_ID[t.cid], team = pvcTteam(pid, d, t), id = pvcTid(t.cid);
+      const shown = t.games.slice(0, PVC_SHOW), rest = t.games.slice(PVC_SHOW);
+      return `<section class="pvc-t${open ? ' open' : ''}" id="${id}" data-pvc-t>
+        <button type="button" class="pvc-th" data-pvc-th aria-expanded="${open}" aria-controls="${id}-b">
+          <span class="pvc-tl">${c ? compCrest(c, 40) : ''}</span>
+          <span class="pvc-tn"><b>${esc(pvcTname(t.cid))}</b>${team ? `<small>${esc(team)}</small>` : ''}</span>
+          <i aria-hidden="true"></i></button>
+        <div class="pvc-tb" id="${id}-b"${open ? '' : ' hidden'}>${shown.map((x, gi) => card(x, open && gi === 0, true)).join('')}${rest.length ? `
+          <div class="pvc-older" hidden>${rest.map(x => card(x, false, true)).join('')}</div>
+          <button type="button" class="pvc-more" data-pvc-more>Show ${rest.length} older game${rest.length === 1 ? '' : 's'}</button>` : ''}</div>
+      </section>`;
     }).join('');
-    const f0 = esc(x.mid + '/' + c0.f);
-    // a shut game loads nothing: its first clip and poster are set when it is opened (pvcToggle)
-    const media = `${open ? '' : 'data-'}poster="${base}${f0}.jpg" ${open ? '' : 'data-'}src="${base}${f0}.mp4"`;
-    return `<div class="card pv-card pvc-game${open ? '' : ' shut'}" data-pvc-game="${esc(x.mid)}">${head}
-      <div class="pvc-body" id="${pvcBodyId(x.mid)}"${open ? '' : ' hidden'}>
-        <div class="pvc-stage"><video class="pvc-v" controls playsinline preload="none" data-i="0" ${media} aria-label="${esc(personName(pid))} scoring"></video>
-          <div class="pvc-now">${esc(pvcWhen(c0) + ' · ' + c0.shot + ' · 1 of ' + x.clips.length)}</div></div>
-        <div class="pvc-side"><ol class="pvc-list">${items}</ol></div>
-      </div></div>`;
-  }).join('');
+  }
   const src = [...new Set(G.map(x => x.m.src).filter(Boolean))].join(', ') || 'broadcast';
   return pvSec('Scoring clips', sub, auto, games + `<div class="pv-note">Cut from each game's ${esc(src)} by the HoopStatsMY Film Room: every made two and three, free throws left out. A clip starts a few seconds before the shot. The score beside each basket is the one right after it, the player's team first.</div>`, 'pvc');
 }
@@ -801,6 +848,18 @@ function pvcToggle(box) {
   }
   if (v && open && !v.getAttribute('src') && v.dataset.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; }
   if (v && !open) v.pause();
+}
+
+/* open or close one tournament box (keep: only open it); closing stops any clip in it. A box opened with
+   none of its games open opens its newest, so the first thing in it is a basket to watch */
+function pvcTOpen(box, keep) {
+  if (!box) return;
+  const open = keep || !box.classList.contains('open'), body = box.querySelector('.pvc-tb'), h = box.querySelector('[data-pvc-th]');
+  box.classList.toggle('open', open);
+  if (body) body.hidden = !open;
+  if (h) h.setAttribute('aria-expanded', open);
+  if (!open) box.querySelectorAll('.pvc-v').forEach(v => v.pause());
+  else if (!box.querySelector('.pvc-game:not(.shut)')) pvcToggle(box.querySelector('.pvc-game'));
 }
 
 /* play basket i of one game in its own player; only one game plays at a time */
@@ -827,6 +886,17 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('[data-pvc-tg]');
     if (t) { e.preventDefault(); pvcToggle(t.closest('.pvc-game')); return; }
+    const th = e.target.closest && e.target.closest('[data-pvc-th]');
+    if (th) { e.preventDefault(); pvcTOpen(th.closest('[data-pvc-t]')); return; }
+    const mo = e.target.closest && e.target.closest('[data-pvc-more]');
+    if (mo) { e.preventDefault(); const o = mo.parentNode.querySelector('.pvc-older'); if (o) o.hidden = false; mo.remove(); return; }
+    const j = e.target.closest && e.target.closest('[data-pvc-jump]');
+    if (j) {
+      e.preventDefault();
+      const box = document.getElementById(j.dataset.pvcJump);
+      if (box) { pvcTOpen(box, true); box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+      return;
+    }
     const b = e.target.closest && e.target.closest('[data-pvc]');
     if (!b) return;
     e.preventDefault();

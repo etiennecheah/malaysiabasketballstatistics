@@ -8621,6 +8621,43 @@ a.td-feat:hover{ transform:translateY(-3px); box-shadow:var(--shadow-2); text-de
   .pvc-it .th{ width:76px; }
 }
 @media (prefers-reduced-motion: reduce){ .pvc-it, .pvc-tg, .pvc-tg i{ transition:none; } }
+/* games in one box per tournament (pvcTab: clips in two or more tournaments, or more than five games): the box
+   is the competition's mark, its name and the team he played for; it opens and closes, the games inside as before */
+.pvc-jump{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 0 14px; padding:2px; }
+.pvc-jump::-webkit-scrollbar{ display:none; }
+.pvc-jump button{ flex:none; display:inline-flex; align-items:center; gap:8px; max-width:280px; min-height:40px; padding:6px 14px 6px 7px;
+  border:1px solid var(--border); border-radius:999px; background:var(--surface); color:var(--text); font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+.pvc-jump button span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pvc-jump button:hover{ border-color:var(--text-faint); }
+.pvc-jump .comp-crest, .pvc-jump .swatch{ flex:none; border-radius:6px; }
+.pvc-t{ background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden; scroll-margin-top:84px; }
+.pvc-th{ width:100%; display:grid; grid-template-columns:auto minmax(0,1fr) 22px; align-items:center; gap:14px; padding:14px 18px; min-height:64px;
+  border:0; background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; transition:background .15s var(--ease); }
+.pvc-th:hover{ background:var(--surface-alt); }
+.pvc-th:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.pvc-tl{ display:flex; }
+.pvc-tl .comp-crest, .pvc-tl .swatch{ border-radius:10px; }
+.pvc-tn{ min-width:0; }
+.pvc-tn b{ display:block; font-weight:700; font-size:16px; line-height:1.3; }
+.pvc-tn small{ display:block; margin-top:2px; font-size:13px; color:var(--text-faint); }
+.pvc-th i{ justify-self:center; width:9px; height:9px; border-right:2px solid var(--text-muted); border-bottom:2px solid var(--text-muted);
+  transform:translateY(-3px) rotate(45deg); transition:transform .2s var(--ease); }
+.pvc-t.open .pvc-th i{ transform:translateY(2px) rotate(-135deg); }
+.pvc-tb{ border-top:1px solid var(--hair); background:var(--bg); padding:14px; }
+.pvc-tb[hidden], .pvc-older[hidden]{ display:none; }
+.pvc-tb .pvc-game{ margin-bottom:12px; }
+.pvc-tb .pvc-game.shut{ margin-bottom:10px; }
+.pvc-tb > :last-child, .pvc-older > :last-child{ margin-bottom:0; }
+.pvc-older{ margin-bottom:12px; }
+.pvc-more{ width:100%; min-height:46px; padding:12px; border:1px dashed var(--border); border-radius:12px; background:var(--surface);
+  color:var(--text-muted); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.pvc-more:hover{ color:var(--text); border-style:solid; }
+@media (max-width:640px){
+  .pvc-th{ padding:12px 14px; gap:12px; }
+  .pvc-tb{ padding:10px; }
+}
+@media (prefers-reduced-motion: reduce){ .pvc-th, .pvc-th i{ transition:none; } }
+
 
 /* >>> WIN PROBABILITY (app4zr_wp.js) >>> */
 /* The Win Probability tab of a finished game and the win bar on a live game. Team colours
