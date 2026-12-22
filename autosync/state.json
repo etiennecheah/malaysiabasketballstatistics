@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1797925196.2163475,
-  "fp": "0cd96ee4f1fbccdeb144"
+  "at": 1797925791.106587,
+  "fp": "7d8d802586c68529c715"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -16,6 +16,7 @@
   "25502": "2026-10-10",
   "25503": "2026-10-10",
   "26279": "2026-10-10",
+  "34526": "2026-12-22",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
   "48654": "2026-12-22",
@@ -30,6 +31,7 @@
  "fail": {},
  "full": {
   "26279": 1791577474.9493973,
+  "34526": 1797925274.0701096,
   "35136": 1791565381.5329828,
   "38575": 1792080511.4872327,
   "48654": 1797316310.131384,
@@ -43,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 16:03  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 49-53 Kuala Lumpur  [2968418: the source's box score replaces the one from the live feed; rosters published for 14 of 15 teams]",
   "2026-12-19 16:26  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 42-70 Sarawak  [2968234: final 42-70 read from the live feed (the schedule page does not show it as final yet); 2968234: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 42 (Johor 2)); rosters published for 19 of 20 teams]",
   "2026-12-19 16:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 2 42-70 Sarawak; shot charts of 1 game  [2968234: the source's box score replaces the one from the live feed; rosters published for 19 of 20 teams]",
   "2026-12-19 17:01  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 fixtures, standings or season lines updated",
@@ -82,7 +83,8 @@
   "2026-12-21 22:05  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: final 79-83 read from the live feed (the schedule page does not show it as final yet); 2951474: box score taken from the live feed (the source has not published its box score)]",
   "2026-12-21 22:14  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: the source's box score replaces the one from the live feed]",
   "2026-12-22 03:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
-  "2026-12-22 10:08  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]"
+  "2026-12-22 10:08  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
+  "2026-12-22 15:49  sync: 29th MABA/MILO Lum Mun Chak Cup 15 & below NBC for Girls 2022 \u2014 Selangor(2) 49-31 Terengganu; Pulau Pinang 46-62 Kuala Lumpur(1); Kuala Lumpur(2) 51-22 Kelantan; Melaka 30-87 Negeri Sembilan; Pahang 43-50 Kedah; Selangor(1) 87-18 Pulau Pinang; Kuala Lumpur(1) 59-11 Johor(2); Sabah 63-62 Selangor(2); Terengganu 36-64 Sarawak; Kelantan 8-110 Johor(1); Perak 57-32 Kuala Lumpur(2); Kedah 69-31 Melaka; Pahang 28-47 Negeri Sembilan; Kelantan 24-81 Perak; Johor(1) 64-8 Kuala Lumpur(2); Sarawak 65-67 Sabah; Pulau Pinang 63-43 Johor(2); Selangor(1) 66-29 Kuala Lumpur(1); Sabah 44-26 Terengganu; Selangor(2) 53-50 Sarawak; Johor(2) 31-82 Selangor(1); Perak 32-77 Johor(1); Melaka 39-71 Pahang; Negeri Sembilan 65-41 Kedah; Selangor(1) 68-35 Perak; Kedah 64-70 Sabah; Johor(2) 62-61 Terengganu; Johor(1) 69-49 Kuala Lumpur(1); Kelantan 19-53 Melaka; Negeri Sembilan 56-44 Selangor(2); Pulau Pinang 58-50 Sarawak; Kuala Lumpur(1) 38-44 Perak; Kuala Lumpur(2) 23-52 Pahang; Selangor(2) 69-45 Kedah; Terengganu 80-32 Kelantan; Johor(1) 60-44 Selangor(1); Sabah 55-58 Negeri Sembilan; Johor(2) 60-40 Melaka; Kuala Lumpur(1) 61-23 Kedah; Sarawak 82-36 Kuala Lumpur(2); Perak 40-51 Selangor(2); Pulau Pinang 60-47 Pahang; Johor(1) 79-51 Sabah; Selangor(1) 69-20 Negeri Sembilan; Sabah 49-50 Negeri Sembilan; Johor(1) 52-62 Selangor(1); shot charts of 46 games  [2136076: shot chart draws 178 attempts, the box score has 179 FGA]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
