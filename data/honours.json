@@ -3709,7 +3709,7 @@
    "comp": "National U15 Championship 2022 - Girls",
    "short": "National U15",
    "team": "Selangor 1",
-   "champ": false,
+   "champ": true,
    "awards": [
     "Finals MVP",
     "DPOY"
@@ -3830,7 +3830,7 @@
    "comp": "National U15 Championship 2022 - Girls",
    "short": "National U15",
    "team": "Selangor 1",
-   "champ": false,
+   "champ": true,
    "awards": [
     "MVP"
    ]
