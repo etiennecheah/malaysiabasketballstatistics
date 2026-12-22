@@ -39,7 +39,8 @@ function fmtClk(clk) {
   const p = String(clk).split(':');
   return p.length >= 2 ? p[0] + ':' + p[1] : clk;
 }
-function matchHead(cid, mid, tab) {
+// what a game's pages share: the sections it has, its quarter scores and its status line
+function matchInfo(cid, mid) {
   const c = COMP_BY_ID[cid];
   const g = matchGame(cid, mid);
   const b = getBox(mid);
@@ -54,105 +55,37 @@ function matchHead(cid, mid, tab) {
   // win probability wherever the game is final with a play-by-play (app4zr_wp.js)
   if (typeof hasWP === 'function' && hasWP(cid, mid)) tabs.push(['wp', 'Win Probability', true]);
   const status = g.st === 'COMPLETE' ? (g.ff ? 'Forfeit · awarded 20–0' : g.hs == null ? 'Final · score not published' : g.sb ? 'Final · score from the box score' : 'Final') : g.st === 'NOT_PLAYED' ? 'Not played' : g.st;
+  return { g, tabs, periods, status, round: phaseLabel(c, mid) };
+}
+function matchHead(cid, mid, tab) {
   // the header, line score, game flow and section tabs are drawn by app4zj_gamebox.js
-  return GBX.head({ cid, mid, g, tab, tabs, periods, status, round: phaseLabel(c, mid) });
+  return GBX.head(Object.assign(matchInfo(cid, mid), { cid, mid, tab }));
 }
 
-/* -------------------- Play-by-play (FIBA-style) -------------------- */
+/* -------------------- Play-by-play -------------------- */
 /* Names reach the page in two spellings ("Chong Kee, Damian Ghai" and "Damian Ghai
    Chong Kee"), so a name matches on its sorted set of words. */
 function normName(n) {
   return String(n || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
 }
+/* The page itself is drawn by app4jb_playbyplay.js (PBX); this picks what it shows while the
+   competition's plays are on their way. */
 function renderPBP(cid, mid) {
   const g = matchGame(cid, mid);
   if (!g) return `<div class="page"><div class="card"><div class="note" style="border-top:none;">Game not found.</div></div></div>`;
-  const head = matchHead(cid, mid, 'pbp');
-  if (!hasPbp(mid)) return head + `<div class="card"><div class="empty-row"><span class="empty-dot"></span>Play-by-play for this game hasn't been captured yet — it's being rolled out competition by competition.</div></div></div>`;
-
+  if (!hasPbp(mid)) return matchHead(cid, mid, 'pbp') + `<div class="card"><div class="empty-row"><span class="empty-dot"></span>Play-by-play for this game hasn't been captured yet — it's being rolled out competition by competition.</div></div></div>`;
   // the competition's compact file loads on demand; show a resting state while it arrives
   ensurePbp(cid);
+  // the clip index and the game's shot chart are small: asked for now, they are usually here before the plays are,
+  // so the page is drawn once with everything rather than again as each one lands
+  if (typeof pvcLoad === 'function') pvcLoad();
+  if (typeof hasGameShots === 'function' && hasGameShots(cid, mid)) ensureGameShots(mid);
   const data = PBP_DATA[cid];
-  if (!data) {
-    if (PBP_ST[cid] === 'error') return head + `<div class="card"><div class="empty-row"><span class="empty-dot"></span>Couldn't load the play-by-play for this competition.</div></div></div>`;
-    return head + `<div class="card pbp-card"><div class="pbp-loading"><span class="pbp-spin"></span>Loading play-by-play…</div></div></div>`;
-  }
-  const rec = data.G[mid];
-  if (!rec) return head + `<div class="card"><div class="empty-row"><span class="empty-dot"></span>No play-by-play for this game.</div></div></div>`;
-  const hc = teamColor(g.h), ac = teamColor(g.a);
-  const pers = [...new Set(rec.e.map(e => String(e[0])))].sort((a, b) => (+a) - (+b));
-  const tabbar = `<div class="pbp-tabs">
-    <button class="pbp-tab on" data-pbpper="all">All</button>
-    ${pers.map(p => `<button class="pbp-tab" data-pbpper="${esc(p)}">${perLabel(p)}</button>`).join('')}</div>`;
-  // Who is who: the play-by-play names a player by [jersey, name]; the box score
-  // carries the person id, so a player can link to their profile and, where the
-  // site has a portrait, show it on a scoring card.
-  const b = getBox(mid);
-  const byNum = {}, byName = {};
-  (b && b.p || []).forEach(l => {
-    if (!l.pid) return;
-    const side = l.team === g.h ? 1 : l.team === g.a ? 2 : 0;
-    if (!side) return;
-    if (l.num != null && l.num !== '') byNum[side + ':' + String(l.num)] = l.pid;
-    const nm = l.name || personName(l.pid);
-    if (nm) byName[side + ':' + normName(nm)] = l.pid;
-  });
-  const pidOf = (t, pl) => pl ? (byNum[t + ':' + String(pl[0])] || byName[t + ':' + normName(pl[1])] || null) : null;
-
-  // "80-69": the scoring side's number carries the weight, as on FIBA's feed
-  const scoreHtml = (run, t) => {
-    const [h, a] = run.split('-');
-    return t === 1 ? `<b>${esc(h)}</b> - ${esc(a)}` : t === 2 ? `${esc(h)} - <b>${esc(a)}</b>` : `${esc(h)} - ${esc(a)}`;
-  };
-  const who = (t, pl, pid) => {
-    if (!pl) return '';
-    const nm = pid ? `<a href="#/p/${pid}">${esc(pl[1])}</a>` : esc(pl[1]);
-    return `${pl[0] ? `<span class="pbp-no">${esc(pl[0])}</span> ` : ''}<b class="pbp-nm">${nm}</b>`;
-  };
-
-  let run = '0-0', rh = 0, ra = 0;
-  const rows = rec.e.map(e => {
-    // compact event: [period, team, "MM:SS", playerIdx, actionIdx, "h-a"|""]
-    const per = String(e[0]), t = e[1], clk = e[2], pi = e[3], act = data.A[e[4]] || '', sc = e[5];
-    let pts = 0;
-    if (sc) {
-      const [h, a] = sc.split('-').map(Number);
-      pts = t === 1 ? h - rh : t === 2 ? a - ra : 0;
-      rh = h; ra = a; run = sc;
-    }
-    if (t === 0) {
-      const big = /Game (start|end)|End of/i.test(act);
-      return `<div class="pbprow pbp-neutral ${big ? 'big' : ''}" data-per="${esc(per)}"><span class="pbp-t">${esc(clk)}</span><span class="pbp-nb">${esc(act)}</span><span class="pbp-run">${scoreHtml(run, 0)}</span></div>`;
-    }
-    const pl = pi >= 0 ? data.P[pi] : null;   // [num, name]
-    const side = t === 1 ? 'h' : 'a';
-    const team = t === 1 ? g.h : g.a;
-    const col = t === 1 ? hc : ac;
-    const pid = pidOf(t, pl);
-    if (sc && pts > 0) {
-      // a scoring play gets the tall FIBA card: team panel with the clock, the
-      // crest and the scorer's portrait (or their jersey number when there's none)
-      const face = pid && PHOTOS[pid]
-        ? `<a class="pbp-face" href="#/p/${pid}"><img src="${PHOTOS[pid]}" alt=""></a>`
-        : (j => `<span class="pbp-jersey ${String(j).length > 2 ? 'long' : ''}">${esc(j)}</span>`)(pl && pl[0] ? pl[0] : (pl ? initials(pl[1]) : teamCode(team)));
-      return `<div class="pbprow pbp-${side} pbp-big" data-per="${esc(per)}" style="--tc:${col}">
-        <div class="pbp-side"><span class="pbp-t">${esc(clk)}</span><span class="pbp-crest">${crest(team, 22)}</span>${face}</div>
-        <div class="pbp-main">
-          <div class="pbp-who">${who(t, pl, pid) || esc(team)}</div>
-          <div class="pbp-what"><span class="pbp-pts">+${pts}</span><span class="pbp-ac">${esc(act)}</span></div>
-        </div>
-        <span class="pbp-run on">${scoreHtml(run, t)}</span>
-      </div>`;
-    }
-    const isSubOut = /Substitution out/i.test(act);
-    return `<div class="pbprow pbp-${side}" data-per="${esc(per)}" style="--tc:${col}">
-      <span class="pbp-t">${esc(clk)}</span>
-      <span class="pbp-crest">${crest(team, 18)}</span>
-      <span class="pbp-line">${who(t, pl, pid)} <span class="pbp-ac ${isSubOut ? 'sub-out' : ''}">${esc(act)}</span></span>
-      <span class="pbp-run">${scoreHtml(run, 0)}</span>
-    </div>`;
-  }).join('');
-  return head + `<div class="card pbp-card">${tabbar}<div class="pbpx" data-per="all">${rows}</div></div></div>`;
+  const say = t => `<div class="empty-row"><span class="empty-dot"></span>${t}</div>`;
+  const wait = data ? (data.G[mid] ? '' : say('No play-by-play for this game.'))
+    : PBP_ST[cid] === 'error' ? say("Couldn't load the play-by-play for this competition.")
+    : `<div class="pbp-loading"><span class="pbp-spin"></span>Loading play-by-play…</div>`;
+  return PBX.page(Object.assign(matchInfo(cid, mid), { cid, mid, wait }));
 }
 
 /* -------------------- Team analysis (computed from the box score) -------------------- */

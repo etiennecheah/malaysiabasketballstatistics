@@ -698,6 +698,8 @@ function pvcLoad() {
       }).catch(() => {});
     // the profile on screen gets its tab now (or, opened at /clips, its clips)
     if (ROUTE_PID && (pvcHas(ROUTE_PID) || PVC.want)) softRoute();
+    // a game's play-by-play on screen gets its video buttons now (app4jb_playbyplay.js)
+    if (typeof PBX !== 'undefined') PBX.clipsArrived();
   });
 }
 const pvcOf = pid => (PVC.idx && PVC.idx.players[pid]) || {};

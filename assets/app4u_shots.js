@@ -29,7 +29,7 @@ function smLoad(url, key, st, data) {
   st[key] = 'loading';
   const s = document.createElement('script');
   s.src = HS.BASE + url;
-  const done = ok => { st[key] = ok && data[key] ? 'done' : 'error'; if (/\/(shots|report)$/.test(HS.hash()) || /\/compare\//.test(HS.hash()) || /\/shots\/[^/]+$/.test(HS.hash())) softRoute(); };   // the Report tab, the Compare page and a game's Shot chart read these files too
+  const done = ok => { st[key] = ok && data[key] ? 'done' : 'error'; if (/\/(shots|report)$/.test(HS.hash()) || /\/compare\//.test(HS.hash()) || /\/shots\/[^/]+$/.test(HS.hash()) || /\/pbp\/[^/]+$/.test(HS.hash())) softRoute(); };   // the Report tab, the Compare page, a game's Shot chart and its play-by-play read these files too
   s.onload = () => done(true); s.onerror = () => done(false);
   document.head.appendChild(s);
 }

@@ -329,7 +329,7 @@ const GBX = (() => {
     const g = GAME_BY_MID[mid];
     const svg = g && flowSvg(mid, g);
     if (svg) el.innerHTML = '<h2>Game flow</h2>' + svg;
-    else el.parentElement && el.parentElement.classList.add('gb-noflow'), el.remove();
+    else el.remove();
   }
   // a team's win–loss in this competition once this game is counted ("3–1")
   function record(cid, team, g) {
@@ -380,45 +380,19 @@ const GBX = (() => {
       <div class="gb-potg-s">${st}</div><span class="gb-potg-g" data-imtip="${esc(STAT_GLOSS.GmSc || 'Game Score')}">Game Score ${(Math.round(best.v * 10) / 10).toFixed(1)}</span></a>`;
   }
 
+  // the crumb, the scoreboard with the quarter scores and the section tabs are the same on every tab of a
+  // game, drawn by app4jb_playbyplay.js (PBX.header); these tabs add the game-flow card under it
   function head(o) {
-    const { cid, mid, g, tab, tabs, periods, status, round } = o;
-    const done = g.st === 'COMPLETE' && g.hs != null;
-    const w = done ? (+g.hs > +g.as ? 0 : +g.as > +g.hs ? 1 : -1) : -1;
-    const side = (s) => {
-      const nm = s ? g.a : g.h, rc = done ? record(cid, nm, g) : '';
-      return `<div class="gb-ht${s ? ' r' : ''}${w === s ? ' gb-won' : ''}">${s ? '' : crest(nm, 72)}<div><b>${esc(nm)}</b><small>${s ? 'Away' : 'Home'}${rc ? `<span class="gb-rec"> · ${rc}</span>` : ''}</small></div>${s ? crest(nm, 72) : ''}</div>`;
-    };
-    const when = [g.date ? fmtDate(g.date) : '', g.time || '', g.venue || ''].filter(Boolean).map(esc).join(' · ');
-    const btns = (typeof watchLink === 'function' ? watchLink(mid, g.st === 'COMPLETE' ? 'Watch the game with stats' : 'Watch with live stats', 'm-watch gb-pri') : '')
-      + (typeof scoutGameLinks === 'function' ? scoutGameLinks(mid, g) : '');
-    const hero = `<section class="gb-hero${done ? ' gb-done' : ''}">
-      <h1 class="sr-only">${esc(g.h)}${g.hs != null ? ' ' + fmt0(g.hs) + ' – ' + fmt0(g.as) + ' ' : ' v '}${esc(g.a)}</h1>
-      ${side(0)}
-      <div class="gb-hs"><div class="gb-fsc"><span class="${w === 0 ? 'w' : ''}">${fmt0(g.hs)}</span><i>–</i><span class="${w === 1 ? 'w' : ''}">${fmt0(g.as)}</span></div>
-        <div class="gb-chips2"><span class="gb-chip">${esc(status)}</span>${round ? `<span class="gb-chip gb-chip-r">${esc(round)}</span>` : ''}</div>
-        ${when ? `<small>${when}</small>` : ''}
-        ${btns ? `<div class="gb-hb">${btns}</div>` : ''}</div>
-      ${side(1)}
-    </section>`;
-    let lines = '';
-    if (periods && periods.length) {
-      const ql = i => i < 4 ? 'Q' + (i + 1) : 'OT' + (i > 4 ? i - 3 : '');
-      const ls = `<table class="gb-ls"><thead><tr><th>Team</th>${periods.map((p, i) => `<th>${ql(i)}</th>`).join('')}<th>Final</th></tr></thead><tbody>
-        ${[0, 1].map(s => `<tr><td><span>${crest(s ? g.a : g.h, 22)}<b>${esc(s ? g.a : g.h)}</b><em>${esc(watchCode(s ? g.a : g.h))}</em></span></td>${periods.map(p => `<td class="${n0(p[s]) > n0(p[1 - s]) ? 'gb-qw' : ''}">${fmt0(p[s])}</td>`).join('')}<td class="gb-fin">${fmt0(s ? g.as : g.hs)}</td></tr>`).join('')}</tbody></table>`;
-      let flow = '';
-      const canFlow = g.st === 'COMPLETE' && typeof hasPostgame === 'function' && hasPostgame(cid, mid);
-      if (canFlow) {
-        const svg = flowSvg(mid, g);
-        if (!svg && typeof ensurePostgame === 'function') ensurePostgame(mid);
-        flow = `<div class="gb-card gb-flow" id="gb-flow" data-mid="${esc(mid)}"><h2>Game flow</h2>${svg || '<div class="gb-flwait"></div>'}</div>`;
-      }
-      lines = `<div class="gb-fline${flow ? '' : ' gb-noflow'}"><div class="gb-card gb-lsc"><div class="gb-tw2">${ls}</div></div>${flow}</div>`;
+    const { cid, mid, g, periods } = o;
+    let flow = '';
+    if (periods && periods.length && g.st === 'COMPLETE' && typeof hasPostgame === 'function' && hasPostgame(cid, mid)) {
+      const svg = flowSvg(mid, g);
+      if (!svg && typeof ensurePostgame === 'function') ensurePostgame(mid);
+      flow = `<div class="gb-card gb-flow" id="gb-flow" data-mid="${esc(mid)}"><h2>Game flow</h2>${svg || '<div class="gb-flwait"></div>'}</div>`;
     }
-    const tabbar = `<nav class="gb-ftabs" aria-label="Game sections">${tabs.map(([k, l, ok]) =>
-      `<a class="${tab === k ? 'on' : ''}${ok ? '' : ' off'}" href="#/c/${cid}/${k}/${mid}"${tab === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
-    return `<div class="page gb-page">
-      <div class="crumb"><a href="#/c/${cid}/schedule">Games</a> / ${esc(g.h)} v ${esc(g.a)}</div>
-      ${hero}${lines}${tabbar}`;
+    return `<div class="page gb-page gb-match">
+      ${PBX.header(o)}
+      ${flow}`;
   }
 
   /* ---------------- a finished game: box score ---------------- */
@@ -477,5 +451,5 @@ const GBX = (() => {
     t.dataset.show = b.dataset.gbt;
     w.querySelectorAll('[data-gbt]').forEach(x => x.setAttribute('aria-pressed', x === b));
   });
-  return { table, live, head, box, flowReady, face, HUE };
+  return { table, live, head, box, record, flowReady, face, short, HUE };
 })();
