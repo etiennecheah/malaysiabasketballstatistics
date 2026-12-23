@@ -85,10 +85,23 @@ function accPlain(v) {
   if ('mapValue' in v) { const o = {}; Object.entries(v.mapValue.fields || {}).forEach(([k, x]) => { o[k] = accPlain(x); }); return o; }
   return null;
 }
+// The clip videos (clips.hoopstats.my) are sent only to a browser that carries a signed-in person's pass:
+// the Firebase ID token, kept in a cookie and checked by clips-gate/worker.js.
+function accPass(token) {
+  const site = location.hostname.endsWith('hoopstats.my') ? '; Domain=hoopstats.my; Secure' : '';
+  document.cookie = 'hs_pass=' + token + '; Path=/; SameSite=Lax' + site + '; Max-Age=' + (token ? 3600 : 0);
+}
+function accClipPass(A, auth) {
+  const renew = u => { if (u) u.getIdToken().then(accPass).catch(() => {}); };
+  A.onIdTokenChanged(auth, u => { if (u) renew(u); else accPass(''); });
+  // a token lasts an hour: ask again while the page is open, so the pass does not run out in mid-watching
+  setInterval(() => renew(auth.currentUser), 4 * 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renew(auth.currentUser); });
+}
 function accFirebase() {
   let auth, db, A, F, loading;
   const load = () => loading || (loading = Promise.all([import(ACC_SDK + 'firebase-app.js'), import(ACC_SDK + 'firebase-auth.js'), import(ACC_SDK + 'firebase-firestore.js')])
-    .then(([appM, authM, fsM]) => { A = authM; F = fsM; const app = appM.initializeApp(ACC_CFG); auth = A.getAuth(app); db = F.getFirestore(app); })
+    .then(([appM, authM, fsM]) => { A = authM; F = fsM; const app = appM.initializeApp(ACC_CFG); auth = A.getAuth(app); db = F.getFirestore(app); accClipPass(A, auth); })
     .catch(e => { loading = null; throw e; }));
   const ref = (col, id) => F.doc(db, col, id);
   return {
