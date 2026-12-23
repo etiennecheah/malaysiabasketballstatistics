@@ -1,0 +1,12 @@
+// The lock on clips.hoopstats.my videos. Published by .github/workflows/clips-gate.yml, apart from the site.
+{
+  "name": "hoopstatsmy-clips-gate",
+  "account_id": "3dc6462533d9b3f65a06d2dc012acec4",
+  "compatibility_date": "2026-10-01",
+  "main": "worker.js",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "clips.hoopstats.my/fiba-134213/012-35fa236b.jpg*", "zone_name": "hoopstats.my" }
+  ]
+}
