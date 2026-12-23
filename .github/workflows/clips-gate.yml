@@ -1,0 +1,24 @@
+name: clips-gate
+# Publishes the lock on clips.hoopstats.my videos (clips-gate/), only when those files change.
+on:
+  push:
+    branches: [main]
+    paths: ['clips-gate/**', '.github/workflows/clips-gate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clips-gate
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: publish to Cloudflare
+        working-directory: clips-gate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.177.0 deploy
