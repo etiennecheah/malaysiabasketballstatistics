@@ -1,6 +1,10 @@
 {
  "how": "Highlight videos from the SidelineHoopsMY YouTube channel. A video with \"game\" (the match id, the number at the end of its box-score address) gets a Highlights tab on that game; \"players\" (player ids) puts it on those profiles; \"skip\": true keeps it off the site. autosync/videos.py adds new uploads with no match of their own, and the build matches them by the team names and date in the title, or by a player's full name. To correct one, give it \"game\", \"players\" or \"skip\" here and commit.",
  "videos": [
+  {"id": "JDlyd2vuNO4", "date": "2026-12-23", "title": "Hon Seng Chen action in Port Dickson | National U15 2026 | Full Scoring clips"},
+  {"id": "vV4CBqvVjJY", "date": "2026-12-23", "title": "Chok Dit Ken action in Port Dickson | National U15 2026 | Full Scoring clips"},
+  {"id": "o-esB-pgsqg", "date": "2026-12-23", "title": "Leung Yu Cheng action in Port Dickson | National U15 2026 | Full Scoring clips"},
+  {"id": "ftF4GZkJWGs", "date": "2026-12-23", "title": "Chia Shin Hon action in Port Dickson | National U15 2026 | Full Scoring clips"},
   {"id": "MO3XV35MIXc", "date": "2026-12-23", "title": "Nicholas Tem top performance at home court! | Major Basketball League 2026-27"},
   {"id": "-FqC71SX26I", "date": "2026-12-22", "title": "Chong Henjo action in Port Dickson | National U15 2026 | Full Scoring and Assist clips", "players": ["2371374"]},
   {"id": "avKbELPgl6c", "date": "2026-12-22", "title": "Julio Afonso Full Tournament Scoring Clips | Major Basketball League 2026-27", "skip": true},
