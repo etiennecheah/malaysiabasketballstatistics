@@ -410,6 +410,15 @@ const PBX = (() => {
   const icon = k => `<span class="px-ic px-i-${k}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[k] || ICON.note}</svg></span>`;
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 
+  /* The videos need a free account, like a player's Clips tab (accWalled, app4p_account.js); the plays
+     themselves stay open to everyone. No video is loaded for anyone else. While a returning member's sign-in
+     is still being checked the page is drawn as usual. */
+  const vidShut = () => typeof accWalled === 'function' && accWalled();
+  const vidLocked = () => vidShut() && ACC.state !== 'loading';
+  const askToJoin = () => { if (ACC.state === 'loading') accToast('Checking your account…'); else accNeedSignIn(null); };
+  // the play triangle on a button that opens a video, or a lock for a signed-out visitor
+  const playIc = () => vidLocked() ? ACC_LOCK.replace('<svg', '<svg class="px-lk"') : PLAY;
+
   /* half court, the basket at the top, with the spot the shot came from */
   function court(spot, side, cls) {
     if (!spot) return '';
@@ -436,8 +445,8 @@ const PBX = (() => {
     const title = shotTitle(it.act, it.pts);
     const bits = [it.ast ? `Assist ${who(it.ast)}` : '', it.pk ? `${l.pts} pts` : ''].filter(Boolean).join('<span class="px-dot"></span>');
     const media = it.clip
-      ? `<button type="button" class="px-thumb" data-px-play="${n}" aria-label="${esc('Watch: ' + nameOf(it.pk) + ', ' + title + ', ' + perShort(it.per) + ' ' + clock(it.sec))}">
-          <img src="${esc(clipUrl(it.clip))}.jpg" alt="" loading="lazy" decoding="async"><span class="px-pbtn">${PLAY}</span><span class="px-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`
+      ? `<button type="button" class="px-thumb" data-px-play="${n}" aria-label="${esc((vidLocked() ? 'Sign up to watch: ' : 'Watch: ') + nameOf(it.pk) + ', ' + title + ', ' + perShort(it.per) + ' ' + clock(it.sec))}">
+          <img src="${esc(clipUrl(it.clip))}.jpg" alt="" loading="lazy" decoding="async"><span class="px-pbtn">${playIc()}</span><span class="px-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`
       : it.spot ? `<span class="px-thumb px-thumb-court">${court(it.spot, s)}</span>` : '';
     return `<div class="px-bc${it.tags.length ? ' px-key' : ''}${it.clip ? ' px-film' : ''}">
       ${plate(it.pk, s)}
@@ -515,7 +524,7 @@ const PBX = (() => {
     return `<div class="px-finalcard">
       <span class="px-final-k">Final</span>
       <div class="px-final-s">${logo(0, 40)}<b class="${won(0) ? 'win' : ''}">${s[0] ?? ''}</b><s>–</s><b class="${won(1) ? 'win' : ''}">${s[1] ?? ''}</b>${logo(1, 40)}</div>
-      ${D.film ? `<button type="button" class="px-btn hl" data-px-list="all">${PLAY}<span>Watch all ${D.film} filmed ${D.film === 1 ? 'basket' : 'baskets'}</span></button>` : ''}
+      ${D.film ? `<button type="button" class="px-btn hl" data-px-list="all">${playIc()}<span>Watch all ${D.film} filmed ${D.film === 1 ? 'basket' : 'baskets'}</span></button>` : ''}
     </div>`;
   }
   function itemHtml(it, n) {
@@ -624,7 +633,7 @@ const PBX = (() => {
         <span class="px-bd-t px-a"><b>${esc(code(1))}</b>${logo(1, 24)}</span>
       </div>
       <div class="px-ctrls">
-        ${D.film ? `<button type="button" class="px-btn hl px-watch" data-px-list="here">${PLAY}<span>Watch</span></button>` : ''}
+        ${D.film ? `<button type="button" class="px-btn hl px-watch" data-px-list="here">${playIc()}<span>Watch</span></button>` : ''}
         ${seg('view', S.view, views, 'Show')}
         ${seg('per', S.per, [['all', '<span class="px-long">Full game</span><span class="px-short">All</span>']].concat(pers.map(p => [p, perShort(p)])), 'Period')}
         <div class="px-pick">
@@ -654,7 +663,7 @@ const PBX = (() => {
       ${plate(S.player, p.side, 'px-lg')}
       <div class="px-strip-t"><b>${esc(p.name)}</b><small>${p.num ? '#' + esc(p.num) + ' · ' : ''}${esc(teamName(p.side))}${box && box.min ? ' · ' + esc(box.min) + ' min' : ''}</small>
         <div class="px-strip-s">${stat(pts, 'PTS')}${stat(reb, 'REB')}${stat(ast, 'AST')}${stat(fg, 'FG')}${stat(tp, '3PT')}</div></div>
-      <div class="px-strip-a">${n ? `<button type="button" class="px-btn hl" data-px-list="player">${PLAY}<span>Watch ${n} ${n === 1 ? 'basket' : 'baskets'}</span></button>` : ''}${p.pid && PERSONS[p.pid] ? `<a class="px-btn" href="#/p/${p.pid}">Profile</a>` : ''}<button type="button" class="px-btn" data-px-player="">Clear</button></div>
+      <div class="px-strip-a">${n ? `<button type="button" class="px-btn hl" data-px-list="player">${playIc()}<span>Watch ${n} ${n === 1 ? 'basket' : 'baskets'}</span></button>` : ''}${p.pid && PERSONS[p.pid] ? `<a class="px-btn" href="#/p/${p.pid}">Profile</a>` : ''}<button type="button" class="px-btn" data-px-player="">Clear</button></div>
     </div>`;
   }
   function leaders() {
@@ -709,7 +718,7 @@ const PBX = (() => {
   function playerCard() {
     const clips = D.items.filter(x => x.clip);
     const [sig, at, why] = signature();
-    const url = clipUrl(sig.clip);
+    const url = clipUrl(sig.clip), locked = vidLocked(), half = locked && ACC.state === 'in';   // half: signed in, sign-up not finished
     const quick = [['all', 'All baskets', clips.length], ['threes', 'Threes', clips.filter(x => x.pts === 3).length],
       ['key', 'Key moments', clips.filter(x => x.tags.length).length], ['team0', code(0), clips.filter(x => x.side === 0).length], ['team1', code(1), clips.filter(x => x.side === 1).length]].filter(q => q[2]);
     return `<section class="px-card px-player" aria-label="Video">
@@ -718,7 +727,7 @@ const PBX = (() => {
         <button type="button" class="px-idle" data-px-play="${at}">
           <img src="${esc(url)}.jpg" alt="">
           <span class="px-idle-k">${why}</span>
-          <span class="px-idle-play">${PLAY}</span>
+          <span class="px-idle-play">${playIc()}</span>
           <span class="px-idle-t"><b>${esc(nameOf(sig.pk))}</b> ${esc(shotTitle(sig.act, sig.pts))} · ${perShort(sig.per)} ${clock(sig.sec)} · ${scoreText(sig.run)}</span>
         </button>
         <div class="px-lower" aria-hidden="true"></div>
@@ -731,7 +740,7 @@ const PBX = (() => {
         <label class="px-auto"><input type="checkbox" data-px-auto${S.auto ? ' checked' : ''}><i></i><span>Auto-play</span></label>
         <button type="button" class="px-close" data-px-close aria-label="Close the video">✕</button>
       </div>
-      <p class="px-how">Tap any play with a ${PLAY} picture to watch it here.</p>
+      <p class="px-how">${locked ? `The videos are for members. <button type="button" class="acc-link" data-acc="${half ? 'welcome' : 'signin'}">${half ? 'Finish sign-up' : 'Sign up free'}</button> to watch them.` : `Tap any play with a ${PLAY} picture to watch it here.`}</p>
       <div class="px-quick"><small>Watch</small>${quick.map(([k, t, n]) => `<button type="button" data-px-list="${k}">${esc(t)} <i>${n}</i></button>`).join('')}</div>
       <ol class="px-next">${keyMoments()}</ol>
     </section>`;
@@ -872,6 +881,7 @@ const PBX = (() => {
     const it = D && D.items[n];
     const box = $('.px-player');
     if (!it || !it.clip || !box) return;
+    if (vidShut()) { if (how !== 'restore') askToJoin(); return; }
     const v = $('.px-video', box);
     const prevLi = S.playing >= 0 ? liOf(S.playing) : null;
     const follow = (how === 'auto' || how === 'swipe') && prevLi && inView(prevLi);
@@ -1148,6 +1158,11 @@ const PBX = (() => {
     S.fresh = false;
     lastBoard = '';
     if (fresh) { root.classList.add('px-fresh'); const el = root; setTimeout(() => el.classList.remove('px-fresh'), 1600); }
+    // signed out while a video was up (the page is drawn again): that video stops and is not put back
+    if (vidLocked() && S.playing >= 0) {
+      if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+      S.playing = -1; S.list = null; S.time = 0; S.rolling = false;
+    }
     keepVideo();
     wireVideo();
     drawChart();
@@ -1187,7 +1202,8 @@ const PBX = (() => {
       if ((el = at('[data-px-play]'))) { S.list = null; S.time = 0; const n = +el.dataset.pxPlay; if (!playlist().includes(n)) S.list = makeList('all'); play(n, el.closest('.px-feed') ? 'tap' : 'pick'); return; }
       if ((el = at('[data-px-step]'))) { step(+el.dataset.pxStep, 'pick'); return; }
       if (at('[data-px-close]')) { closeVideo(); return; }
-      if ((el = at('.px-bc')) && !at('a')) { const t = el.querySelector('[data-px-play]'); if (t) { S.list = null; S.time = 0; play(+t.dataset.pxPlay, 'tap'); } }
+      // signed out, only the picture itself asks to sign up: a tap elsewhere on the card does nothing
+      if ((el = at('.px-bc')) && !at('a') && !vidShut()) { const t = el.querySelector('[data-px-play]'); if (t) { S.list = null; S.time = 0; play(+t.dataset.pxPlay, 'tap'); } }
     });
     document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-px-auto]')) S.auto = e.target.checked; });
     document.addEventListener('keydown', e => {

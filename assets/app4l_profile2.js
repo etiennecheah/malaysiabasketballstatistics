@@ -634,9 +634,9 @@ function renderPlayer(pid, tab) {
   if (!tabs.some(x => x[0] === tab)) tab = 'overview';
   const d = pvData(pid);
   const t = d.tiers.find(x => x.key === heroTierFor(pid, d.tiers)) || null;
-  const body = tab === 'highlights' ? HL.view(vids) : tab === 'report' ? rpTab(pid) : tab === 'clips' ? pvcTab(pid, d) : tab === 'shots' ? smTab(pid) : tab === 'stats' ? pvStats(pid, d, t) : tab === 'log' ? pvLog(pid, d) : tab === 'adv' ? pvAdv(pid, d, t) : tab === 'splits' ? pvSplits(pid, d) : pvOverview(pid, d);
-  // Advanced, Splits, Shot map and Report need a free account (update-152, accWall in app4p_account.js)
-  const PV_WALL = { adv: 'Advanced stats', splits: 'Splits', shots: 'the Shot map', report: 'the Report' };
+  const body = tab === 'highlights' ? HL.view(vids) : tab === 'report' ? rpTab(pid) : tab === 'clips' ? pvcTab(pid, d, typeof accWalled === 'function' && accWalled()) : tab === 'shots' ? smTab(pid) : tab === 'stats' ? pvStats(pid, d, t) : tab === 'log' ? pvLog(pid, d) : tab === 'adv' ? pvAdv(pid, d, t) : tab === 'splits' ? pvSplits(pid, d) : pvOverview(pid, d);
+  // Clips, Advanced, Splits, Shot map and Report need a free account (update-152, accWall in app4p_account.js)
+  const PV_WALL = { clips: 'the clips', adv: 'Advanced stats', splits: 'Splits', shots: 'the Shot map', report: 'the Report' };
   const shown = PV_WALL[tab] && typeof accWall === 'function' ? accWall(body, PV_WALL[tab]) : body;
   return `<div class="pv">
     ${pvHero(pid, d, t)}
@@ -742,8 +742,9 @@ function pvcGame(pid, d, mid, clips) {
 }
 
 /* one game's card: its result, then the player with its baskets beside it (shut: the header only, nothing loaded);
-   inside a tournament box the competition is left out of the date line */
-function pvcCard(pid, x, open, base, inT) {
+   inside a tournament box the competition is left out of the date line. locked: the copy drawn blurred under the
+   sign-up card, which gets the picture but no video */
+function pvcCard(pid, x, open, base, inT, locked) {
   const c0 = x.clips[0], comp = COMP_BY_ID[x.cid], l = x.lg && x.lg.l, tag = x.lg ? 'a' : 'div';
   const head = `<div class="pv-games pvc-hd"><${tag} class="gm"${x.lg ? ` href="#/c/${x.cid}/box/${x.mid}"` : ''}>
     ${x.own != null ? `<span class="res ${x.win ? 'w' : 'l'}">${x.win ? 'W' : 'L'}</span>` : '<span></span>'}
@@ -763,7 +764,7 @@ function pvcCard(pid, x, open, base, inT) {
   }).join('');
   const f0 = esc(x.mid + '/' + c0.f);
   // a shut game loads nothing: its first clip and poster are set when it is opened (pvcToggle)
-  const media = `${open ? '' : 'data-'}poster="${base}${f0}.jpg" ${open ? '' : 'data-'}src="${base}${f0}.mp4"`;
+  const media = `${open ? '' : 'data-'}poster="${base}${f0}.jpg"${locked ? '' : ` ${open ? '' : 'data-'}src="${base}${f0}.mp4"`}`;
   return `<div class="card pv-card pvc-game${open ? '' : ' shut'}" data-pvc-game="${esc(x.mid)}">${head}
     <div class="pvc-body" id="${pvcBodyId(x.mid)}"${open ? '' : ' hidden'}>
       <div class="pvc-stage"><video class="pvc-v" controls playsinline preload="none" data-i="0" ${media} aria-label="${esc(personName(pid))} scoring"></video>
@@ -790,7 +791,7 @@ function pvcTteam(pid, d, t) {
 }
 const PVC_FLAT = 5, PVC_SHOW = 4;
 
-function pvcTab(pid, d) {
+function pvcTab(pid, d, locked) {
   if (PVC.state === 'loading' || PVC.state === 'idle') {
     PVC.want = true;
     return pvSec('Scoring clips', '', '', `<div class="card pv-card"><div class="empty-row"><span class="empty-dot"></span>Loading the clips…</div></div>`);
@@ -805,7 +806,7 @@ function pvcTab(pid, d) {
   const auto = `<label class="pvc-auto"><input type="checkbox" data-pvc-auto${PVC.next ? ' checked' : ''}> Play the next one</label>`;
   // each game opens and closes on its own (the user, 27 Nov 2026: "otherwise the page will be too long after upload
   // multiple game clips"): the newest game open, the older ones shut until asked for
-  const card = (x, open, inT) => pvcCard(pid, x, open, base, inT);
+  const card = (x, open, inT) => pvcCard(pid, x, open, base, inT, locked);
   // a player with clips in two or more tournaments, or more than PVC_FLAT games, gets them in one box per
   // tournament (the user, 22 Dec 2026, Ting Chun Hong's 18 games: "separate the games by tournaments ... that allows
   // user to open and close"): the box is the tournament and the team he played for, nothing more; the newest

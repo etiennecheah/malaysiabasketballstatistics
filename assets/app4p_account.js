@@ -311,11 +311,12 @@ function accModalBody(m) {
   if (m.kind === 'signin') {
     const nm = m.pid ? PERSONS[m.pid] : '';
     return `${nm ? `<div class="acc-eyebrow">Claim this profile</div><h2 id="acc-dt">${esc(nm)}</h2>
-        <p>Sign in so we know who is asking. You need a free account to claim a profile, keep favourites, or see advanced stats, Compare and the Tools. Scores, results and player stats stay open to everyone.</p>`
+        <p>Sign in so we know who is asking. You need a free account to claim a profile, keep favourites, watch player clips, or see advanced stats, Compare and the Tools. Scores, results and player stats stay open to everyone.</p>`
       : `<h2 id="acc-dt">Sign in or sign up</h2><p>One button does both. If it is your first time, we set up your account in the next step.</p>`}
       <button type="button" class="acc-btn dark big" data-acc="google" data-autofocus${accBusy(m)}>${m.busy ? 'Opening Google…' : 'Continue with Google'}</button>
       ${accErrLine(m)}
       <div class="acc-box"><b>With an account you can</b>
+        <span>${accTick}Watch player clips.</span>
         <span>${accTick}See advanced stats, splits, shot maps, player reports, Compare and the Tools.</span>
         <span>${accTick}Keep your favourite players and teams on one page.</span>
         <span>${accTick}Save player comparisons to come back to.</span>
@@ -800,11 +801,12 @@ async function accReportSend() {
 }
 
 /* ---- the sign-up wall (update-152) --------------------------------------
-   The Tools (Lineups, Clutch, WOWY, Stat Line Shift, Milestones), Compare, and a player's Advanced, Splits,
-   Shot map and Report tabs need a free account. A signed-out visitor sees the page blurred under a card
+   The Tools (Lineups, Clutch, WOWY, Stat Line Shift, Milestones), Compare, and a player's Clips, Advanced,
+   Splits, Shot map and Report tabs need a free account. A signed-out visitor sees the page blurred under a card
    that opens the usual sign-in dialog; once signed in (and the welcome step done) the page is drawn as
    normal. The prerendered copies (search engines, first paint) stay whole, and so does every copy of the
-   site where accounts are off. */
+   site where accounts are off. A game's play-by-play stays open, but its videos need the account too
+   (app4jb_playbyplay.js). */
 function accWalled() { return ACC.on && !(typeof navigator !== 'undefined' && navigator.userAgent === 'prerender') && !(ACC.state === 'in' && ACC.me); }
 function accWall(body, what) {
   if (!accWalled()) return body;
@@ -815,7 +817,7 @@ function accWall(body, what) {
          <button type="button" class="acc-btn big" data-acc="welcome">Finish sign-up</button>`
       : `<span class="acc-wall-k"><i aria-hidden="true">✓</i>Free account</span>
          <h2 class="acc-wall-t">Sign up free to see ${esc(what)}</h2>
-         <p>Advanced stats, splits, shot maps, player reports, Compare and the Tools are for members. Sign-up is one tap with your Google account.</p>
+         <p>Player clips, advanced stats, splits, shot maps, player reports, Compare and the Tools are for members. Sign-up is one tap with your Google account.</p>
          <ul class="acc-wall-l"><li>Free, with no password to remember</li><li>Your email is never shown on the site</li><li>Follow players and teams on your own page</li></ul>
          <button type="button" class="acc-btn big acc-wall-go" data-acc="signin">Sign up free</button>
          <span class="acc-wall-in">Already have an account? <button type="button" class="acc-link" data-acc="signin">Sign in</button></span>`;
@@ -1205,7 +1207,7 @@ async function accAdmin(act, id) {
 function accAds() { return !!((typeof window !== 'undefined' && window.HS_ADS_ON) || (typeof DB !== 'undefined' && DB && DB.ads)); }
 function renderPrivacy() {
   return accShell('', `<article class="acc-doc"><h1 class="page-title">Site rules and privacy notice</h1>
-    <p class="lede">HoopStatsMY is free. Scores, results, box scores, standings and player stats can be read without an account. A free account is needed for a player's advanced stats, splits, shot map and report, for Compare and the Tools, and to keep favourites, save comparisons, or claim your own player profile.</p>
+    <p class="lede">HoopStatsMY is free. Scores, results, box scores, standings and player stats can be read without an account. A free account is needed to watch video clips (on player pages and in play-by-play), for a player's advanced stats, splits, shot map and report, for Compare and the Tools, and to keep favourites, save comparisons, or claim your own player profile.</p>
     <h2>What we keep when you sign in</h2>
     <ul><li><b>From Google:</b> your name, email address and profile picture. We never see your password.</li>
       <li><b>From you:</b> your display name, your favourite players and teams, the comparisons you save, and, if you choose it, that you want news by email.</li>

@@ -9337,6 +9337,9 @@ a.px-plink:hover b{ color:var(--accent); }
 .px-bc:hover .px-thumb img{ transform:scale(1.08); }
 .px-pbtn{ position:absolute; inset:0; margin:auto; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:rgba(13,14,16,.74); color:#fff; transition:transform .22s var(--ease-out), background .2s, color .2s; }
 .px-pbtn svg{ width:17px; height:17px; fill:currentColor; }
+/* signed out: a lock where the play triangle is */
+.pbx svg.px-lk{ fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; }
+.px-how .acc-link{ padding:4px 0; font-size:12px; }
 .px-bc:hover .px-pbtn{ transform:scale(1.12); background:var(--hl); color:#111316; }
 .px-eq{ position:absolute; left:7px; bottom:7px; display:none; align-items:flex-end; gap:2px; height:13px; }
 .px-eq i{ width:3px; height:40%; background:var(--hl); animation:px-eq .9s ease-in-out infinite; }
