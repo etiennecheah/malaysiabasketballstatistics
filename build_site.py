@@ -132,7 +132,7 @@ def load_videos(payload):
     """data/videos.json: uploads of the SidelineHoopsMY YouTube channel. A video with "game" is shown on
     that game's Highlights tab, one with "players" on those profiles, one with "skip" nowhere. A new upload
     (added by autosync/videos.py with none of these) is matched here by its title: a local player's full
-    name, or "A vs B" with the upload date for the game. Anything unsure is left out.
+    name or nickname, or "A vs B" with the upload date for the game. Anything unsure is left out.
     Returns {"g": {match id: [[video id, title, date]]}, "p": {player id: [...]}}."""
     import datetime, re
     p = os.path.join(D, 'videos.json')
@@ -163,6 +163,14 @@ def load_videos(payload):
         for pair in set(zip(n, n[1:])):
             pair_count[pair] = pair_count.get(pair, 0) + 1
 
+    # what the channel's titles call a player besides the name on the site: player id -> spellings
+    nicknames = {'2252562': ('mei mei', 'meimei'),      # Chun Hong Ting
+                 '1845447': ('nicholas tem',)}          # Zhen Jie Tem
+    # another player's own name can hold those words (Mei Mei Phoo): a title naming that player stays theirs
+    namesakes = {pid: [set(words(n)) for other, n in persons.items()
+                       if other != pid and any(' %s ' % x in ' %s ' % ' '.join(words(n)) for x in spellings)]
+                 for pid, spellings in nicknames.items()}
+
     def players_for(title):
         t = words(title)
         pairs = set(zip(t, t[1:]))
@@ -179,7 +187,13 @@ def load_videos(payload):
                     hit = tuple(n[:2]) in pairs and pair_count[tuple(n[:2])] == 1
             if hit:
                 found.setdefault(tuple(sorted(n)), []).append(pid)
-        return [v[0] for v in found.values() if len(v) == 1]     # two people of one name: not guessed
+        out = [v[0] for v in found.values() if len(v) == 1]     # two people of one name: not guessed
+        said = ' %s ' % ' '.join(t)
+        for pid, spellings in nicknames.items():
+            if pid in persons and pid not in out and any(' %s ' % x in said for x in spellings) \
+                    and not any(n <= set(t) for n in namesakes[pid]):
+                out.append(pid)
+        return out
 
     def game_for(title, date):
         sides = None
