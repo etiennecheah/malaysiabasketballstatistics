@@ -1,4 +1,5 @@
 // The lock on clips.hoopstats.my videos. Published by .github/workflows/clips-gate.yml, apart from the site.
+// To take the lock off: put a single file back in the route below, or delete the hoopstatsmy-clips-gate Worker.
 {
   "name": "hoopstatsmy-clips-gate",
   "account_id": "3dc6462533d9b3f65a06d2dc012acec4",
@@ -7,6 +8,6 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "clips.hoopstats.my/fiba-134213/012-35fa236b.jpg*", "zone_name": "hoopstats.my" }
+    { "pattern": "clips.hoopstats.my/*", "zone_name": "hoopstats.my" }
   ]
 }
