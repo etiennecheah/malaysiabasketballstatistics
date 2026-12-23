@@ -13,18 +13,33 @@ const TEAM_TABS = { overview: 'Overview', results: 'Results', players: 'Players'
 const SCHEDULE_TABS = { results: 'Results', upcoming: 'Upcoming' };
 const MBL_TABS = { games: 'Games', standings: 'Standings', leaders: 'Leaders', teams: 'Teams', players: 'Players', records: 'Records', milestones: 'Milestones', analysis: 'Analysis' };
 
+// The browser protections _headers gives the files (build_site.py), for whatever this script answers too:
+// no other site may show a page of this one in a frame.
+const GUARD = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': "frame-ancestors 'self'",
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+function guarded(res) {
+  const headers = new Headers(res.headers);
+  for (const k in GUARD) headers.set(k, GUARD[k]);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'GET' || request.method === 'HEAD') {
       try {
         const res = await answer(request, env);
-        if (res) return res;
+        if (res) return guarded(res);
       } catch (e) {
         // whatever goes wrong here, the visitor still gets what the static files would have sent
         console.error('no-file address ' + request.url + ': ' + (e && e.message));
       }
     }
-    return env.ASSETS.fetch(request);
+    return guarded(await env.ASSETS.fetch(request));
   },
 };
 
