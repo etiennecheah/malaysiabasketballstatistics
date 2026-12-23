@@ -461,7 +461,13 @@ def minify(kind, text):
 # Cloudflare (Workers static assets) reads this file and sends these headers. The app, data and
 # stylesheet under assets/ and the pictures under img/ are named by their content, so a browser may
 # keep them for a year without asking again: a returning visitor downloads only what changed.
-HEADERS = """/assets/*
+HEADERS = """/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Referrer-Policy: strict-origin-when-cross-origin
+/assets/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
   Cache-Control: public, max-age=31536000, immutable
