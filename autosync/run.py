@@ -3,18 +3,21 @@
 
   1. If the published site was built from other inputs than the repository holds now
      (new code, new data, a bundle unpacked from inbox/), rebuild it and publish.
-  2. Otherwise look at the fixture list. With a game near or under way it stays on,
-     checking the competition's schedule page every 90 seconds from an hour after
-     tip-off. When a game turns final it reads the box score, play-by-play, standings,
-     leaders and season lines, rebuilds the site, checks it, commits the data and asks
-     the workflow to publish. With nothing on, it ends within seconds.
+  2. Otherwise look at the fixture list. With a game near or under way it stays on.
+     From an hour after tip-off it asks the live feed about each game every half minute,
+     and the competition's schedule page every 90 seconds. When the feed says a game has
+     ended it publishes that game from the feed at once: score, box score, play-by-play
+     (a "quick" pass, sync.py). About ten minutes later it reads the source's own box
+     score, standings, leaders and season lines, and reads the box score again 20 minutes,
+     3 hours and a day after the game for the source's corrections. Every change is built,
+     checked, committed and published. With nothing on, it ends within seconds.
   3. It tells the workflow whether to publish (deploy), whether to start a fresh run to
      keep watching (again) and whether something failed (fail).
 
 Nothing is committed or published unless every check passes; a failure leaves both the
 repository and the live site as they were.
 """
-import datetime, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request
+import datetime, hashlib, json, os, re, shutil, subprocess, sys, time, traceback, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -36,6 +39,7 @@ POLL_FROM = 60 * 60          # no game ends sooner than an hour after tip-off
 POLL_UNTIL = 4.5 * 3600      # after that it is "overdue" and looked at every half hour
 OVERDUE_FOR = 48 * 3600
 POLL_EVERY = 90
+RECHECK_AFTER = (20 * 60, 3 * 3600, 24 * 3600)   # when a finished game is read again for the source's corrections
 OVERDUE_EVERY = 25 * 60
 RECENT = 3 * 86400           # a competition stays in the daily pass this long after its last game
 SHOTS_EVERY = 3600          # a finished competition still missing shot charts is visited this often
@@ -67,9 +71,10 @@ def output(**kw):
 # ---- state -------------------------------------------------------------------------
 def load_state():
     s = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    for k in ('pending', 'daily', 'fail', 'lines_retry', 'overdue_at', 'full', 'shots_at'):
+    for k in ('pending', 'daily', 'fail', 'lines_retry', 'overdue_at', 'full', 'shots_at', 'recheck'):
         s.setdefault(k, {})
     s.setdefault('log', [])
+    s['recheck'] = {m: r for m, r in s['recheck'].items() if r['at'] and time.time() - r['at'][-1] < 2 * 86400}
     return s
 
 
@@ -154,6 +159,11 @@ def plan(st, state, now):
     for mid, p in state['pending'].items():
         if now - p['since'] < 3 * 3600:
             P['hold'] = True
+    for r in state['recheck'].values():
+        # one due soon keeps the run on; one further off is left to the next scheduled run, and so is
+        # one that has kept failing for hours
+        if r['at'] and -6 * 3600 < r['at'][0] - now < 3600:
+            P['hold'] = True
     for key, f in state['fail'].items():
         if key != 'build' and f.get('next', 0) - now < RETRY_HOLD and (key in more or any(
                 open_fixtures(st, c) for c in st.bb['comps'] if c['id'] == key)):
@@ -166,13 +176,49 @@ def shots_missing(st, c):
                for g in c['games'])
 
 
+def just_ended(st, cids, now):
+    """The competitions among `cids` with a game under way that the live feed has just finished: one
+    small request per game (the feed answers in under a second)."""
+    import source, livestats
+    out = []
+    for cid in cids:
+        for g in open_fixtures(st, st.comp(cid)):
+            t = tip(g)
+            if t and t + POLL_FROM <= now <= t + POLL_UNTIL:
+                d = livestats.load(g[0], lambda u: source.get(u, tries=1, timeout=10))
+                if d and livestats.ended(d):
+                    out.append(cid)
+                    break
+    return out
+
+
+def recheck_due(state, cid, now):
+    return [m for m, r in state['recheck'].items() if r['cid'] == cid and r['at'] and now >= r['at'][0]]
+
+
+def note_recheck(state, st, cid, res, read_again, now):
+    """A game that has just finished is read again later; one just read again drops that time."""
+    for m in read_again:
+        r = state['recheck'].get(m)
+        if r:
+            r['at'] = [t for t in r['at'] if t > now]
+    games = {g[0]: g for g in st.comp(cid)['games']}
+    for m in res['new_games']:
+        t = tip(games[m])
+        if m not in state['recheck'] and t and now - t < 86400:        # not for old games an import brings in
+            state['recheck'][m] = {'cid': cid, 'at': [now + a for a in RECHECK_AFTER]}
+    for m in [m for m, r in state['recheck'].items() if not r['at'] or now - r['at'][-1] > 2 * 86400]:
+        state['recheck'].pop(m)
+
+
 def pending_due(state, cid, now):
     box = [m for m, p in state['pending'].items() if p['cid'] == cid and p['kind'] == 'box' and now >= p['next']]
     pbp = [m for m, p in state['pending'].items() if p['cid'] == cid and p['kind'] == 'pbp' and now >= p['next']]
     return box, pbp
 
 
-def note_pending(state, cid, res, now):
+def note_pending(state, cid, res, now, lines=True):
+    """`lines` False: a quick pass, which reads no season lines and so leaves their retry waiting."""
     for kind, key in (('box', 'box_missing'), ('pbp', 'pbp_missing')):
         for m in res[key]:
             p = state['pending'].setdefault(m, {'cid': cid, 'kind': kind, 'since': now})
@@ -188,11 +234,13 @@ def note_pending(state, cid, res, now):
         if m in state['pending'] and state['pending'][m]['kind'] == 'box' and m not in res['pbp_missing'] \
                 and m not in res['box_missing']:
             state['pending'].pop(m)
-    for m in res['pbp_found']:
+    for m in res['pbp_found'] + res.get('pbp_kept', []):
         if m not in res['box_missing']:
             state['pending'].pop(m, None)
     for m in [m for m, p in state['pending'].items() if now - p['since'] > 7 * 86400]:
         state['pending'].pop(m)
+    if not lines:
+        return
     if res['lines_failed']:
         n = state['lines_retry'].get(cid, {}).get('n', 0) + 1
         if n > 6:                                   # the daily pass re-reads every line anyway
@@ -315,9 +363,8 @@ def build(fp, why):
     log('built in %ds: %d files, %.0f MB' % (time.time() - t, n, size / 1e6))
 
 
-def smoke(games=()):
-    """Open the built page in a real browser: no script errors, Home and Games render,
-    and each newly synced game shows its final score on its box score page."""
+def smoke_env():
+    """The page check's browser library, installed once."""
     env = dict(os.environ)
     mods = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'smoke')
     if 'NODE_PATH' not in env:
@@ -325,6 +372,13 @@ def smoke(games=()):
             os.makedirs(mods, exist_ok=True)
             sh('npm', 'install', '--no-save', '--no-audit', '--no-fund', '--prefix', mods, 'playwright-core', timeout=300)
         env['NODE_PATH'] = os.path.join(mods, 'node_modules')
+    return env
+
+
+def smoke(games=()):
+    """Open the built page in a real browser: no script errors, Home and Games render,
+    and each newly synced game shows its final score on its box score page."""
+    env = smoke_env()
     r = subprocess.run(['node', os.path.join(HERE, 'smoke.js'), OUT] + list(games),
                        cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
     log(r.stdout.strip())
@@ -338,14 +392,27 @@ def remote_head():
 
 
 def commit(msg, paths):
+    """True when what there was to commit is on main. False when the push stays refused: someone
+    else committed meanwhile and the two do not fit together."""
     sh('git', 'config', 'user.name', 'github-actions[bot]')
     sh('git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
     sh('git', 'add', '-A', *paths)
     if not sh('git', 'status', '--porcelain', '--', *paths):
-        return False
+        return True
     sh('git', 'commit', '-q', '-m', msg)
-    sh('git', 'push', '-q', 'origin', 'HEAD:main')
-    return True
+    try:
+        sh('git', 'push', '-q', 'origin', 'HEAD:main')
+        return True
+    except RuntimeError as e:
+        log('push refused, putting this commit on top of the new ones: %s' % str(e).strip().splitlines()[-1])
+    try:
+        sh('git', 'pull', '-q', '--rebase', '--autostash', 'origin', 'main')
+        sh('git', 'push', '-q', 'origin', 'HEAD:main')
+        return True
+    except RuntimeError as e:
+        log('still refused: %s' % str(e).strip().splitlines()[-1])
+        sh('git', 'rebase', '--abort', check=False)
+        return False
 
 
 def fail_note(state, key, msg, now, soft=False):
@@ -434,9 +501,21 @@ def main():
                 log('box score of %s queued for another try' % m)
                 queued_recheck = True
     last_poll, peeked, again, dirty = {}, {}, False, queued_recheck
+    ready = False
     while True:
         now = time.time()
         P = plan(st, state, now)
+        ended = []
+        if P['due']:
+            try:
+                pip_deps()
+                if not ready:                        # install what a publish needs while the game is still on
+                    ready = True
+                    smoke_env()
+                ended = just_ended(st, [c for c in P['due']
+                                        if now >= state['fail'].get('quick:' + c, {}).get('next', 0)], now)
+            except Exception as e:                   # the ordinary polls below still run
+                log('live feed: %s' % e)
         todo = []                                   # (cid, kind)
         for cid in P['due']:
             if now - last_poll.get(cid, 0) >= POLL_EVERY:
@@ -458,30 +537,48 @@ def main():
                 {k for k, v in state['lines_retry'].items() if now >= v['next']}:
             if not any(t[0] == cid for t in todo) and now - last_poll.get(cid, 0) >= 600:
                 todo.append((cid, 'retry'))
+        for cid in {r['cid'] for r in state['recheck'].values() if r['at'] and now >= r['at'][0]}:
+            if not any(t[0] == cid for t in todo):
+                todo.append((cid, 'recheck'))
+        todo = [(cid, 'quick') for cid in ended] + todo      # a game just over goes first
 
         for cid, kind in todo:
             if kind == 'shots':                      # the catch-up pass below takes these, all in one build
                 continue
-            f = state['fail'].get(cid)
+            fast = kind == 'quick'
+            key = 'quick:' + cid if fast else cid    # a quick pass that fails must not hold up the ordinary one
+            f = state['fail'].get(key)
             if f and now < f.get('next', 0):
                 continue
-            last_poll[cid] = now
+            if not fast:
+                last_poll[cid] = now
             c = st.comp(cid)
             pip_deps()
             import sync
-            rb, rp = pending_due(state, cid, now)
+            rb, rp = ([], []) if fast else pending_due(state, cid, now)
+            rc = [] if fast else recheck_due(state, cid, now)
             full = kind == 'daily' and full_lines_due(st, state, cid, now)
             try:
                 res = sync.sync_comp(st, cid, lines='all' if full else 'new', force=(kind == 'daily'), now=now,
-                                     retry_box=rb, retry_pbp=rp, extra_pids=state['lines_retry'].get(cid, {}).get('pids', ()),
-                                     log=log)
+                                     retry_box=rb, retry_pbp=rp,
+                                     extra_pids=() if fast else state['lines_retry'].get(cid, {}).get('pids', ()),
+                                     log=log, quick=fast, recheck=rc,
+                                     # while the feed is watched, a slow schedule page may not hold the loop up
+                                     sched_fetch=(lambda u: sync.source.get(u, tries=1, timeout=30)) if P['due'] else None,
+                                     may_quick=now >= state['fail'].get('quick:' + cid, {}).get('next', 0))
             except (Gate, sync.source.SourceError) as e:
-                failed = fail_note(state, cid, e, now, soft=isinstance(e, sync.source.SourceError)) or failed
+                failed = fail_note(state, key, e, now, soft=isinstance(e, sync.source.SourceError)) or failed
                 dirty = True
                 st = Store()                         # drop whatever was half applied in memory
                 continue
-            if cid in state['fail']:
-                state['fail'].pop(cid)
+            except Exception as e:                   # a run that dies starts no successor: note it, keep watching
+                traceback.print_exc()
+                failed = fail_note(state, key, '%s: %s' % (type(e).__name__, e), now) or failed
+                dirty = True
+                st = Store()
+                continue
+            if key in state['fail']:
+                state['fail'].pop(key)
                 dirty = True
             if full and not res['lines_failed']:
                 state['full'][cid] = now
@@ -490,11 +587,12 @@ def main():
             if kind == 'daily':
                 state['daily'][cid] = datetime.datetime.fromtimestamp(now, MYT).strftime('%Y-%m-%d')
                 dirty = True
-            before = json.dumps(state['pending'], sort_keys=True) + json.dumps(state['lines_retry'], sort_keys=True)
-            note_pending(state, cid, res, now)
-            dirty = dirty or before != json.dumps(state['pending'], sort_keys=True) + json.dumps(state['lines_retry'], sort_keys=True)
+            before = json.dumps([state['pending'], state['lines_retry'], state['recheck']], sort_keys=True)
+            note_pending(state, cid, res, now, lines=not res['quick'])
+            note_recheck(state, st, cid, res, rc, now)
+            dirty = dirty or before != json.dumps([state['pending'], state['lines_retry'], state['recheck']], sort_keys=True)
             if not res['changed']:
-                if kind not in ('due', 'peek'):
+                if kind not in ('due', 'peek', 'quick'):
                     log('%s %s: nothing new' % (kind, c['name']))
                 continue
 
@@ -504,8 +602,11 @@ def main():
             for m in res['new_games']:
                 g = games[m]
                 what.append('%s %s-%s %s' % (g[4], g[5], g[7], g[6]))
+            for m in res['corrected']:
+                g = games[m]
+                what.append('correction to %s %s-%s %s' % (g[4], g[5], g[7], g[6]))
             for m in res['pbp_found']:
-                if m not in res['new_games']:
+                if m not in res['new_games'] and m not in res['corrected']:
                     what.append('play-by-play of %s v %s' % (games[m][4], games[m][6]))
             if res.get('shots_found'):
                 what.append('shot charts of %d game%s' % (len(res['shots_found']), '' if len(res['shots_found']) == 1 else 's'))
@@ -520,7 +621,7 @@ def main():
                 st.save()
                 fp2 = fingerprint()
                 build(fp2, msg)
-                smoke(['%s:%s' % (cid, m) for m in res['new_games']])
+                smoke(['%s:%s' % (cid, m) for m in res['new_games'] + res['corrected']])
             except Exception as e:
                 sh('git', 'reset', '-q', check=False)                    # unstage
                 sh('git', 'checkout', '--', 'data', check=False)         # the three data files as committed
@@ -531,17 +632,19 @@ def main():
                                 os.remove(os.path.join(ROOT, 'data', folder, m + '.json'))
                             except OSError:
                                 pass
-                failed = fail_note(state, cid, e, now) or failed
+                failed = fail_note(state, 'quick:' + cid if res['quick'] else cid, e, now) or failed
                 print(str(e), file=sys.stderr)
                 save_state(state)
                 commit('sync state', ['autosync/state.json'])
                 output(deploy='false', again='true', fail='true' if failed else 'false')
                 return
-            state['fail'].pop(cid, None)
+            state['fail'].pop('quick:' + cid if res['quick'] else cid, None)
             state['built'] = {'fp': fp2, 'at': time.time()}
             event(state, msg + ('' if not res['notes'] else '  [' + '; '.join(res['notes']) + ']'))
             save_state(state)
-            commit(msg, ['data', 'autosync/state.json'])
+            if not commit(msg, ['data', 'autosync/state.json']):
+                output(deploy='false', again='true', fail='true' if failed else 'false')
+                return
             output(deploy='true', again='true', built=fp2, fail='true' if failed else 'false')
             return
 
@@ -601,7 +704,9 @@ def main():
                 state['built'] = {'fp': fp2, 'at': time.time()}
                 event(state, msg + ('' if not notes else '  [' + '; '.join(notes[:12]) + (' …' if len(notes) > 12 else '') + ']'))
                 save_state(state)
-                commit(msg, ['data', 'autosync/state.json'])
+                if not commit(msg, ['data', 'autosync/state.json']):
+                    output(deploy='false', again='true', fail='true' if failed else 'false')
+                    return
                 output(deploy='true', again='true', built=fp2, fail='true' if failed else 'false')
                 return
 

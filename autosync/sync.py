@@ -12,6 +12,11 @@ claude/competition-sync-method.md), made repeatable:
 
 Nothing is written unless every check passes (Gate). The caller then rebuilds the
 site and only publishes if the build and the page check pass too.
+
+A game that has just ended goes up from the live feed first (a "quick" pass: its score, box
+score and play-by-play, and no page of the source, which is slow, cached and often fails).
+The passes that follow read the source's pages and replace what differs, and read a finished
+game's box score again later for the source's corrections (run.py decides when).
 """
 import concurrent.futures as cf
 import datetime, json, os, re, sys, time
@@ -311,33 +316,52 @@ def shots_only(st, cid, limit=SHOTS_BATCH, fetch=None, log=print, now=None):
     return res
 
 
-def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), extra_pids=(), fetch=source.get, log=print, now=None):
-    """Returns a dict: changed, new_games, box_missing, pbp_missing, pbp_found, notes.
+def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), extra_pids=(), fetch=source.get, log=print, now=None,
+              quick=False, may_quick=True, recheck=(), sched_fetch=None):
+    """Returns a dict: changed, new_games, corrected, box_missing, pbp_missing, pbp_found, notes, quick.
 
     lines   'new'  season lines of the players in the newly completed games
             'all'  every player of the competition (the daily pass)
     force   read standings and leaders even when no game has finished
     retry_* match ids whose box score / play-by-play was not published last time
     extra_pids  players whose season line could not be read last time
+    quick   only publish the games the live feed has just finished, reading no page of the source.
+            A pass that meets such a game by itself does the same, unless may_quick is False
+    recheck match ids whose box score and play-by-play are read again, for the source's corrections
+    sched_fetch  how the schedule page is fetched, when it may not take as long as the others
     """
     c = st.comp(cid)
     B = source.BASE + cid + '/'
-    res = dict(changed=False, new_games=[], box_missing=[], pbp_missing=[], pbp_found=[], shots_found=[], lines_failed=[], notes=[])
+    res = dict(changed=False, new_games=[], corrected=[], box_missing=[], pbp_missing=[], pbp_found=[], shots_found=[],
+               pbp_kept=[], lines_failed=[], notes=[], quick=False)
     note = lambda s: (res['notes'].append(s), log('   ' + s))
 
     now = time.time() if now is None else now
     # ---- fixtures
-    try:
-        fx = source.fixtures(fetch(B + 'schedule'))
-        sched = True
-    except source.SourceError:
-        # the schedule page failing must not hide a game that has finished: its result, box score
-        # and play-by-play are on the live feed. Without such a game the failure stands (retried)
-        if not any(ls_due(st, g, now) for g in c['games']):
-            raise
-        fx = [list(g[:8]) for g in c['games']]
+    if quick:
+        fx = [list(g[:8]) for g in c['games']]       # the fixture list as held: nothing to wait for
         sched = False
-        note('the schedule page failed: games that should be over were looked for on the live feed')
+    else:
+        try:
+            fx = source.fixtures((sched_fetch or fetch)(B + 'schedule'))
+            sched = True
+        except source.SourceError:
+            # the schedule page failing must not hide a game that has finished: its result, box score
+            # and play-by-play are on the live feed. Without such a game the failure stands (retried)
+            if not recheck and not any(ls_due(st, g, now) for g in c['games']):
+                raise
+            fx = [list(g[:8]) for g in c['games']]
+            sched = False
+            note('the schedule page failed: games that should be over were looked for on the live feed')
+
+    def feed_confirms(row):
+        # a finished game of the last days whose score the live feed gives too
+        t = tip(row)
+        if t is None or not t <= now <= t + LS_UNTIL:
+            return False
+        d = livestats.load(row[0], fetch)
+        return bool(d) and livestats.ended(d) and sorted(livestats.score(d)) == sorted((int(row[5]), int(row[7])))
+
     ours = {g[0]: g for g in c['games']}
     theirs = {g[0]: g for g in fx}
     if not fx:
@@ -354,6 +378,12 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
             fx[i] = theirs[g[0]] = list(o[:8])
             note('%s: the source lists %s v %s as final without its score: the score we hold (%s-%s) is kept'
                  % (g[0], o[4], o[6], o[5], o[7]))
+        # the source's box score can be in before its schedule page (cached ten minutes) shows the game
+        # as final: a result the live feed still gives is not one taken back
+        elif o and o[1] == 'COMPLETE' and done(o) and not done(g) and feed_confirms(o):
+            fx[i] = theirs[g[0]] = list(o[:8])
+            note('%s: the schedule page does not show %s v %s as final yet: the live feed confirms %s-%s'
+                 % (g[0], o[4], o[6], o[5], o[7]))
     gone = [m for m in ours if m not in theirs]
     # an organiser moving a fixture deletes it and lists a new one (Dream Ball 2026: 2896892, 1 Nov, went
     # and 2946767, 23 Oct, came). A fixture that was never played - not final, no box score - dropping
@@ -366,7 +396,8 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
     for m in dropped:
         g = ours[m]
         note('%s: %s v %s (%s) is no longer on the schedule: removed by the organiser, never played' % (m, g[4], g[6], g[2]))
-    undone = [m for m in ours if ours[m][1] == 'COMPLETE' and m not in st.not_played and not done(theirs[m])]
+    # (a quick pass has no source page to compare with: theirs are the rows as held)
+    undone = [] if quick else [m for m in ours if ours[m][1] == 'COMPLETE' and m not in st.not_played and not done(theirs[m])]
     if undone:
         raise Gate('games we hold as final are no longer final on the source: ' + ', '.join(undone[:6]))
     # a game the schedule page does not show as final (cached for ten minutes, or failing) an hour
@@ -384,15 +415,36 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
             s1, s2 = s2, s1
         fx[i] = theirs[g[0]] = [g[0], 'COMPLETE', g[2], g[3], g[4], str(s1), g[6], str(s2)]
         ls[g[0]] = d
-        note('%s: final %s-%s read from the live feed (the schedule page %s)'
-             % (g[0], s1, s2, 'does not show it as final yet' if sched else 'failed'))
+        note('%s: final %s-%s read from the live feed%s'
+             % (g[0], s1, s2, '' if quick else ' (the schedule page %s)' % ('does not show it as final yet' if sched else 'failed')))
+
+    # a game the feed has just finished goes up at once, from the feed alone, when its box score adds up:
+    # the source's pages are read by the passes that follow
+    def adds_up(m):
+        try:
+            livestats.box_rows(ls[m], theirs[m], lambda *a: '')
+            return True
+        except Exception as e:                # the scorer's table may still be putting it right
+            note(str(e))
+            return False
+
+    if quick:
+        ls = {m: d for m, d in ls.items() if adds_up(m)}
+    elif may_quick and ls and not force and lines != 'all' and not recheck and all(adds_up(m) for m in ls):
+        quick = True
+    if quick:
+        # only the games just finished change; the rest of the fixture list stays as held
+        fx = [theirs[m] if m in ls else list(o[:8]) for m, o in ours.items()] + [theirs[m] for m in ls if m not in ours]
+        theirs = {g[0]: g for g in fx}
+        dropped, extra_pids, retry_pbp = [], (), ()
+    res['quick'] = quick
     odd = sorted({g[1] for g in fx if g[1] not in ('COMPLETE', 'SCHEDULED', 'IN_PROGRESS')} - {None})
     if odd:
         note('unfamiliar fixture status on the source: ' + ', '.join(odd))
 
     need_box = []
     for m, g in theirs.items():
-        if not done(g) or m in st.not_played:
+        if not done(g) or m in st.not_played or (quick and m not in ls):
             continue
         o = ours.get(m)
         if o is None or o[1] != 'COMPLETE':
@@ -402,13 +454,16 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
             note('%s: score changed on the source %s-%s -> %s-%s' % (m, o[5], o[7], g[5], g[7]))
         elif m in retry_box and (m not in st.boxes or st.boxes[m].get('src') == 'ls'):
             need_box.append(m)                       # missing, or held from the live feed until the source has it
+        elif m in recheck:
+            need_box.append(m)                       # read again for the source's corrections
     need_pbp = list(need_box) + [m for m in retry_pbp if m in theirs and done(theirs[m]) and m not in need_box]
 
     out = []
     for g in fx:
         o = ours.get(g[0])
         k = kept(g)
-        if g[0] in st.not_played and o:              # a fixture the source never finished stays as recorded
+        # a fixture the source never finished stays as recorded; so does every other one on a quick pass
+        if o and (g[0] in st.not_played or (quick and g[0] not in ls)):
             out.append(o)
             continue
         k[3] = k[3] or (o[3] if o else '')
@@ -418,7 +473,7 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
     # shot charts, for the competitions listed in data/shot_comps.json: every finished game whose
     # chart is not stored yet (the first runs catch up on the games played before, a few at a time)
     need_shots = []
-    if cid in st.shot_comps:
+    if cid in st.shot_comps and not quick:
         need_shots = [m for m, g in theirs.items() if done(g) and m not in st.not_played and not st.has_shots(m)
                       and (m in need_box or m in st.boxes)][:SHOTS_PER_RUN]
 
@@ -444,23 +499,37 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
             note(str(e))
             return False
         held = (st.boxes.get(m) or {}).get('src') == 'ls'
-        st.boxes[m] = {'p': rows, 'src': 'ls'}
         by_mid[m][8] = 1
-        if not held:
-            res['new_games'].append(m)
         res['box_missing'].append(m)               # the source's own box score is still read later
-        if not held:
+        if held and st.boxes[m]['p'] == rows:
+            return True                            # nothing has moved since it was taken
+        st.boxes[m] = {'p': rows, 'src': 'ls'}
+        if held:
+            res['corrected'].append(m)
+            note('%s: the live feed corrected its box score' % m)
+        else:
+            res['new_games'].append(m)
             note('%s: box score taken from the live feed (%s)' % (m, why))
         return True
 
     for m in need_box:
         f = theirs[m]
+        if quick:
+            from_feed(m, f, 'at the final whistle')
+            continue
         if m in ls and not sched:
             from_feed(m, f, 'the schedule page failed')
             continue
+        # a game only read again keeps the source's box score we hold if the page fails this time
+        o = ours.get(m)
+        keep = bool(m in recheck and o and o[1] == 'COMPLETE' and (o[5], o[7]) == (f[5], f[7])
+                    and m in st.boxes and st.boxes[m].get('src') != 'ls')
         try:
             b = source.box(fetch(B + 'match/' + m + '/boxscore'))
         except source.SourceError as e:
+            if keep:
+                note('%s: box score page failed (%s): the one we hold is kept' % (m, getattr(e, 'status', '') or 'error'))
+                continue
             if from_feed(m, f, 'the box score page failed'):
                 continue
             # one page the source failed to serve (it answers 500 under load, most of all for
@@ -469,6 +538,8 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
             note('%s: box score page failed (%s): tried again later' % (m, getattr(e, 'status', '') or 'error'))
             continue
         if b is None or not b['home']['players'] or not b['away']['players']:
+            if keep:
+                continue
             if from_feed(m, f, 'the source has not published its box score'):
                 continue
             res['box_missing'].append(m)
@@ -477,6 +548,9 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
         try:
             rows = box_lines(b, f, warn=note)
         except Gate as e:
+            if keep:
+                note('%s: the source\'s box score does not add up now: the one we hold is kept' % m)
+                continue
             if from_feed(m, f, 'the source\'s box score is not complete: %s' % str(e).split(': ', 1)[-1]):
                 continue
             # a box score that does not add up yet (the source still filling it in: two players listed
@@ -486,10 +560,17 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
             res['box_missing'].append(m)
             note('%s: box score not complete yet (%s): tried again later' % (m, str(e).split(': ', 1)[-1]))
             continue
-        was_feed = (st.boxes.get(m) or {}).get('src') == 'ls'
+        old = st.boxes.get(m) or {}
+        was_feed = old.get('src') == 'ls'
+        if m in recheck and not was_feed and old.get('p') == rows:
+            continue                                        # as we have it
         st.boxes[m] = {'p': rows}
         by_mid[m][8] = 1
-        res['new_games'].append(m)
+        if m in recheck and old and not was_feed:
+            res['corrected'].append(m)
+            note('%s: the source corrected its box score' % m)
+        else:
+            res['new_games'].append(m)
         if was_feed:
             note('%s: the source\'s box score replaces the one from the live feed' % m)
         for r in rows:
@@ -509,21 +590,39 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
         res['pbp_found'].append(m)
         return True
 
+    def stored_pbp(m):
+        try:
+            with open(os.path.join(st.d, 'pbp_raw', m + '.json'), encoding='utf-8') as fh:
+                return json.load(fh)
+        except (OSError, ValueError):
+            return None
+
     for m in need_pbp:
         f = theirs[m]
+        if quick:
+            if not pbp_from_feed(m, f):
+                res['pbp_missing'].append(m)
+            continue
         if m in ls and not sched and pbp_from_feed(m, f):
             continue
+        have = stored_pbp(m)                      # one that already reaches this final score, if any
+        have = have if have and pbp_ok(have, f) else None
         try:
             ev = source.pbp(fetch(B + 'match/' + m + '/playbyplay'))
         except source.SourceError as e:
+            if have:
+                res['pbp_kept'].append(m)
+                continue
             if pbp_from_feed(m, f):
                 continue
             res['pbp_missing'].append(m)
             note('%s: play-by-play page failed (%s): tried again later' % (m, getattr(e, 'status', '') or 'error'))
             continue
-        if pbp_ok(ev, f):
+        if pbp_ok(ev, f) and ev != have:
             st.pbp_new[m] = ev
             res['pbp_found'].append(m)
+        elif have:
+            res['pbp_kept'].append(m)             # as we have it (or the source's is not complete yet)
         elif pbp_from_feed(m, f):
             pass
         else:
@@ -561,14 +660,15 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
     # Five or six pages; a failure here never holds up the results. The first import of a competition
     # (no games held before) reads them too, even when every game is over: a past tournament added through
     # add_comps.json with no rosters typed in (girls' U15 2022, Dec 2026) would otherwise never get any
-    if (force or need_box) and (not ours or any(g[1] != 'COMPLETE' and g[0] not in st.not_played for g in out)):
+    if not quick and (force or need_box) and (not ours or any(g[1] != 'COMPLETE' and g[0] not in st.not_played for g in out)):
         try:
             sync_rosters(st, c, B, fetch, note)
         except source.SourceError as e:
             note('rosters not read this time: %s' % e)
 
-    # ---- standings, every phase and pool
-    if need_box or force:
+    # ---- standings, every phase and pool (a quick pass leaves them: the build works the table out
+    # from the results while the source's own lags)
+    if not quick and (need_box or force):
         known = [st.bb['teamReg'][t] for t in c['teams'] if t in st.bb['teamReg']]
         try:
             new = stand_tables(source.standings(cid, fetch), known, len(c['teams']))
@@ -664,7 +764,8 @@ def sync_comp(st, cid, lines='new', force=False, retry_box=(), retry_pbp=(), ext
             c['players'] = sorted(set(c['players']) | written)
 
     after = json.dumps([c['games'], c['stand'], c['lead'], c['players'], c['teams'], c['roster']], sort_keys=True)
-    res['changed'] = bool(before != after or res['new_games'] or res['pbp_found'] or res['shots_found'] or lines_changed)
+    res['changed'] = bool(before != after or res['new_games'] or res['corrected'] or res['pbp_found'] or res['shots_found']
+                          or lines_changed)
     res['fx_changed'] = fx_changed
     res['lines_changed'] = lines_changed
     return res
