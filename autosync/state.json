@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798206870.0452213,
-  "fp": "28daa7e85abe592c9c32"
+  "at": 1798207273.440858,
+  "fp": "1b2d54819b6a6d0e3909"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 18:45  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Sarawak 49-51 Melaka  [2968428: the source's box score replaces the one from the live feed]",
   "2026-12-19 19:13  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-19 19:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 50-80 Selangor 1  [2968222: final 50-80 read from the live feed (the schedule page does not show it as final yet); 2968222: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 50 (Sabah)); rosters published for 16 of 20 teams]",
   "2026-12-19 19:48  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 50-80 Selangor 1; shot charts of 1 game  [2968222: the source's box score replaces the one from the live feed; rosters published for 16 of 20 teams]",
@@ -84,7 +83,8 @@
   "2026-12-24 05:35  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-25 05:31  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-25 21:51  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: final 93-86 read from the live feed; 2951472: box score taken from the live feed (at the final whistle)]",
-  "2026-12-25 21:54  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
+  "2026-12-25 21:54  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
+  "2026-12-25 22:01  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,14 +92,7 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {
-  "2951472": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1798207121.5226543,
-   "since": 1798206521.5226543
-  }
- },
+ "pending": {},
  "recheck": {
   "2951472": {
    "at": [
