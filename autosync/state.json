@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798216282.9417257,
-  "fp": "e4f6791b6e3345ed8219"
+  "at": 1798234578.5017378,
+  "fp": "91ec46bbd6591e762b1d"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -19,12 +19,12 @@
   "34526": "2026-12-22",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-12-25",
+  "48654": "2026-12-26",
   "49965": "2026-12-01",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-25",
+  "50458": "2026-12-26",
   "50561": "2026-12-23",
   "50562": "2026-12-23"
  },
@@ -39,13 +39,12 @@
   "50247": 1792360197.0091074,
   "50248": 1792360741.928966,
   "50457": 1794257082.5598876,
-  "50458": 1797905113.9786959,
+  "50458": 1798234433.1661365,
   "50561": 1797809499.2041767,
   "50562": 1797749978.5208125
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 19:13  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-19 19:37  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 50-80 Selangor 1  [2968222: final 50-80 read from the live feed (the schedule page does not show it as final yet); 2968222: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 50 (Sabah)); rosters published for 16 of 20 teams]",
   "2026-12-19 19:48  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 50-80 Selangor 1; shot charts of 1 game  [2968222: the source's box score replaces the one from the live feed; rosters published for 16 of 20 teams]",
   "2026-12-19 21:02  sync: Major Basketball League \u2014 NS Matrix Deers 94-79 Penang Sunrise Youngsters; shot charts of 1 game",
@@ -84,7 +83,8 @@
   "2026-12-25 05:31  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-25 21:51  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: final 93-86 read from the live feed; 2951472: box score taken from the live feed (at the final whistle)]",
   "2026-12-25 21:54  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
-  "2026-12-25 22:01  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source's box score replaces the one from the live feed]"
+  "2026-12-25 22:01  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source's box score replaces the one from the live feed]",
+  "2026-12-26 05:36  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
