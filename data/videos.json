@@ -1,6 +1,10 @@
 {
  "how": "Highlight videos from the SidelineHoopsMY YouTube channel. A video with \"game\" (the match id, the number at the end of its box-score address) gets a Highlights tab on that game; \"players\" (player ids) puts it on those profiles; \"skip\": true keeps it off the site. autosync/videos.py adds new uploads with no match of their own, and the build matches them by the team names and date in the title, or by a player's full name. To correct one, give it \"game\", \"players\" or \"skip\" here and commit.",
  "videos": [
+  {"id": "mJKPtELdFXI", "date": "2026-12-25", "title": "Poster night from Jaxon Cobb! | 25 December 2026 |"},
+  {"id": "iB6p3Y35yL4", "date": "2026-12-25", "title": "Michael MBL career night! 29pts with 7 3s! | 25 December 2026 |"},
+  {"id": "B7oFggdRQ2E", "date": "2026-12-25", "title": "Joao Franca with a crazy 30+10 to lead Titans to the W! | 25 December 2026 |"},
+  {"id": "q6gqgZyPpTE", "date": "2026-12-25", "title": "KL Titans vs Penang Sunrise Youngsters | MBL 26-27 | Circuit 6 | Full Highlights"},
   {"id": "keRk-UnpYJc", "date": "2026-12-25", "title": "Marcus Yap action in Port Dickson | National U15 2026 | Full Scoring clips"},
   {"id": "4OudYOKC4UI", "date": "2026-12-25", "title": "Lee Xiang Han action in Port Dickson | National U15 2026 | Full Scoring clips"},
   {"id": "9EabJJLemyU", "date": "2026-12-25", "title": "Teoh Hao Juin action in Port Dickson | National U15 2026 | Full Scoring clips"},
