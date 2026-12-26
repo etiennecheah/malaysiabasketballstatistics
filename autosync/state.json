@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798295774.2371233,
-  "fp": "e7aa8682874086c9899b"
+  "at": 1798296829.7400293,
+  "fp": "9f5f58937fff51fcb569"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 23:06  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: the source's box score replaces the one from the live feed]",
   "2026-12-19 23:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Perak 62-64 Melaka 1; shot charts of 1 game  [rosters published for 16 of 20 teams]",
   "2026-12-20 04:03  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-20 04:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [rosters published for 16 of 20 teams; 2 player page(s) not published by the source now: the lines we hold are kept]",
@@ -84,7 +83,8 @@
   "2026-12-26 22:15  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: final 88-90 read from the live feed; 2951476: box score taken from the live feed (at the final whistle)]",
   "2026-12-26 22:19  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-26 22:25  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: the source's box score replaces the one from the live feed]",
-  "2026-12-26 22:36  sync: Major Basketball League \u2014 correction to Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: the source corrected its box score]"
+  "2026-12-26 22:36  sync: Major Basketball League \u2014 correction to Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: the source corrected its box score]",
+  "2026-12-26 22:53  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -96,7 +96,6 @@
  "recheck": {
   "2951475": {
    "at": [
-    1798296679.0822241,
     1798372279.0822241
    ],
    "cid": "50458"
