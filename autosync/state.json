@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798286659.626586,
-  "fp": "bfa84362dc7b2de16f78"
+  "at": 1798293078.4197614,
+  "fp": "bf1476b7f5ea1b5cbd02"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 21:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: final 59-72 read from the live feed (the schedule page does not show it as final yet); 2968223: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 59 (Johor 1)); rosters published for 16 of 20 teams]",
   "2026-12-19 21:51  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: the source's box score replaces the one from the live feed; rosters published for 16 of 20 teams]",
   "2026-12-19 21:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-19 22:10  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: final 92-75 read from the live feed (the schedule page does not show it as final yet); 2951470: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 92 (Johor Southern Tigers))]",
@@ -84,7 +83,8 @@
   "2026-12-26 05:36  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-26 19:54  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: final 89-70 read from the live feed; 2951475: box score taken from the live feed (at the final whistle)]",
   "2026-12-26 19:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept; 2951475: shot chart draws 141 attempts, the box score has 142 FGA]",
-  "2026-12-26 20:04  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: the source's box score replaces the one from the live feed]"
+  "2026-12-26 20:04  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: the source's box score replaces the one from the live feed]",
+  "2026-12-26 21:51  sync: Major Basketball League \u2014 correction to KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source corrected its box score]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -94,15 +94,8 @@
  },
  "pending": {},
  "recheck": {
-  "2951472": {
-   "at": [
-    1798292921.5226543
-   ],
-   "cid": "50458"
-  },
   "2951475": {
    "at": [
-    1798287079.0822241,
     1798296679.0822241,
     1798372279.0822241
    ],
@@ -121,7 +114,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798286143.0751488,
+  "21375": 1798289763.537005,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
