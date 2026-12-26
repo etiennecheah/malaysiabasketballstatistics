@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798293329.8648663,
-  "fp": "9bf59b654bdb4046ad4b"
+  "at": 1798294541.5691838,
+  "fp": "268a67b6a8b65b352123"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 21:51  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: the source's box score replaces the one from the live feed; rosters published for 16 of 20 teams]",
   "2026-12-19 21:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-19 22:10  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: final 92-75 read from the live feed (the schedule page does not show it as final yet); 2951470: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 92 (Johor Southern Tigers))]",
   "2026-12-19 23:02  sync: shot charts of 2 games in 2 competitions  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
@@ -84,7 +83,8 @@
   "2026-12-26 19:54  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: final 89-70 read from the live feed; 2951475: box score taken from the live feed (at the final whistle)]",
   "2026-12-26 19:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept; 2951475: shot chart draws 141 attempts, the box score has 142 FGA]",
   "2026-12-26 20:04  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: the source's box score replaces the one from the live feed]",
-  "2026-12-26 21:51  sync: Major Basketball League \u2014 correction to KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source corrected its box score]"
+  "2026-12-26 21:51  sync: Major Basketball League \u2014 correction to KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source corrected its box score]",
+  "2026-12-26 22:15  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: final 88-90 read from the live feed; 2951476: box score taken from the live feed (at the final whistle)]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,12 +92,27 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {},
+ "pending": {
+  "2951476": {
+   "cid": "50458",
+   "kind": "box",
+   "next": 1798294987.1963375,
+   "since": 1798294387.1963375
+  }
+ },
  "recheck": {
   "2951475": {
    "at": [
     1798296679.0822241,
     1798372279.0822241
+   ],
+   "cid": "50458"
+  },
+  "2951476": {
+   "at": [
+    1798295587.1963375,
+    1798305187.1963375,
+    1798380787.1963375
    ],
    "cid": "50458"
   }
