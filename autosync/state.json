@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798286283.4438667,
-  "fp": "56a37cb074e65ab21312"
+  "at": 1798286659.626586,
+  "fp": "bfa84362dc7b2de16f78"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 21:02  sync: Major Basketball League \u2014 NS Matrix Deers 94-79 Penang Sunrise Youngsters; shot charts of 1 game",
   "2026-12-19 21:39  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: final 59-72 read from the live feed (the schedule page does not show it as final yet); 2968223: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 59 (Johor 1)); rosters published for 16 of 20 teams]",
   "2026-12-19 21:51  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Johor 1 59-72 Kuala Lumpur 1  [2968223: the source's box score replaces the one from the live feed; rosters published for 16 of 20 teams]",
   "2026-12-19 21:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
@@ -84,7 +83,8 @@
   "2026-12-25 22:01  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source's box score replaces the one from the live feed]",
   "2026-12-26 05:36  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-26 19:54  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: final 89-70 read from the live feed; 2951475: box score taken from the live feed (at the final whistle)]",
-  "2026-12-26 19:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept; 2951475: shot chart draws 141 attempts, the box score has 142 FGA]"
+  "2026-12-26 19:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept; 2951475: shot chart draws 141 attempts, the box score has 142 FGA]",
+  "2026-12-26 20:04  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,14 +92,7 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {
-  "2951475": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1798286479.0822241,
-   "since": 1798285879.0822241
-  }
- },
+ "pending": {},
  "recheck": {
   "2951472": {
    "at": [
