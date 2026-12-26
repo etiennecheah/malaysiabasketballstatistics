@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798328541.9153855,
-  "fp": "5382f5b323045b929bed"
+  "at": 1798329002.034496,
+  "fp": "435e2fabda8c1870f0c9"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -43,48 +43,8 @@
   "50561": 1797809499.2041767,
   "50562": 1797749978.5208125
  },
- "lines_retry": {
-  "50458": {
-   "n": 1,
-   "next": 1798328829.9516923,
-   "pids": [
-    "2092920",
-    "2096781",
-    "2149551",
-    "2191614",
-    "2252562",
-    "2302680",
-    "2341473",
-    "2371557",
-    "2371560",
-    "2371565",
-    "2371567",
-    "2371569",
-    "2371570",
-    "2371573",
-    "2385519",
-    "2568842",
-    "2688495",
-    "2778711",
-    "2778712",
-    "2830458",
-    "2861089",
-    "2861101",
-    "2861102",
-    "2861103",
-    "2861104",
-    "2861105",
-    "2861106",
-    "2861107",
-    "2861109",
-    "2861115",
-    "2861116",
-    "2861117"
-   ]
-  }
- },
+ "lines_retry": {},
  "log": [
-  "2026-12-20 04:03  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-20 04:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [rosters published for 16 of 20 teams; 2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-20 04:11  FAILED 50562 (1): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 04:21  FAILED 50562 (2): games we hold as final are no longer final on the source: 2968419",
@@ -123,7 +83,8 @@
   "2026-12-26 22:25  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: the source's box score replaces the one from the live feed]",
   "2026-12-26 22:36  sync: Major Basketball League \u2014 correction to Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: the source corrected its box score]",
   "2026-12-26 22:53  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
-  "2026-12-27 07:42  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [season lines not read for 32 player(s): tried again next time]"
+  "2026-12-27 07:42  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [season lines not read for 32 player(s): tried again next time]",
+  "2026-12-27 07:50  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -158,7 +119,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798314218.5979042,
+  "21375": 1798328632.3182542,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
