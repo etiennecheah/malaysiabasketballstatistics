@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798294541.5691838,
-  "fp": "268a67b6a8b65b352123"
+  "at": 1798294765.184824,
+  "fp": "5778bb1b608617333fcb"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-19 21:55  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 shot charts of 1 game",
   "2026-12-19 22:10  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: final 92-75 read from the live feed (the schedule page does not show it as final yet); 2951470: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 92 (Johor Southern Tigers))]",
   "2026-12-19 23:02  sync: shot charts of 2 games in 2 competitions  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-19 23:06  sync: Major Basketball League \u2014 Johor Southern Tigers 92-75 Selangor Hornbills  [2951470: the source's box score replaces the one from the live feed]",
@@ -84,7 +83,8 @@
   "2026-12-26 19:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept; 2951475: shot chart draws 141 attempts, the box score has 142 FGA]",
   "2026-12-26 20:04  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: the source's box score replaces the one from the live feed]",
   "2026-12-26 21:51  sync: Major Basketball League \u2014 correction to KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source corrected its box score]",
-  "2026-12-26 22:15  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: final 88-90 read from the live feed; 2951476: box score taken from the live feed (at the final whistle)]"
+  "2026-12-26 22:15  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: final 88-90 read from the live feed; 2951476: box score taken from the live feed (at the final whistle)]",
+  "2026-12-26 22:19  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -129,7 +129,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798289763.537005,
+  "21375": 1798294629.223144,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -216,7 +216,7 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1798286143.0751488,
+  "50458": 1798294629.223144,
   "50561": 1797755706.3952696,
   "50562": 1797692419.6222131
  }
