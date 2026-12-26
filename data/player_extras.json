@@ -266,5 +266,31 @@
     "reported": "2026-12-11"
    }
   ]
+ },
+ "2861122": {
+  "left": [
+   {
+    "team": "Johor Southern Tigers",
+    "season": "50458",
+    "reported": "2026-12-26",
+    "for": "2891671"
+   }
+  ]
+ },
+ "2861117": {
+  "left": [
+   {
+    "team": "NS Matrix Deers",
+    "season": "50458",
+    "reported": "2026-12-26",
+    "for": "2891672"
+   }
+  ]
+ },
+ "2891671": {
+  "nameLines": [
+   "Isaiah Zaire",
+   "Moore"
+  ]
  }
 }
