@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798314160.8760147,
-  "fp": "c74d626bf480bf305acd"
+  "at": 1798328541.9153855,
+  "fp": "5382f5b323045b929bed"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -19,12 +19,12 @@
   "34526": "2026-12-22",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-12-26",
+  "48654": "2026-12-27",
   "49965": "2026-12-01",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-26",
+  "50458": "2026-12-27",
   "50561": "2026-12-23",
   "50562": "2026-12-23"
  },
@@ -43,9 +43,47 @@
   "50561": 1797809499.2041767,
   "50562": 1797749978.5208125
  },
- "lines_retry": {},
+ "lines_retry": {
+  "50458": {
+   "n": 1,
+   "next": 1798328829.9516923,
+   "pids": [
+    "2092920",
+    "2096781",
+    "2149551",
+    "2191614",
+    "2252562",
+    "2302680",
+    "2341473",
+    "2371557",
+    "2371560",
+    "2371565",
+    "2371567",
+    "2371569",
+    "2371570",
+    "2371573",
+    "2385519",
+    "2568842",
+    "2688495",
+    "2778711",
+    "2778712",
+    "2830458",
+    "2861089",
+    "2861101",
+    "2861102",
+    "2861103",
+    "2861104",
+    "2861105",
+    "2861106",
+    "2861107",
+    "2861109",
+    "2861115",
+    "2861116",
+    "2861117"
+   ]
+  }
+ },
  "log": [
-  "2026-12-19 23:32  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Perak 62-64 Melaka 1; shot charts of 1 game  [rosters published for 16 of 20 teams]",
   "2026-12-20 04:03  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-20 04:09  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [rosters published for 16 of 20 teams; 2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-20 04:11  FAILED 50562 (1): games we hold as final are no longer final on the source: 2968419",
@@ -84,7 +122,8 @@
   "2026-12-26 22:19  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-26 22:25  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: the source's box score replaces the one from the live feed]",
   "2026-12-26 22:36  sync: Major Basketball League \u2014 correction to Penang Sunrise Youngsters 88-90 Johor Southern Tigers  [2951476: the source corrected its box score]",
-  "2026-12-26 22:53  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
+  "2026-12-26 22:53  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
+  "2026-12-27 07:42  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [season lines not read for 32 player(s): tried again next time]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
