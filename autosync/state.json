@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798372296.649171,
-  "fp": "9db151dc2942d8c88bf1"
+  "at": 1798372555.2878144,
+  "fp": "a1859dcd15d0b5108ea2"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-20 04:11  FAILED 50562 (1): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 04:21  FAILED 50562 (2): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 04:41  FAILED 50562 (3): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 05:22  FAILED 50562 (4): games we hold as final are no longer final on the source: 2968419",
@@ -84,7 +83,8 @@
   "2026-12-26 22:53  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-27 07:42  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [season lines not read for 32 player(s): tried again next time]",
   "2026-12-27 07:50  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
-  "2026-12-27 19:51  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: final 96-88 read from the live feed; 2951478: box score taken from the live feed (at the final whistle)]"
+  "2026-12-27 19:51  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: final 96-88 read from the live feed; 2951478: box score taken from the live feed (at the final whistle)]",
+  "2026-12-27 19:55  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -134,7 +134,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798368353.696138,
+  "21375": 1798372390.7784574,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -221,7 +221,7 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1798294629.223144,
+  "50458": 1798372390.7784574,
   "50561": 1797755706.3952696,
   "50562": 1797692419.6222131
  }
