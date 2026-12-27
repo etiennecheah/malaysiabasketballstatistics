@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798373064.1485717,
-  "fp": "483a078d726a2c6797a2"
+  "at": 1798373565.1591191,
+  "fp": "35684d3b27176a76f8eb"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-20 05:22  FAILED 50562 (4): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 06:42  FAILED 50562 (5): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 09:22  FAILED 50562 (6): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 11:46  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 59-68 Johor 1; shot charts of 1 game  [rosters published for 16 of 20 teams]",
@@ -84,7 +83,8 @@
   "2026-12-27 19:51  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: final 96-88 read from the live feed; 2951478: box score taken from the live feed (at the final whistle)]",
   "2026-12-27 19:55  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-27 19:59  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
-  "2026-12-27 20:04  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: the source's box score replaces the one from the live feed]"
+  "2026-12-27 20:04  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: the source's box score replaces the one from the live feed]",
+  "2026-12-27 20:12  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -102,7 +102,6 @@
   },
   "2951478": {
    "at": [
-    1798373389.3979087,
     1798382989.3979087,
     1798458589.3979087
    ],
