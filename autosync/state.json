@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798373565.1591191,
-  "fp": "35684d3b27176a76f8eb"
+  "at": 1798380086.5628324,
+  "fp": "c4957255e2ea1ee97324"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-20 06:42  FAILED 50562 (5): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 09:22  FAILED 50562 (6): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 11:46  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Sabah 59-68 Johor 1; shot charts of 1 game  [rosters published for 16 of 20 teams]",
   "2026-12-20 15:04  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Girls) \u2014 Negeri Sembilan 72-52 Johor 1; Kuala Lumpur 49-52 Selangor 1; shot charts of 2 games  [2968419: the source lists Johor 1 v Selangor 1 as final without its score: the score we hold (51-68) is kept; 3 player page(s) not published by the source now: the lines we hold are kept]",
@@ -84,7 +83,8 @@
   "2026-12-27 19:55  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-27 19:59  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-27 20:04  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: the source's box score replaces the one from the live feed]",
-  "2026-12-27 20:12  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
+  "2026-12-27 20:12  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
+  "2026-12-27 22:01  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 78-96 Selangor Hornbills  [2951477: final 78-96 read from the live feed; 2951477: box score taken from the live feed (at the final whistle)]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,11 +92,26 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {},
+ "pending": {
+  "2951477": {
+   "cid": "50458",
+   "kind": "box",
+   "next": 1798380579.5319757,
+   "since": 1798379979.5319757
+  }
+ },
  "recheck": {
   "2951476": {
    "at": [
     1798380787.1963375
+   ],
+   "cid": "50458"
+  },
+  "2951477": {
+   "at": [
+    1798381179.5319757,
+    1798390779.5319757,
+    1798466379.5319757
    ],
    "cid": "50458"
   },
@@ -120,7 +135,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798372390.7784574,
+  "21375": 1798375993.0850167,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
