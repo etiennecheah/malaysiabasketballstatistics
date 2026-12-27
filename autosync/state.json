@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798372783.4609995,
-  "fp": "dc5def3e1cb5d2ce54ea"
+  "at": 1798373064.1485717,
+  "fp": "483a078d726a2c6797a2"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-20 04:41  FAILED 50562 (3): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 05:22  FAILED 50562 (4): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 06:42  FAILED 50562 (5): games we hold as final are no longer final on the source: 2968419",
   "2026-12-20 09:22  FAILED 50562 (6): games we hold as final are no longer final on the source: 2968419",
@@ -84,7 +83,8 @@
   "2026-12-27 07:50  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-27 19:51  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: final 96-88 read from the live feed; 2951478: box score taken from the live feed (at the final whistle)]",
   "2026-12-27 19:55  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
-  "2026-12-27 19:59  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
+  "2026-12-27 19:59  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
+  "2026-12-27 20:04  sync: Major Basketball League \u2014 Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,14 +92,7 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {
-  "2951478": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1798372789.3979087,
-   "since": 1798372189.3979087
-  }
- },
+ "pending": {},
  "recheck": {
   "2951476": {
    "at": [
