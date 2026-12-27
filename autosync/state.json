@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798391026.0878406,
-  "fp": "2538646dc6d495d64a60"
+  "at": 1798406858.2980645,
+  "fp": "3ff31f1ed029b5de970e"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -19,12 +19,12 @@
   "34526": "2026-12-22",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-12-27",
+  "48654": "2026-12-28",
   "49965": "2026-12-01",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-27",
+  "50458": "2026-12-28",
   "50561": "2026-12-23",
   "50562": "2026-12-23"
  },
@@ -39,13 +39,12 @@
   "50247": 1792360197.0091074,
   "50248": 1792360741.928966,
   "50457": 1794257082.5598876,
-  "50458": 1798234433.1661365,
+  "50458": 1798406703.1959612,
   "50561": 1797809499.2041767,
   "50562": 1797749978.5208125
  },
  "lines_retry": {},
  "log": [
-  "2026-12-20 16:36  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-20 19:57  sync: Major Basketball League \u2014 Selangor Hornbills 82-91 NS Matrix Deers; shot charts of 1 game  [2951473: final 82-91 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-20 22:35  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-85 KL Titans; shot charts of 1 game  [2951471: final 88-85 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-21 07:30  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
@@ -84,7 +83,8 @@
   "2026-12-27 22:13  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 78-96 Selangor Hornbills  [2951477: the source's box score replaces the one from the live feed]",
   "2026-12-27 22:16  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Johor Southern Tigers",
   "2026-12-27 22:52  sync: Major Basketball League \u2014 correction to Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: the source corrected its box score]",
-  "2026-12-28 01:03  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Selangor Hornbills"
+  "2026-12-28 01:03  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Selangor Hornbills",
+  "2026-12-28 05:27  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
