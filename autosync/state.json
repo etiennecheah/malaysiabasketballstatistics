@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798380983.0185113,
-  "fp": "e4fd250922a1601c6611"
+  "at": 1798383123.8449595,
+  "fp": "eef5544ece30097619aa"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-20 15:33  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 85-48 Kuala Lumpur 1  [2968225: final 85-48 read from the live feed (the schedule page does not show it as final yet); 2968225: box score taken from the live feed (the source's box score is not complete: box total  is not the scoreboard's 85 (Selangor 1))]",
   "2026-12-20 15:43  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 Selangor 1 85-48 Kuala Lumpur 1  [2968225: the source's box score replaces the one from the live feed]",
   "2026-12-20 16:36  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-20 19:57  sync: Major Basketball League \u2014 Selangor Hornbills 82-91 NS Matrix Deers; shot charts of 1 game  [2951473: final 82-91 read from the live feed (the schedule page does not show it as final yet)]",
@@ -84,7 +83,8 @@
   "2026-12-27 22:01  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 78-96 Selangor Hornbills  [2951477: final 78-96 read from the live feed; 2951477: box score taken from the live feed (at the final whistle)]",
   "2026-12-27 22:09  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-27 22:13  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 78-96 Selangor Hornbills  [2951477: the source's box score replaces the one from the live feed]",
-  "2026-12-27 22:16  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Johor Southern Tigers"
+  "2026-12-27 22:16  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Johor Southern Tigers",
+  "2026-12-27 22:52  sync: Major Basketball League \u2014 correction to Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: the source corrected its box score]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -96,7 +96,6 @@
  "recheck": {
   "2951477": {
    "at": [
-    1798381179.5319757,
     1798390779.5319757,
     1798466379.5319757
    ],
@@ -104,7 +103,6 @@
   },
   "2951478": {
    "at": [
-    1798382989.3979087,
     1798458589.3979087
    ],
    "cid": "50458"
