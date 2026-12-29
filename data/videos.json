@@ -1,6 +1,9 @@
 {
  "how": "Highlight videos from the SidelineHoopsMY YouTube channel. A video with \"game\" (the match id, the number at the end of its box-score address) gets a Highlights tab on that game; \"players\" (player ids) puts it on those profiles; \"skip\": true keeps it off the site. autosync/videos.py adds new uploads with no match of their own, and the build matches them by the team names and date in the title, or by a player's full name. To correct one, give it \"game\", \"players\" or \"skip\" here and commit.",
  "videos": [
+  {"id": "IvxbgJhFUgk", "date": "2026-12-29", "title": "THROWBACK | Captain Wong in action at Penang! | Major Basketball League 2023-24"},
+  {"id": "y_5ZbV6AA98", "date": "2026-12-29", "title": "THROWBACK | Dreadlock Mei Mei with a monster double-double! | Major Basketball League 2022"},
+  {"id": "nCH-Vok7itg", "date": "2026-12-29", "title": "THROWBACK | Jayson Lee with a HISTORICAL 40 BOMB at Han Chiang! | Major Basketball League 2022"},
   {"id": "U46AU3L4NYo", "date": "2026-12-28", "title": "THROWBACK | Jayson Lee dropped 37 on Johor! | Major Basketball League 2024-25"},
   {"id": "uSYRSE6CFU8", "date": "2026-12-28", "title": "THROWBACK | Wee Yong Gan showtime at Penang! | Major Basketball League 2024-25"},
   {"id": "tkFHuxik68w", "date": "2026-12-28", "title": "THROWBACK | Wing Jet drop 20+ with a 90% FG! | Major Basketball League 2024-25"},
