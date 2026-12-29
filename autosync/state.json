@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798576131.8814654,
-  "fp": "cb6cd14859100b5686f4"
+  "at": 1798576379.117689,
+  "fp": "3f55bc6a1a098ee8ae7f"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -19,12 +19,12 @@
   "34526": "2026-12-22",
   "35136": "2026-10-10",
   "38575": "2026-10-16",
-  "48654": "2026-12-29",
+  "48654": "2026-12-30",
   "49965": "2026-12-01",
   "50247": "2026-10-21",
   "50248": "2026-10-21",
   "50457": "2026-11-12",
-  "50458": "2026-12-29",
+  "50458": "2026-12-30",
   "50561": "2026-12-23",
   "50562": "2026-12-23"
  },
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-20 22:35  sync: Major Basketball League \u2014 Penang Sunrise Youngsters 88-85 KL Titans; shot charts of 1 game  [2951471: final 88-85 read from the live feed (the schedule page does not show it as final yet)]",
   "2026-12-21 07:30  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-21 07:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-21 21:44  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
@@ -84,7 +83,8 @@
   "2026-12-27 22:52  sync: Major Basketball League \u2014 correction to Johor Southern Tigers 96-88 NS Matrix Deers  [2951478: the source corrected its box score]",
   "2026-12-28 01:03  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Selangor Hornbills",
   "2026-12-28 05:27  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
-  "2026-12-29 04:49  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Selangor Hornbills  [2951478: box score page failed (503): the one we hold is kept]"
+  "2026-12-29 04:49  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Selangor Hornbills  [2951478: box score page failed (503): the one we hold is kept]",
+  "2026-12-30 04:32  sync: Major Basketball League \u2014 fixtures, standings or season lines updated"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
