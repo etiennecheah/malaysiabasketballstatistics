@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798723033.1191137,
-  "fp": "989024fa76ed12186c33"
+  "at": 1798730639.5158756,
+  "fp": "de05ce2dbcc52cfa4e31"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-21 22:05  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: final 79-83 read from the live feed (the schedule page does not show it as final yet); 2951474: box score taken from the live feed (the source has not published its box score)]",
   "2026-12-21 22:14  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: the source's box score replaces the one from the live feed]",
   "2026-12-22 03:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-22 10:08  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
@@ -84,7 +83,8 @@
   "2026-12-30 04:32  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-31 21:04  sync: Major Basketball League \u2014 Johor Southern Tigers 91-75 KL Titans  [2971447: final 91-75 read from the live feed; 2971447: box score taken from the live feed (at the final whistle)]",
   "2026-12-31 21:13  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
-  "2026-12-31 21:17  sync: Major Basketball League \u2014 Johor Southern Tigers 91-75 KL Titans  [2971447: the source's box score replaces the one from the live feed]"
+  "2026-12-31 21:17  sync: Major Basketball League \u2014 Johor Southern Tigers 91-75 KL Titans  [2971447: the source's box score replaces the one from the live feed]",
+  "2026-12-31 23:23  sync: Major Basketball League \u2014 NS Matrix Deers 80-103 Selangor Hornbills  [2971448: final 80-103 read from the live feed; 2971448: box score taken from the live feed (at the final whistle)]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,13 +92,27 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {},
+ "pending": {
+  "2971448": {
+   "cid": "50458",
+   "kind": "box",
+   "next": 1798731097.513484,
+   "since": 1798730497.513484
+  }
+ },
  "recheck": {
   "2971447": {
    "at": [
-    1798723331.7471926,
     1798732931.7471926,
     1798808531.7471926
+   ],
+   "cid": "50458"
+  },
+  "2971448": {
+   "at": [
+    1798731697.513484,
+    1798741297.513484,
+    1798816897.513484
    ],
    "cid": "50458"
   }
