@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798722554.5575562,
-  "fp": "3d0819af48a640ad8b28"
+  "at": 1798722802.49226,
+  "fp": "ffe4a5018f6f2fc983b3"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-21 07:35  sync: 33rd MABA-MILO LUM MUN CHAK CUP 15 & BELOW National Basketball Championship 2026 (Boys) \u2014 fixtures, standings or season lines updated  [2 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-21 21:44  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-21 22:05  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: final 79-83 read from the live feed (the schedule page does not show it as final yet); 2951474: box score taken from the live feed (the source has not published its box score)]",
   "2026-12-21 22:14  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: the source's box score replaces the one from the live feed]",
@@ -84,7 +83,8 @@
   "2026-12-28 05:27  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-29 04:49  sync: Major Basketball League \u2014 play-by-play of Penang Sunrise Youngsters v Selangor Hornbills  [2951478: box score page failed (503): the one we hold is kept]",
   "2026-12-30 04:32  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
-  "2026-12-31 21:04  sync: Major Basketball League \u2014 Johor Southern Tigers 91-75 KL Titans  [2971447: final 91-75 read from the live feed; 2971447: box score taken from the live feed (at the final whistle)]"
+  "2026-12-31 21:04  sync: Major Basketball League \u2014 Johor Southern Tigers 91-75 KL Titans  [2971447: final 91-75 read from the live feed; 2971447: box score taken from the live feed (at the final whistle)]",
+  "2026-12-31 21:13  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -122,7 +122,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798717655.3966732,
+  "21375": 1798722664.1528397,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -209,7 +209,7 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1798380414.2665334,
+  "50458": 1798722664.1528397,
   "50561": 1797755706.3952696,
   "50562": 1797692419.6222131
  }
