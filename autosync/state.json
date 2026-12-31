@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798730639.5158756,
-  "fp": "de05ce2dbcc52cfa4e31"
+  "at": 1798731275.0103774,
+  "fp": "7ebaa60549f785d29127"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-21 22:14  sync: Major Basketball League \u2014 KL Titans 79-83 Johor Southern Tigers  [2951474: the source's box score replaces the one from the live feed]",
   "2026-12-22 03:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-22 10:08  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-22 15:49  sync: 29th MABA/MILO Lum Mun Chak Cup 15 & below NBC for Girls 2022 \u2014 Selangor(2) 49-31 Terengganu; Pulau Pinang 46-62 Kuala Lumpur(1); Kuala Lumpur(2) 51-22 Kelantan; Melaka 30-87 Negeri Sembilan; Pahang 43-50 Kedah; Selangor(1) 87-18 Pulau Pinang; Kuala Lumpur(1) 59-11 Johor(2); Sabah 63-62 Selangor(2); Terengganu 36-64 Sarawak; Kelantan 8-110 Johor(1); Perak 57-32 Kuala Lumpur(2); Kedah 69-31 Melaka; Pahang 28-47 Negeri Sembilan; Kelantan 24-81 Perak; Johor(1) 64-8 Kuala Lumpur(2); Sarawak 65-67 Sabah; Pulau Pinang 63-43 Johor(2); Selangor(1) 66-29 Kuala Lumpur(1); Sabah 44-26 Terengganu; Selangor(2) 53-50 Sarawak; Johor(2) 31-82 Selangor(1); Perak 32-77 Johor(1); Melaka 39-71 Pahang; Negeri Sembilan 65-41 Kedah; Selangor(1) 68-35 Perak; Kedah 64-70 Sabah; Johor(2) 62-61 Terengganu; Johor(1) 69-49 Kuala Lumpur(1); Kelantan 19-53 Melaka; Negeri Sembilan 56-44 Selangor(2); Pulau Pinang 58-50 Sarawak; Kuala Lumpur(1) 38-44 Perak; Kuala Lumpur(2) 23-52 Pahang; Selangor(2) 69-45 Kedah; Terengganu 80-32 Kelantan; Johor(1) 60-44 Selangor(1); Sabah 55-58 Negeri Sembilan; Johor(2) 60-40 Melaka; Kuala Lumpur(1) 61-23 Kedah; Sarawak 82-36 Kuala Lumpur(2); Perak 40-51 Selangor(2); Pulau Pinang 60-47 Pahang; Johor(1) 79-51 Sabah; Selangor(1) 69-20 Negeri Sembilan; Sabah 49-50 Negeri Sembilan; Johor(1) 52-62 Selangor(1); shot charts of 46 games  [2136076: shot chart draws 178 attempts, the box score has 179 FGA]",
@@ -84,7 +83,8 @@
   "2026-12-31 21:04  sync: Major Basketball League \u2014 Johor Southern Tigers 91-75 KL Titans  [2971447: final 91-75 read from the live feed; 2971447: box score taken from the live feed (at the final whistle)]",
   "2026-12-31 21:13  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-31 21:17  sync: Major Basketball League \u2014 Johor Southern Tigers 91-75 KL Titans  [2971447: the source's box score replaces the one from the live feed]",
-  "2026-12-31 23:23  sync: Major Basketball League \u2014 NS Matrix Deers 80-103 Selangor Hornbills  [2971448: final 80-103 read from the live feed; 2971448: box score taken from the live feed (at the final whistle)]"
+  "2026-12-31 23:23  sync: Major Basketball League \u2014 NS Matrix Deers 80-103 Selangor Hornbills  [2971448: final 80-103 read from the live feed; 2971448: box score taken from the live feed (at the final whistle)]",
+  "2026-12-31 23:34  sync: Major Basketball League \u2014 NS Matrix Deers 80-103 Selangor Hornbills  [2971448: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,14 +92,7 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {
-  "2971448": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1798731097.513484,
-   "since": 1798730497.513484
-  }
- },
+ "pending": {},
  "recheck": {
   "2971447": {
    "at": [
@@ -129,7 +122,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798722664.1528397,
+  "21375": 1798730735.1060674,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -216,7 +209,7 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1798722664.1528397,
+  "50458": 1798730735.1060674,
   "50561": 1797755706.3952696,
   "50562": 1797692419.6222131
  }
