@@ -1,6 +1,10 @@
 {
  "how": "Highlight videos from the SidelineHoopsMY YouTube channel. A video with \"game\" (the match id, the number at the end of its box-score address) gets a Highlights tab on that game; \"players\" (player ids) puts it on those profiles; \"skip\": true keeps it off the site. autosync/videos.py adds new uploads with no match of their own, and the build matches them by the team names and date in the title, or by a player's full name. To correct one, give it \"game\", \"players\" or \"skip\" here and commit.",
  "videos": [
+  {"id": "h9m3yemYa08", "date": "2027-01-01", "title": "Hornbills took down the Deers in Game 1! | MBL 26-27 | Semi-Final Game 1 | Full Highlights"},
+  {"id": "mcIpEhiIO0M", "date": "2027-01-01", "title": "Johor Southern Tigers vs KL Titans | MBL 26-27 | Semi-Final Game 1 | Full Highlights"},
+  {"id": "zbpYmJQ24yI", "date": "2027-01-01", "title": "THROWBACK | Light Work from Yi Hou against Singapore! | Major Basketball League 2022"},
+  {"id": "5TQklpvNBwg", "date": "2027-01-01", "title": "THROWBACK | Scoring Machine Jayson Lee! | Major Basketball League 2022"},
   {"id": "BULwAheMN78", "date": "2026-12-31", "title": "THROWBACK | Yee Tong (25pts) & Mei Mei (26pts) Ace Battle! | Major Basketball League 2023-24"},
   {"id": "ZW_zcfp7XqE", "date": "2026-12-31", "title": "THROWBACK | 2022 Mei Mei is whole another level! | Major Basketball League 2022"},
   {"id": "FKNnHN3Z4z4", "date": "2026-12-31", "title": "THROWBACK | That's our 2022 Final MVP Mei Mei! | Major Basketball League 2022"},
