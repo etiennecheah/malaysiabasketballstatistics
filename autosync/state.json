@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798891193.3967588,
-  "fp": "a22cd6da46942ed5fee4"
+  "at": 1798899280.6582859,
+  "fp": "8634ce912378d2dde96c"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-25 21:51  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: final 93-86 read from the live feed; 2951472: box score taken from the live feed (at the final whistle)]",
   "2026-12-25 21:54  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-25 22:01  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source's box score replaces the one from the live feed]",
   "2026-12-26 05:36  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
@@ -84,7 +83,8 @@
   "2027-01-02 02:09  sync: Major Basketball League \u2014 play-by-play of Johor Southern Tigers v KL Titans",
   "2027-01-02 19:49  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: final 68-82 read from the live feed; 2971449: box score taken from the live feed (at the final whistle)]",
   "2027-01-02 19:53  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
-  "2027-01-02 19:59  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: the source's box score replaces the one from the live feed]"
+  "2027-01-02 19:59  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: the source's box score replaces the one from the live feed]",
+  "2027-01-02 22:14  sync: Major Basketball League \u2014 KL Titans 74-88 Johor Southern Tigers  [2971450: final 74-88 read from the live feed; 2971450: box score taken from the live feed (at the final whistle)]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,13 +92,27 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {},
+ "pending": {
+  "2971450": {
+   "cid": "50458",
+   "kind": "box",
+   "next": 1798899739.0676708,
+   "since": 1798899139.0676708
+  }
+ },
  "recheck": {
   "2971449": {
    "at": [
-    1798891642.6996634,
     1798901242.6996634,
     1798976842.6996634
+   ],
+   "cid": "50458"
+  },
+  "2971450": {
+   "at": [
+    1798900339.0676708,
+    1798909939.0676708,
+    1798985539.0676708
    ],
    "cid": "50458"
   }
@@ -115,7 +129,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798890666.6841168,
+  "21375": 1798894273.212373,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
