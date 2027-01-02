@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798899691.201017,
-  "fp": "56f135acf6d1808eb106"
+  "at": 1798899913.2170012,
+  "fp": "4e855e81c31c1451ec7a"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-25 22:01  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source's box score replaces the one from the live feed]",
   "2026-12-26 05:36  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-26 19:54  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: final 89-70 read from the live feed; 2951475: box score taken from the live feed (at the final whistle)]",
   "2026-12-26 19:58  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept; 2951475: shot chart draws 141 attempts, the box score has 142 FGA]",
@@ -84,7 +83,8 @@
   "2027-01-02 19:53  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2027-01-02 19:59  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: the source's box score replaces the one from the live feed]",
   "2027-01-02 22:14  sync: Major Basketball League \u2014 KL Titans 74-88 Johor Southern Tigers  [2971450: final 74-88 read from the live feed; 2971450: box score taken from the live feed (at the final whistle)]",
-  "2027-01-02 22:21  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
+  "2027-01-02 22:21  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
+  "2027-01-02 22:25  sync: Major Basketball League \u2014 KL Titans 74-88 Johor Southern Tigers  [2971450: the source's box score replaces the one from the live feed]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -92,14 +92,7 @@
   "50247": 1791743461.92955,
   "50561": 1797694171.221262
  },
- "pending": {
-  "2971450": {
-   "cid": "50458",
-   "kind": "box",
-   "next": 1798899739.0676708,
-   "since": 1798899139.0676708
-  }
- },
+ "pending": {},
  "recheck": {
   "2971449": {
    "at": [
