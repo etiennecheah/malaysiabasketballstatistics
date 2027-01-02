@@ -1,6 +1,7 @@
 {
  "how": "Highlight videos from the SidelineHoopsMY YouTube channel. A video with \"game\" (the match id, the number at the end of its box-score address) gets a Highlights tab on that game; \"players\" (player ids) puts it on those profiles; \"skip\": true keeps it off the site. autosync/videos.py adds new uploads with no match of their own, and the build matches them by the team names and date in the title, or by a player's full name. To correct one, give it \"game\", \"players\" or \"skip\" here and commit.",
  "videos": [
+  {"id": "Nk5AMiOOtag", "date": "2027-01-02", "title": "Deers forced the series to Game 3! | MBL 26-27 | Semi-Final Game 1 | Full Highlights"},
   {"id": "h9m3yemYa08", "date": "2027-01-01", "title": "Hornbills took down the Deers in Game 1! | MBL 26-27 | Semi-Final Game 1 | Full Highlights"},
   {"id": "mcIpEhiIO0M", "date": "2027-01-01", "title": "Johor Southern Tigers vs KL Titans | MBL 26-27 | Semi-Final Game 1 | Full Highlights"},
   {"id": "zbpYmJQ24yI", "date": "2027-01-01", "title": "THROWBACK | Light Work from Yi Hou against Singapore! | Major Basketball League 2022"},
