@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798899515.2903657,
-  "fp": "9efefca935e51eb04681"
+  "at": 1798899691.201017,
+  "fp": "56f135acf6d1808eb106"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-25 21:54  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2026-12-25 22:01  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: the source's box score replaces the one from the live feed]",
   "2026-12-26 05:36  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2026-12-26 19:54  sync: Major Basketball League \u2014 Selangor Hornbills 89-70 KL Titans  [2951475: final 89-70 read from the live feed; 2951475: box score taken from the live feed (at the final whistle)]",
@@ -84,7 +83,8 @@
   "2027-01-02 19:49  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: final 68-82 read from the live feed; 2971449: box score taken from the live feed (at the final whistle)]",
   "2027-01-02 19:53  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
   "2027-01-02 19:59  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: the source's box score replaces the one from the live feed]",
-  "2027-01-02 22:14  sync: Major Basketball League \u2014 KL Titans 74-88 Johor Southern Tigers  [2971450: final 74-88 read from the live feed; 2971450: box score taken from the live feed (at the final whistle)]"
+  "2027-01-02 22:14  sync: Major Basketball League \u2014 KL Titans 74-88 Johor Southern Tigers  [2971450: final 74-88 read from the live feed; 2971450: box score taken from the live feed (at the final whistle)]",
+  "2027-01-02 22:21  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -129,7 +129,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798894273.212373,
+  "21375": 1798899568.9352353,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -216,7 +216,7 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1798890666.6841168,
+  "50458": 1798899568.9352353,
   "50561": 1797755706.3952696,
   "50562": 1797692419.6222131
  }
