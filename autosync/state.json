@@ -1,7 +1,7 @@
 {
  "built": {
-  "at": 1798890581.690142,
-  "fp": "7ff28f5feec0b509c73b"
+  "at": 1798890817.5507252,
+  "fp": "fead1d3360621b322cc6"
  },
  "daily": {
   "21374": "2026-10-10",
@@ -45,7 +45,6 @@
  },
  "lines_retry": {},
  "log": [
-  "2026-12-24 05:35  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-25 05:31  sync: Major Basketball League \u2014 fixtures, standings or season lines updated",
   "2026-12-25 21:51  sync: Major Basketball League \u2014 KL Titans 93-86 Penang Sunrise Youngsters  [2951472: final 93-86 read from the live feed; 2951472: box score taken from the live feed (at the final whistle)]",
   "2026-12-25 21:54  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]",
@@ -84,7 +83,8 @@
   "2026-12-31 23:44  sync: Major Basketball League \u2014 play-by-play of NS Matrix Deers v Selangor Hornbills; shot charts of 1 game",
   "2027-01-01 04:14  sync: Major Basketball League \u2014 fixtures, standings or season lines updated  [1 player page(s) not published by the source now: the lines we hold are kept]",
   "2027-01-02 02:09  sync: Major Basketball League \u2014 play-by-play of Johor Southern Tigers v KL Titans",
-  "2027-01-02 19:49  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: final 68-82 read from the live feed; 2971449: box score taken from the live feed (at the final whistle)]"
+  "2027-01-02 19:49  sync: Major Basketball League \u2014 Selangor Hornbills 68-82 NS Matrix Deers  [2971449: final 68-82 read from the live feed; 2971449: box score taken from the live feed (at the final whistle)]",
+  "2027-01-02 19:53  sync: shot charts of 1 game in 1 competition  [886173: shot chart draws 75 attempts, the box score has 145 FGA: not kept]"
  ],
  "overdue_at": {
   "48654": 1794815815.7582607,
@@ -122,7 +122,7 @@
  "shots_at": {
   "17827": 1792166973.37678,
   "21374": 1792166973.37678,
-  "21375": 1798884494.225925,
+  "21375": 1798890666.6841168,
   "22128": 1792154560.3850763,
   "22289": 1792155557.840366,
   "23277": 1792155557.840366,
@@ -209,7 +209,7 @@
   "50247": 1792317691.5245516,
   "50248": 1792147831.0700762,
   "50457": 1794228241.6296322,
-  "50458": 1798730735.1060674,
+  "50458": 1798890666.6841168,
   "50561": 1797755706.3952696,
   "50562": 1797692419.6222131
  }
